@@ -5,6 +5,7 @@ import com.ivpds.audio.AudioFile;
 import com.ivpds.audio.AudioFileRepository;
 import com.ivpds.audio.AudioStorage;
 import com.ivpds.call.CallCreatedEvent;
+import com.ivpds.call.CallLanguages;
 import com.ivpds.call.CallRecord;
 import com.ivpds.call.CallRecordRepository;
 import com.ivpds.call.CallSource;
@@ -57,10 +58,10 @@ public class LiveCallRecorder {
     }
 
     /** Tạo bản ghi cuộc gọi nguồn LIVE và một lần phân tích ở trạng thái PROCESSING. */
-    public Opened open(UUID userId, String normalizedCallerNumber) {
+    public Opened open(UUID userId, String normalizedCallerNumber, String language) {
         Opened opened = transaction.execute(status -> {
             CallRecord call = calls.save(new CallRecord(userId, normalizedCallerNumber, Instant.now(),
-                    CallSource.LIVE));
+                    CallSource.LIVE, language));
             Analysis analysis = new Analysis(call.getId());
             analysis.start();
             return new Opened(call.getId(), analyses.save(analysis).getId());
@@ -95,12 +96,22 @@ public class LiveCallRecorder {
         }
     }
 
+    /**
+     * Ngôn ngữ của một phiên trực tiếp, theo AI service: ngôn ngữ đã dùng (vi/en), căn cứ, có cần người dùng xác
+     * nhận không. Với language=auto mà AI chưa kịp khóa ngôn ngữ (lỗi sớm) thì là tiếng Việt, không có căn cứ.
+     */
+    public record SessionLanguage(String language, String source, boolean confirmationRequired) {
+
+        static final SessionLanguage UNKNOWN = new SessionLanguage(CallLanguages.DEFAULT, null, false);
+    }
+
     /** Lưu transcript và kết quả rủi ro cuối cùng, đánh dấu hoàn tất. */
-    public void complete(UUID analysisId, String transcript, String sttModel, RiskAssessment risk) {
+    public void complete(UUID analysisId, String transcript, String sttModel, SessionLanguage language,
+            RiskAssessment risk) {
         BigDecimal probability = risk.components() == null || risk.components().modelProbability() == null
                 ? null : BigDecimal.valueOf(risk.components().modelProbability()).setScale(6, RoundingMode.HALF_UP);
         UUID callId = transaction.execute(status -> {
-            transcripts.save(new Transcript(analysisId, transcript, "vi", truncate(sttModel, 100)));
+            transcripts.save(transcriptOf(analysisId, transcript, sttModel, language));
             riskResults.save(new RiskResult(analysisId, risk.riskScore(), RiskResult.Level.valueOf(risk.riskLevel()),
                     BigDecimal.valueOf(risk.confidence()).setScale(4, RoundingMode.HALF_UP), probability,
                     risk.indicators(), truncate(risk.modelVersion(), 100), truncate(risk.rulesetVersion(), 30),
@@ -117,19 +128,26 @@ public class LiveCallRecorder {
      *
      * @param transcript phần hội thoại đã nhận dạng được trước khi lỗi, hoặc null
      */
-    public void fail(UUID analysisId, String code, String transcript, String sttModel) {
+    public void fail(UUID analysisId, String code, String transcript, String sttModel, SessionLanguage language) {
         try {
             transaction.executeWithoutResult(status -> analyses.findById(analysisId)
                     .filter(analysis -> !analysis.isFinished())
                     .ifPresent(analysis -> {
                         if (transcript != null && !transcript.isBlank()) {
-                            transcripts.save(new Transcript(analysisId, transcript, "vi", truncate(sttModel, 100)));
+                            transcripts.save(transcriptOf(analysisId, transcript, sttModel, language));
                         }
                         analysis.fail(code, AnalysisProcessor.messageFor(code));
                     }));
         } catch (RuntimeException e) {
             log.error("Could not record the failure {} of live analysis {}", code, analysisId, e);
         }
+    }
+
+    private static Transcript transcriptOf(UUID analysisId, String transcript, String sttModel,
+            SessionLanguage language) {
+        SessionLanguage known = language == null ? SessionLanguage.UNKNOWN : language;
+        return new Transcript(analysisId, transcript, known.language(), truncate(sttModel, 100),
+                AnalysisProcessor.languageSource(known.source()), known.confirmationRequired());
     }
 
     private static String truncate(String value, int max) {

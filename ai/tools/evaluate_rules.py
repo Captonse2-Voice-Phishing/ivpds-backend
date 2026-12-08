@@ -5,6 +5,8 @@ Cách dùng (chạy trong container của AI service):
     docker compose run --rm ai python -m tools.evaluate_rules tests/data/conversations_vi.jsonl
     docker compose run --rm ai python -m tools.evaluate_rules tests/data/conversations_vi.jsonl --split holdout
     docker compose run --rm ai python -m tools.evaluate_rules tests/data/conversations_vi.jsonl --flat
+    docker compose run --rm ai python -m tools.evaluate_rules data/processed/validation_en_context.jsonl --language en
+    ... --show-errors     (in thêm các dòng bị bỏ sót / báo nhầm theo cách đọc "suspicious")
 
 Mỗi dòng của file là một JSON: ``{"id", "label" (1 lừa đảo / 0 bình thường), "group",
 "turns": [[người nói, lời nói], ...]}`` hoặc ``"text"`` thay cho ``"turns"``. ``--split`` chỉ lấy các dòng có
@@ -45,7 +47,16 @@ def main(arguments: list[str]) -> int:
     if split:
         rows = [row for row in rows if row.get("split") == split]
     flat = "--flat" in arguments
-    engine = RuleEngine()
+    language = _option(arguments, "--language") or "vi"
+    if language == "en":
+        from app.rules_en import EnglishRuleEngine
+
+        engine = EnglishRuleEngine()
+    elif language == "vi":
+        engine = RuleEngine()
+    else:
+        raise SystemExit(f"unknown language {language!r}: use vi or en")
+    errors = []
 
     stats: dict[tuple[int, str], collections.Counter] = collections.defaultdict(collections.Counter)
     for row in rows:
@@ -61,6 +72,8 @@ def main(arguments: list[str]) -> int:
             matches = engine.analyze_conversation(turns).indicators
         else:
             matches = engine.analyze_text(turns[0].text).indicators
+        if is_suspicious(matches) != bool(row["label"]):
+            errors.append((row.get("id"), row["label"], [f"{m.code}:{m.severity}" for m in matches]))
         party = "3+ người nói" if speakers >= 3 else "2 người nói"
         stats[(row["label"], party)].update(
             n=1, any=bool(matches), strong=any(m.severity != Severity.LOW for m in matches),
@@ -78,6 +91,9 @@ def main(arguments: list[str]) -> int:
         if counts["n"]:
             print(f"{title}: {counts['suspicious']}/{counts['n']} = {counts['suspicious'] / counts['n']:.1%}"
                   f"   [strong: {counts['strong']}/{counts['n']}; any: {counts['any']}/{counts['n']}]")
+    if "--show-errors" in arguments:
+        for row_id, label, found in errors:
+            print(f"{'MISSED' if label else 'FALSE ALARM'} {row_id}: {found}")
     print(f"ruleset {engine.version}")
     return 0
 

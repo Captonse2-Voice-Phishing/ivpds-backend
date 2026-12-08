@@ -2,7 +2,7 @@
 
 Cách dùng (chạy từ thư mục ``ai``):
 
-    docker run --rm -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_download
+    docker run --rm -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_download
 
 Mỗi file được tải theo đúng một revision (commit) của kho dữ liệu, nên chạy lại ở máy khác vẫn ra cùng nội
 dung. Sau khi tải, công cụ ghi ``data/raw/PROVENANCE.json`` gồm URL, revision, license, kích thước và mã

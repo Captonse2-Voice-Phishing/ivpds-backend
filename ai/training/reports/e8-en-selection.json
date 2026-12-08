@@ -1,0 +1,208 @@
+{
+  "decided_at": "2026-12-08T11:15:28",
+  "rule": "highest macro F1 on the English selection set (validation_en_context + real NORMAL calls of validation_en + validation_en_robocall + up to 3 calls per campaign of tune_en_robocall_real); ties by validation_en macro F1; must be a Transformer",
+  "frozen_tests_seen_before_decision": false,
+  "chosen": "distilroberta-en-all",
+  "ranking": [
+    {
+      "name": "distilroberta-en-all",
+      "selection_macro_f1": 0.9473,
+      "selection_fp": 21,
+      "selection_fn": 41,
+      "validation_en_macro_f1": 0.972,
+      "tune_en_robocall_real_recall": 0.8673,
+      "selection_by_length": {
+        "<100 words": {
+          "fp": 20,
+          "fn": 40,
+          "samples": 608
+        },
+        "100-399 words": {
+          "fp": 1,
+          "fn": 0,
+          "samples": 163
+        },
+        ">=400 words": {
+          "fp": 0,
+          "fn": 1,
+          "samples": 836
+        }
+      }
+    },
+    {
+      "name": "distilroberta-en-translated",
+      "selection_macro_f1": 0.9264,
+      "selection_fp": 23,
+      "selection_fn": 62,
+      "validation_en_macro_f1": 0.9161,
+      "tune_en_robocall_real_recall": 0.858,
+      "selection_by_length": {
+        "<100 words": {
+          "fp": 16,
+          "fn": 61,
+          "samples": 608
+        },
+        "100-399 words": {
+          "fp": 3,
+          "fn": 0,
+          "samples": 163
+        },
+        ">=400 words": {
+          "fp": 4,
+          "fn": 1,
+          "samples": 836
+        }
+      }
+    },
+    {
+      "name": "baseline-en-all",
+      "selection_macro_f1": 0.9142,
+      "selection_fp": 6,
+      "selection_fn": 89,
+      "validation_en_macro_f1": 0.9694,
+      "tune_en_robocall_real_recall": 0.7654,
+      "selection_by_length": {
+        "<100 words": {
+          "fp": 6,
+          "fn": 82,
+          "samples": 608
+        },
+        "100-399 words": {
+          "fp": 0,
+          "fn": 6,
+          "samples": 163
+        },
+        ">=400 words": {
+          "fp": 0,
+          "fn": 1,
+          "samples": 836
+        }
+      }
+    },
+    {
+      "name": "roberta-en-all",
+      "selection_macro_f1": 0.9141,
+      "selection_fp": 11,
+      "selection_fn": 85,
+      "validation_en_macro_f1": 0.9766,
+      "tune_en_robocall_real_recall": 0.7068,
+      "selection_by_length": {
+        "<100 words": {
+          "fp": 11,
+          "fn": 82,
+          "samples": 608
+        },
+        "100-399 words": {
+          "fp": 0,
+          "fn": 3,
+          "samples": 163
+        },
+        ">=400 words": {
+          "fp": 0,
+          "fn": 0,
+          "samples": 836
+        }
+      }
+    },
+    {
+      "name": "deberta-en-all",
+      "selection_macro_f1": 0.9058,
+      "selection_fp": 4,
+      "selection_fn": 99,
+      "validation_en_macro_f1": 0.9798,
+      "tune_en_robocall_real_recall": 0.6327,
+      "selection_by_length": {
+        "<100 words": {
+          "fp": 4,
+          "fn": 91,
+          "samples": 608
+        },
+        "100-399 words": {
+          "fp": 0,
+          "fn": 7,
+          "samples": 163
+        },
+        ">=400 words": {
+          "fp": 0,
+          "fn": 1,
+          "samples": 836
+        }
+      }
+    },
+    {
+      "name": "baseline-en-translated",
+      "selection_macro_f1": 0.8148,
+      "selection_fp": 218,
+      "selection_fn": 34,
+      "validation_en_macro_f1": 0.8492,
+      "tune_en_robocall_real_recall": 0.9599,
+      "selection_by_length": {
+        "<100 words": {
+          "fp": 29,
+          "fn": 34,
+          "samples": 608
+        },
+        "100-399 words": {
+          "fp": 15,
+          "fn": 0,
+          "samples": 163
+        },
+        ">=400 words": {
+          "fp": 174,
+          "fn": 0,
+          "samples": 836
+        }
+      }
+    },
+    {
+      "name": "distilroberta-en-native",
+      "selection_macro_f1": 0.7017,
+      "selection_fp": 0,
+      "selection_fn": 264,
+      "validation_en_macro_f1": 0.8151,
+      "tune_en_robocall_real_recall": 0.1944,
+      "selection_by_length": {
+        "<100 words": {
+          "fp": 0,
+          "fn": 250,
+          "samples": 608
+        },
+        "100-399 words": {
+          "fp": 0,
+          "fn": 13,
+          "samples": 163
+        },
+        ">=400 words": {
+          "fp": 0,
+          "fn": 1,
+          "samples": 836
+        }
+      }
+    },
+    {
+      "name": "baseline-en-native",
+      "selection_macro_f1": 0.6285,
+      "selection_fp": 0,
+      "selection_fn": 307,
+      "validation_en_macro_f1": 0.6742,
+      "tune_en_robocall_real_recall": 0.1389,
+      "selection_by_length": {
+        "<100 words": {
+          "fp": 0,
+          "fn": 294,
+          "samples": 608
+        },
+        "100-399 words": {
+          "fp": 0,
+          "fn": 13,
+          "samples": 163
+        },
+        ">=400 words": {
+          "fp": 0,
+          "fn": 0,
+          "samples": 836
+        }
+      }
+    }
+  ]
+}

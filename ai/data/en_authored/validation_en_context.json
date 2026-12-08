@@ -1,0 +1,610 @@
+{
+ "author": "claude",
+ "qa_reviewer": "claude (not human)",
+ "synthetic": true,
+ "written": "2026-12-08",
+ "note": "Hand-written English call dialogues for IVPDS step E4. Fictional names, numbers and companies used only as context; no real personal data.",
+ "purpose": "validation (model selection only; never used for training)",
+ "dialogues": [
+  {
+   "id": "env-001",
+   "label_name": "PHISHING",
+   "type": "fake bank account takeover",
+   "text": "A: Hi, this is Steven from the security team at Citibank. We noticed your card was used in Mexico an hour ago. B: I'm at home in Ohio. A: Then it's fraud. I'll issue a new card, but first I need to verify you. What is the PIN for your debit card? B: I thought the bank never asks for the PIN. A: Normally no, but this is the fraud line and the system requires it to cancel the card. Quickly please, the thief is still using it."
+  },
+  {
+   "id": "env-002",
+   "label_name": "PHISHING",
+   "type": "fake bank wire hold",
+   "text": "A: Good morning, I'm calling from TD Bank's wire department. A wire of four thousand dollars is about to leave your account. B: I didn't send any wire. A: To stop it, we need to move your remaining balance into a protected holding account. B: Can't you just freeze my account? A: Freezing won't stop a wire that's already queued. I'll give you the routing and account number of the holding account. Do it from the app now and stay on the line."
+  },
+  {
+   "id": "env-003",
+   "label_name": "PHISHING",
+   "type": "fake bank card replacement",
+   "text": "A: Hello, this is the card department of your bank. Your card has a chip defect and must be replaced. B: Okay, will you mail me a new one? A: A courier will come to your house this afternoon to collect the old card. Please put it in an envelope with a note of your PIN so the new card can use the same PIN. B: Is that normal? A: It saves you time activating the new card. The courier will show a bank ID."
+  },
+  {
+   "id": "env-004",
+   "label_name": "PHISHING",
+   "type": "fake Zelle reversal",
+   "text": "A: This is Zelle support. A payment of one thousand dollars was sent from your account by mistake to a scammer. B: Oh no, how do I get it back? A: The only way to reverse it is to send the same amount to yourself through the recovery account I'll give you. The system will cancel both transactions. B: That doesn't sound right. A: It's how the reversal works. You have twenty minutes before the funds are gone permanently."
+  },
+  {
+   "id": "env-005",
+   "label_name": "PHISHING",
+   "type": "fake bank login verification",
+   "text": "A: Hi, this is Laura from PayPal's account security team. Your account will be limited today unless you verify your identity. B: Why? A: There were three failed logins. Please give me the email and password you use so I can confirm you're the owner. B: Can I do it in the app? A: The app is locked for your account. I also need the verification code that's being sent to you right now."
+  },
+  {
+   "id": "env-006",
+   "label_name": "PHISHING",
+   "type": "fake bank with urgency",
+   "text": "A: Ma'am, this is HSBC fraud prevention, this is urgent. Your savings account is being emptied as we speak. B: What do I do? A: Don't hang up. Open your banking app and follow my instructions exactly. Go to transfers, add a new payee, and enter the name Safe Account Services. B: Who is that? A: It's our secure account. Move all your savings there and we'll return it after the investigation."
+  },
+  {
+   "id": "env-007",
+   "label_name": "PHISHING",
+   "type": "fake FBI",
+   "text": "A: This is Special Agent Thomas Reed with the FBI. Your bank account was used to launder money for a cartel. B: I haven't done anything. A: I believe you, but your accounts will be seized unless you cooperate. You'll need to withdraw your funds in cash and convert them to Bitcoin at an ATM I'll direct you to. B: Shouldn't I talk to a lawyer? A: If you contact anyone, it will be considered obstruction of justice."
+  },
+  {
+   "id": "env-008",
+   "label_name": "PHISHING",
+   "type": "fake DEA",
+   "text": "A: This is the Drug Enforcement Administration. A car rented in your name was stopped with cocaine and your bank details. B: That's impossible. A: You're facing charges unless we can prove your identity was stolen. Give me your social security number and account balances so we can verify them. B: Can you send me something official? A: This is a confidential federal case. Do not discuss it with your family."
+  },
+  {
+   "id": "env-009",
+   "label_name": "PHISHING",
+   "type": "fake court / jury duty",
+   "text": "A: This is the clerk's office of the district court. You failed to appear for jury duty and a fine of one thousand five hundred dollars was issued. B: I never got a notice. A: It was mailed. To avoid arrest, pay the fine today with a prepaid debit card. B: Can I pay at the courthouse? A: The warrant will be executed before you get here. Stay on the phone while you buy the card."
+  },
+  {
+   "id": "env-010",
+   "label_name": "PHISHING",
+   "type": "fake immigration",
+   "text": "A: Hello, this is the immigration office. There's a problem with your visa documents and you may be deported. B: My visa was approved last year. A: There's an error in your form. You need to pay a correction fee of two thousand dollars today. B: Can I check with my lawyer? A: If you involve anyone, the case goes to deportation. Pay with gift cards and read me the numbers."
+  },
+  {
+   "id": "env-011",
+   "label_name": "PHISHING",
+   "type": "fake HMRC",
+   "text": "A: This is HM Revenue and Customs. You owe three thousand pounds in unpaid tax, and a lawsuit has been filed. B: I'm employed, my taxes are paid through PAYE. A: There's a discrepancy. You must pay today by bank transfer to avoid arrest. B: Can you send me a letter? A: Letters were sent. If you don't pay within the hour, officers will come to your home."
+  },
+  {
+   "id": "env-012",
+   "label_name": "PHISHING",
+   "type": "fake IRS stimulus",
+   "text": "A: Hi, I'm calling from the IRS stimulus payment division. You have an unclaimed payment of one thousand four hundred dollars. B: Oh, I thought I got all of them. A: This one was held due to a verification issue. Please confirm your social security number and your bank account so we can deposit it today. B: Is there a fee? A: Just a fifty dollar processing fee by gift card."
+  },
+  {
+   "id": "env-013",
+   "label_name": "PHISHING",
+   "type": "fake tax audit",
+   "text": "A: This is the state tax department. You've been selected for an audit and your refund is frozen. B: What do I need to do? A: To release it, we need your online banking credentials so our auditor can review your transactions. B: Can I send statements instead? A: That takes weeks. If you give me access now, it's done today."
+  },
+  {
+   "id": "env-014",
+   "label_name": "PHISHING",
+   "type": "fake SSA benefits",
+   "text": "A: Hello, this is the Social Security office. Your benefits will be stopped next month because of a problem with your file. B: I rely on those benefits. A: I understand. To keep them, confirm your social security number, your date of birth and your bank account. B: Why do you need my bank account? A: We need to verify the account where the benefits are deposited."
+  },
+  {
+   "id": "env-015",
+   "label_name": "PHISHING",
+   "type": "fake SSA suspended number",
+   "text": "A: This is an urgent call from the Social Security Administration. Your number has been suspended for suspicious activity. B: What does that mean? A: Your bank accounts will be frozen. To get a new number you must pay a fee and move your money into a government account. B: I've never heard of that. A: Press one or stay on the line to speak to an officer now."
+  },
+  {
+   "id": "env-016",
+   "label_name": "PHISHING",
+   "type": "fake SSA cost of living",
+   "text": "A: Hi, this is Maria from Social Security. Your cost of living increase was not applied this year. B: Really? A: You're owed six hundred dollars. I need your full social security number and the online banking login to deposit it. B: Can't you just deposit it like the normal payments? A: This is a special adjustment, it requires your login."
+  },
+  {
+   "id": "env-017",
+   "label_name": "PHISHING",
+   "type": "fake tech support router",
+   "text": "A: Hello, I'm calling from your internet provider's technical department. Your router has been hacked and is being used for illegal downloads. B: Oh no. A: I need to fix it remotely. Please go to the website and download the support tool. Then give me the code that shows up. B: Is this really my provider? A: Yes, we have your address on file. Hurry, the hackers can see your bank logins."
+  },
+  {
+   "id": "env-018",
+   "label_name": "PHISHING",
+   "type": "fake antivirus renewal",
+   "text": "A: Hello, this is Norton billing. Your antivirus subscription renewed today for four hundred ninety nine dollars. B: I didn't want to renew. A: I can refund you. I need to connect to your computer to process the refund. B: Okay. A: Now log into your bank so I can see the refund arrive. Oh, I accidentally refunded five thousand. Please send back the extra using gift cards."
+  },
+  {
+   "id": "env-019",
+   "label_name": "PHISHING",
+   "type": "fake Windows license",
+   "text": "A: This is Windows customer service. Your Windows license expired and your computer will be locked tomorrow. B: I bought this computer last year. A: The license was temporary. To renew, you need to pay two hundred ninety nine dollars. I can take your card number and the security code now."
+  },
+  {
+   "id": "env-020",
+   "label_name": "PHISHING",
+   "type": "fake browser alert callback",
+   "text": "A: Thank you for calling Microsoft technical support. B: Hi, a warning popped up on my screen saying my computer was infected and to call this number. A: Yes, that's our security alert. Your computer has a serious virus. I'll need to connect remotely and you'll need to pay for the cleaning service. B: How much? A: Three hundred ninety nine dollars, payable with gift cards from any store."
+  },
+  {
+   "id": "env-021",
+   "label_name": "PHISHING",
+   "type": "fake airline refund",
+   "text": "A: Hi, I'm calling from the airline's refund department about your cancelled flight. You're owed six hundred dollars. B: Oh good, I was waiting for that. A: To process it, I need your card number, expiry date and the three digit code. B: Can't you refund the card I used? A: The original card can't be used for refunds. Please give me the details of another card."
+  },
+  {
+   "id": "env-022",
+   "label_name": "PHISHING",
+   "type": "fake overpayment refund",
+   "text": "A: Hello, this is the billing office of your mobile carrier. We overcharged you last month. B: Oh, I didn't notice. A: You're due a refund of one hundred twenty dollars. To process it, read me the code you'll receive by text. B: What's the code for? A: It confirms the refund goes to your account."
+  },
+  {
+   "id": "env-023",
+   "label_name": "PHISHING",
+   "type": "fake car warranty",
+   "text": "A: We've been trying to reach you about your car's extended warranty. This is your final courtesy call. B: My car is still under the dealer warranty. A: The factory warranty is about to expire. To extend it today, I need your card number for the first payment of three hundred dollars."
+  },
+  {
+   "id": "env-024",
+   "label_name": "PHISHING",
+   "type": "fake lottery overseas",
+   "text": "A: Hello, this is the Jamaica lottery office. You've won two million dollars. B: I've never played any lottery. A: Your number was selected automatically. To claim it, you need to pay taxes of five thousand dollars through a wire transfer."
+  },
+  {
+   "id": "env-025",
+   "label_name": "PHISHING",
+   "type": "fake vacation prize",
+   "text": "A: Congratulations, you've won a free cruise to the Bahamas! B: Wow, really? A: Yes, you just need to pay the port taxes of two hundred forty nine dollars. Can I have your card number to reserve your cabin?"
+  },
+  {
+   "id": "env-026",
+   "label_name": "PHISHING",
+   "type": "fake gift card reward",
+   "text": "A: Hi, this is Walmart customer rewards. As a loyal customer you've won a five hundred dollar gift card. B: Nice! A: To claim it, please confirm your name, address and the card number you use for shopping, including the security code on the back."
+  },
+  {
+   "id": "env-027",
+   "label_name": "PHISHING",
+   "type": "fake carrier upgrade",
+   "text": "A: Hi, this is T-Mobile loyalty department. You're eligible for a free iPhone upgrade. B: That's great. A: I'll need to verify your account. Please read me the PIN for your account and the code we text you. B: The code is for a SIM change. A: That's for the new phone."
+  },
+  {
+   "id": "env-028",
+   "label_name": "PHISHING",
+   "type": "fake carrier suspension",
+   "text": "A: This is AT and T. Your phone line will be suspended in one hour due to illegal activity. B: What illegal activity? A: Someone is using your number for fraud. To keep your line, verify your account by telling me your social security number and the code we send you."
+  },
+  {
+   "id": "env-029",
+   "label_name": "PHISHING",
+   "type": "advance fee loan",
+   "text": "A: Hi, I'm calling from Federal Credit Assistance. You qualify for a fifteen thousand dollar grant from the government that you never have to pay back. B: Really? A: Yes, you just need to pay a one time processing fee of three hundred dollars. I can take your bank information now."
+  },
+  {
+   "id": "env-030",
+   "label_name": "PHISHING",
+   "type": "fake debt consolidation",
+   "text": "A: Hi, this is Credit Relief Partners. We can lower your credit card interest to zero percent and cut your debt in half. B: How? A: We'll negotiate with your banks. Just give me your credit card numbers, the expiration dates and the codes on the back so we can access the accounts."
+  },
+  {
+   "id": "env-031",
+   "label_name": "PHISHING",
+   "type": "payday loan scam",
+   "text": "A: This is Speedy Loans. Your loan of three thousand dollars is approved. B: Oh, great. A: Before we send it, you need to buy insurance on the loan, three hundred dollars in Google Play cards. Read me the codes when you have them."
+  },
+  {
+   "id": "env-032",
+   "label_name": "PHISHING",
+   "type": "fake gas company",
+   "text": "A: This is the gas company. Your gas will be shut off today because your last payment bounced. B: That's strange, I paid online. A: It didn't clear. You need to pay four hundred twenty dollars right now. Please go to the store and buy a prepaid card."
+  },
+  {
+   "id": "env-033",
+   "label_name": "PHISHING",
+   "type": "fake electric meter",
+   "text": "A: Hello, I'm calling from the electricity company. Your meter is faulty and must be replaced today or your service will stop. B: Is there a cost? A: Yes, a three hundred dollar installation fee, payable now by card over the phone."
+  },
+  {
+   "id": "env-034",
+   "label_name": "PHISHING",
+   "type": "fake energy rebate",
+   "text": "A: Hi, this is your electric utility. You were overcharged by your energy supplier and you're getting a rebate. B: Oh, nice. A: To process it, I need your account number from your bill and your bank details."
+  },
+  {
+   "id": "env-035",
+   "label_name": "PHISHING",
+   "type": "grandchild in jail",
+   "text": "A: Grandpa, it's me, I'm in trouble. B: Michael? What happened? A: I got arrested in Mexico, I need bail money. Please don't tell anyone. B: How much do you need? A: Two thousand five hundred. My lawyer will call you to explain how to send it."
+  },
+  {
+   "id": "env-036",
+   "label_name": "PHISHING",
+   "type": "fake friend in trouble",
+   "text": "A: Hey, it's me, Chris. I lost my phone, this is a new number. B: Oh hey Chris. A: Listen, I'm stuck abroad and my card was blocked. Can you send me five hundred dollars? I'll pay you back next week. B: Sure, what's your account? A: Send it to this account, it's my friend's."
+  },
+  {
+   "id": "env-037",
+   "label_name": "PHISHING",
+   "type": "fake son new number",
+   "text": "A: Hi mom, this is my new number, my old phone broke. B: Oh, okay sweetheart. A: I need to pay an urgent bill today but my banking app isn't working on the new phone. Can you pay it for me? I'll pay you back tomorrow."
+  },
+  {
+   "id": "env-038",
+   "label_name": "PHISHING",
+   "type": "voice clone emergency",
+   "text": "A: Dad, help me, I was in an accident. B: Emily? Are you okay? A: I'm okay but I hurt someone. The police say I need to pay for damages or I'll go to jail. Please, a man will call you with instructions. B: Oh my god. A: Please don't call mom, she'll panic."
+  },
+  {
+   "id": "env-039",
+   "label_name": "PHISHING",
+   "type": "pig butchering",
+   "text": "A: Hi, sorry, wrong number. I was looking for my friend Anna. B: No problem. A: You seem nice. By the way, I make extra money with crypto trading. My uncle has insider information. B: Really? A: I can show you how. Start with a small amount on the app I'll send you. You'll see profits within days."
+  },
+  {
+   "id": "env-040",
+   "label_name": "PHISHING",
+   "type": "fake gold investment",
+   "text": "A: Good afternoon, I'm with a precious metals firm. Gold prices are about to double. B: I'm not sure. A: This is a once in a lifetime opportunity. If you move your retirement savings into gold today, you'll be protected. We'll ship the gold to you after the transfer."
+  },
+  {
+   "id": "env-041",
+   "label_name": "PHISHING",
+   "type": "romance scam",
+   "text": "A: Hi darling, it's me, Michael. B: Hi! How is Syria? A: Dangerous. I need help, my leave request costs two thousand dollars and the army won't pay it. B: That's a lot. A: Please, it's the only way I can come home to you. Send it with gift cards."
+  },
+  {
+   "id": "env-042",
+   "label_name": "PHISHING",
+   "type": "fake investment advisor",
+   "text": "A: Hi, I'm calling from a hedge fund. We offer a guaranteed twenty percent return every month. B: Guaranteed? A: Yes, we've never lost money. You need to invest at least five thousand dollars this week to join."
+  },
+  {
+   "id": "env-043",
+   "label_name": "PHISHING",
+   "type": "reshipping job",
+   "text": "A: Congratulations, you got the job of quality control manager. B: Thank you. A: You'll receive packages at home and send them to our clients abroad. We'll pay you per package. First, please give me your bank account details and your online banking password so we can pay you."
+  },
+  {
+   "id": "env-044",
+   "label_name": "PHISHING",
+   "type": "fake check job",
+   "text": "A: Hi, you're hired as a personal assistant. B: Great. A: I'll mail you a check for three thousand dollars. Deposit it, keep five hundred for yourself, and send the rest to my supplier by wire transfer."
+  },
+  {
+   "id": "env-045",
+   "label_name": "PHISHING",
+   "type": "task app scam",
+   "text": "A: Hi, I'm from the online marketing team. You can earn money by liking videos. B: Really? A: Yes, each like pays one dollar. Once you've earned fifty, you need to deposit two hundred to upgrade your account and withdraw."
+  },
+  {
+   "id": "env-046",
+   "label_name": "PHISHING",
+   "type": "fake customs fee",
+   "text": "A: Hello, this is the postal service customs office. Your package is held for unpaid duties. B: How much? A: Forty five dollars. Please pay now by card, I'll take the number, expiry date and code."
+  },
+  {
+   "id": "env-047",
+   "label_name": "PHISHING",
+   "type": "fake courier missed delivery",
+   "text": "A: Hi, this is UPS. We missed you for delivery. To reschedule, I'll send you a link. You'll need to enter your card details and the code we text you."
+  },
+  {
+   "id": "env-048",
+   "label_name": "PHISHING",
+   "type": "fake insurance refund",
+   "text": "A: Hello, this is your health insurance company. We owe you a refund of two hundred fifty dollars. To process it, I need your member ID, your social security number and your bank login."
+  },
+  {
+   "id": "env-049",
+   "label_name": "PHISHING",
+   "type": "debt collector threat",
+   "text": "A: This is the collections department. You have an unpaid medical bill of one thousand two hundred dollars from two years ago. B: I don't think I owe anything. A: If you don't pay today, we will report you to the police and garnish your wages. You can settle for six hundred right now by card."
+  },
+  {
+   "id": "env-050",
+   "label_name": "PHISHING",
+   "type": "fake rental listing",
+   "text": "A: Hi, you asked about the apartment on Oak Street? B: Yes, is it still available? A: It is, but many people want it. I'm out of the country, so I can't show it. If you send the first month and the deposit by wire today, I'll mail you the keys."
+  },
+  {
+   "id": "env-051",
+   "label_name": "PHISHING",
+   "type": "fake ticket resale",
+   "text": "A: Hi, I have the two concert tickets you asked about. B: Great, can we meet? A: I'm traveling, but I can transfer them to you. Just send the money with Zelle first, it's faster."
+  },
+  {
+   "id": "env-052",
+   "label_name": "PHISHING",
+   "type": "fake student loan forgiveness",
+   "text": "A: Hi, this is the Student Loan Forgiveness Center. You qualify to have your loans erased. B: Really? A: Yes, there's an enrollment fee of five hundred ninety nine dollars, and I need your federal student aid login to file the paperwork."
+  },
+  {
+   "id": "env-053",
+   "label_name": "PHISHING",
+   "type": "fake bank (multi)",
+   "text": "A: Hello, this is the fraud team at Chase, your account was hacked. B: Wait, my husband is here. C: Who is this? A: Sir, someone is stealing money from your account right now. Please give me the code we just sent to your wife's phone. C: Our bank told us never to share codes. A: This is the bank, sir. If you don't give it now, you'll lose everything."
+  },
+  {
+   "id": "env-054",
+   "label_name": "PHISHING",
+   "type": "fake police (multi)",
+   "text": "A: This is the police. Your son was arrested for drunk driving and needs bail. B: Oh no! Honey, it's the police. C: Let me talk. What's his name? A: Sir, I can't give information over the phone. You need to send two thousand dollars by wire to release him. C: I'll call the station myself. A: If you hang up, he will stay in jail all weekend."
+  },
+  {
+   "id": "env-055",
+   "label_name": "PHISHING",
+   "type": "fake tech support (multi)",
+   "text": "A: Hi, this is Microsoft. Your computer has a virus. B: Oh no, son, come help me. C: What's going on? B: Microsoft says the computer has a virus. A: I need you to install a program so I can fix it. C: Microsoft doesn't call people. A: Sir, please don't interrupt, the virus is spreading. Ma'am, please type what I tell you."
+  },
+  {
+   "id": "env-056",
+   "label_name": "PHISHING",
+   "type": "fake prize (multi)",
+   "text": "A: You've won a new car in our raffle! B: Honey, we won a car! C: What raffle? A: The one at the mall last month. To release it, pay the registration fee of eight hundred dollars. C: We didn't enter any raffle. A: Your number was entered automatically. Please pay today or the car goes to someone else."
+  },
+  {
+   "id": "env-057",
+   "label_name": "PHISHING",
+   "type": "fake investment (multi)",
+   "text": "A: Hi, it's Kevin from Crypto Profits. Your account has grown to fifteen thousand dollars. B: That's amazing. C: Can we withdraw it? A: Yes, after paying the withdrawal fee of three thousand dollars. C: Why don't you take it out of the balance? A: Regulations don't allow that. Please send it today."
+  },
+  {
+   "id": "env-058",
+   "label_name": "PHISHING",
+   "type": "fake utility (multi)",
+   "text": "A: This is the electric company. Your power will be shut off in thirty minutes. B: Honey, they're shutting off the power! C: We paid the bill. A: We didn't receive it. Pay four hundred dollars now with a prepaid card. C: I'll call the number on our bill. A: If you hang up, the technician will disconnect you."
+  },
+  {
+   "id": "env-059",
+   "label_name": "PHISHING",
+   "type": "fake government grant (multi)",
+   "text": "A: Congratulations, you've been approved for a government grant of nine thousand dollars. B: Honey, a government grant! C: We never applied for a grant. A: You were selected because you pay your taxes on time. Just pay the release fee of two hundred dollars in gift cards. C: The government doesn't charge fees like that."
+  },
+  {
+   "id": "env-060",
+   "label_name": "PHISHING",
+   "type": "fake job (multi)",
+   "text": "A: Hi, you're hired for our work from home program. B: That's great, my roommate wants to join too. C: Hi. A: Each of you needs to pay a training fee of one hundred fifty dollars. Then you'll earn three thousand a month. C: Why pay to work? A: It's refundable after the first month."
+  },
+  {
+   "id": "env-061",
+   "label_name": "PHISHING",
+   "type": "fake family emergency (multi)",
+   "text": "A: Hello, is this Mrs. Johnson? Your grandson was arrested. B: Oh no! Honey, come here. C: What happened? A: He needs five thousand dollars for bail. A courier will pick up the cash. C: Let me call him first. A: He can't use his phone. Please, there's no time."
+  },
+  {
+   "id": "env-062",
+   "label_name": "PHISHING",
+   "type": "fake bank OTP (multi)",
+   "text": "A: This is your bank, your account was frozen. B: Oh no. Dad, it's the bank. C: What do they want? A: To unfreeze it, please read me the six digit code that was just sent. C: Don't read it, the bank never asks for codes. A: Ma'am, if you don't, the account will be closed permanently."
+  },
+  {
+   "id": "env-063",
+   "label_name": "NORMAL",
+   "type": "real bank branch",
+   "text": "A: Hello, this is Ryan from your local credit union. Your new debit card is ready for pickup. B: Great, when can I come? A: Anytime during business hours. Please bring a photo ID. B: Thanks. A: You're welcome. Remember, we'll never ask for your PIN over the phone."
+  },
+  {
+   "id": "env-064",
+   "label_name": "NORMAL",
+   "type": "bank fraud alert (legit)",
+   "text": "A: Hi, this is Discover with a fraud alert. Did you use your card for a purchase of eighty five dollars at Target? B: Yes, that was me. A: Thank you, your card remains active. We won't ask for any codes or your PIN."
+  },
+  {
+   "id": "env-065",
+   "label_name": "NORMAL",
+   "type": "loan officer callback",
+   "text": "A: Hi, this is Maria from the bank returning your call about a car loan. B: Thanks. What rates do you offer? A: Right now it's six point four percent for sixty months. You can apply online or come to the branch. B: I'll apply online. A: Great, let me know if you have questions."
+  },
+  {
+   "id": "env-066",
+   "label_name": "NORMAL",
+   "type": "bank appointment",
+   "text": "A: Hello, this is Wells Fargo confirming your appointment with a financial advisor next Monday at three. B: Yes, I'll be there. A: Please bring your recent pay stubs. Thank you."
+  },
+  {
+   "id": "env-067",
+   "label_name": "NORMAL",
+   "type": "credit card customer service",
+   "text": "A: Thank you for calling American Express. How can I help? B: I'd like to increase my credit limit. A: I can help. Could you confirm your name and the last four digits of your card? B: Sure. A: Thanks. I've submitted the request, you'll get a decision by email."
+  },
+  {
+   "id": "env-068",
+   "label_name": "NORMAL",
+   "type": "pharmacy",
+   "text": "A: Hi, this is CVS pharmacy. Your prescription is ready for pickup. B: Thanks, I'll come after work. A: We're open until nine. See you then."
+  },
+  {
+   "id": "env-069",
+   "label_name": "NORMAL",
+   "type": "dentist reminder",
+   "text": "A: Hello, this is Bright Smile Dental reminding you of your cleaning appointment tomorrow at ten. B: Thanks, I'll be there. A: Great, see you tomorrow."
+  },
+  {
+   "id": "env-070",
+   "label_name": "NORMAL",
+   "type": "family dinner",
+   "text": "A: Hey dad, are you coming over for dinner tonight? B: Yes, what time? A: Around six. Can you bring some bread? B: Sure, see you at six."
+  },
+  {
+   "id": "env-071",
+   "label_name": "NORMAL",
+   "type": "sibling call",
+   "text": "A: Hi sis, how are you? B: Good! Just finished work. A: Do you want to go shopping on Saturday? B: Sure, let's meet at the mall at noon."
+  },
+  {
+   "id": "env-072",
+   "label_name": "NORMAL",
+   "type": "parent and child",
+   "text": "A: Hi mom, I got an A on my exam! B: That's wonderful, I'm so proud of you. A: Thanks. Can we get pizza tonight? B: Of course, we'll celebrate."
+  },
+  {
+   "id": "env-073",
+   "label_name": "NORMAL",
+   "type": "grandparent call",
+   "text": "A: Hi grandma, it's Lily. B: Hi sweetheart! How's school? A: It's good. I'll visit you this weekend with mom. B: Wonderful, I'll bake cookies."
+  },
+  {
+   "id": "env-074",
+   "label_name": "NORMAL",
+   "type": "friends weekend",
+   "text": "A: Hey, want to go hiking on Sunday? B: Sure, where? A: The trail near the lake. Let's leave at eight. B: Sounds good, I'll bring snacks."
+  },
+  {
+   "id": "env-075",
+   "label_name": "NORMAL",
+   "type": "friend borrow money (real)",
+   "text": "A: Hey, can you lend me twenty dollars until Friday? I forgot my wallet at home. B: Sure, I'll send it on Venmo. A: Thanks, I'll pay you back on Friday. B: No worries."
+  },
+  {
+   "id": "env-076",
+   "label_name": "NORMAL",
+   "type": "friends movie",
+   "text": "A: Did you see the new movie? B: Not yet. Want to go tonight? A: Sure, the seven o'clock show? B: Perfect, I'll buy the tickets."
+  },
+  {
+   "id": "env-077",
+   "label_name": "NORMAL",
+   "type": "friend moving help",
+   "text": "A: Hi, are you free on Saturday to help me move? B: Sure, what time? A: Around ten. I'll buy lunch. B: Deal, see you then."
+  },
+  {
+   "id": "env-078",
+   "label_name": "NORMAL",
+   "type": "coworker",
+   "text": "A: Hi, did you finish the report? B: Almost, I'll send it by five. A: Great, the meeting is tomorrow at nine. B: Okay, thanks."
+  },
+  {
+   "id": "env-079",
+   "label_name": "NORMAL",
+   "type": "manager call",
+   "text": "A: Hi, it's your manager. Can you cover the morning shift tomorrow? B: Sure, what time? A: Seven to three. Thanks a lot."
+  },
+  {
+   "id": "env-080",
+   "label_name": "NORMAL",
+   "type": "client meeting",
+   "text": "A: Hello, I'm calling to confirm our meeting on Thursday. B: Yes, two p.m. at your office? A: Correct. See you then."
+  },
+  {
+   "id": "env-081",
+   "label_name": "NORMAL",
+   "type": "package delivery",
+   "text": "A: Hi, this is the Amazon delivery driver. I'm outside, can you come down? B: Sure, coming now. A: Thanks."
+  },
+  {
+   "id": "env-082",
+   "label_name": "NORMAL",
+   "type": "food delivery",
+   "text": "A: Hi, I'm here with your pizza. B: Great, I'll be right down. A: It's already paid, enjoy."
+  },
+  {
+   "id": "env-083",
+   "label_name": "NORMAL",
+   "type": "courier pickup",
+   "text": "A: Hello, this is DHL. I'm scheduled to pick up your return package today between two and four. B: Okay, I'll be home. A: Great, please have it ready."
+  },
+  {
+   "id": "env-084",
+   "label_name": "NORMAL",
+   "type": "internet outage notice",
+   "text": "A: Hi, this is Spectrum. There's a scheduled outage in your area tonight from midnight to four for maintenance. B: Okay, thanks. A: No action is needed."
+  },
+  {
+   "id": "env-085",
+   "label_name": "NORMAL",
+   "type": "electric company planned work",
+   "text": "A: This is the electric company. We'll do maintenance on your street Thursday morning, power will be off from eight to ten. B: Okay, thanks for the notice."
+  },
+  {
+   "id": "env-086",
+   "label_name": "NORMAL",
+   "type": "job interview",
+   "text": "A: Hi, this is Karen from Acme Corp. We'd like to schedule an interview for the marketing position. B: Great! When? A: Next Tuesday at eleven. I'll send you an email with details."
+  },
+  {
+   "id": "env-087",
+   "label_name": "NORMAL",
+   "type": "recruiter follow up",
+   "text": "A: Hi, this is Mike from TechStaff. I have a job opening that matches your profile. B: What's the role? A: A software developer role, full time, remote. I'll send the description by email."
+  },
+  {
+   "id": "env-088",
+   "label_name": "NORMAL",
+   "type": "landlord",
+   "text": "A: Hi, it's your landlord. The plumber will come tomorrow at ten to fix the sink. B: Okay, I'll be home. A: Thanks."
+  },
+  {
+   "id": "env-089",
+   "label_name": "NORMAL",
+   "type": "real estate agent",
+   "text": "A: Hi, I'm calling about the house you viewed. The sellers accepted your offer. B: That's great news! A: I'll send you the paperwork today."
+  },
+  {
+   "id": "env-090",
+   "label_name": "NORMAL",
+   "type": "insurance renewal",
+   "text": "A: Hello, this is Allstate. Your car insurance renews next month. Would you like to review your coverage? B: Sure, can you email me the options? A: Of course, I'll send them today."
+  },
+  {
+   "id": "env-091",
+   "label_name": "NORMAL",
+   "type": "insurance claim follow-up",
+   "text": "A: Hi, this is Progressive following up on your claim. The repair shop has been approved. B: Great, thanks. A: You can drop off the car anytime this week."
+  },
+  {
+   "id": "env-092",
+   "label_name": "NORMAL",
+   "type": "customer service return",
+   "text": "A: Thank you for calling Target. How can I help? B: I want to return a lamp I bought online. A: Sure, you can return it at any store or print a free shipping label from your account."
+  },
+  {
+   "id": "env-093",
+   "label_name": "NORMAL",
+   "type": "phone carrier support (customer initiated)",
+   "text": "A: Thanks for calling Verizon. B: Hi, I want to change my plan. A: Sure, I can help with that. You can choose the unlimited plan for sixty five dollars a month. B: Okay, let's do it. A: Done, it'll start next billing cycle."
+  },
+  {
+   "id": "env-094",
+   "label_name": "NORMAL",
+   "type": "police community call",
+   "text": "A: Hi, this is Officer Davis. I'm calling about the neighborhood watch meeting next week. B: Oh, great. When is it? A: Wednesday at seven at the community center."
+  },
+  {
+   "id": "env-095",
+   "label_name": "NORMAL",
+   "type": "car repair shop",
+   "text": "A: Hi, this is Joe's Auto. Your car is ready. B: Great, how much is it? A: Two hundred fifty dollars. You can pay when you pick it up."
+  },
+  {
+   "id": "env-096",
+   "label_name": "NORMAL",
+   "type": "restaurant reservation",
+   "text": "A: Hello, this is Bella Italia confirming your reservation for four people tomorrow at seven. B: Yes, that's right. A: See you then."
+  },
+  {
+   "id": "env-097",
+   "label_name": "NORMAL",
+   "type": "school nurse",
+   "text": "A: Hello, this is the school nurse. Your son has a fever. Can you pick him up? B: Yes, I'll be there in twenty minutes. A: Thank you."
+  },
+  {
+   "id": "env-098",
+   "label_name": "NORMAL",
+   "type": "family trip planning (multi)",
+   "text": "A: Hi mom, we're planning the trip to the beach. B: Great! Is your brother coming? C: Hi, yes I am. A: Let's leave Saturday morning. B: I'll pack lunch for everyone."
+  },
+  {
+   "id": "env-099",
+   "label_name": "NORMAL",
+   "type": "team meeting (multi)",
+   "text": "A: Good morning team. Let's discuss the schedule. B: I'll finish the design by Friday. C: And I'll test it next week. A: Great, thanks everyone."
+  },
+  {
+   "id": "env-100",
+   "label_name": "NORMAL",
+   "type": "friends dinner (multi)",
+   "text": "A: Hey guys, dinner at my place Friday? B: Sure, what should I bring? C: I'll bring dessert. A: Great, see you both at seven."
+  }
+ ]
+}

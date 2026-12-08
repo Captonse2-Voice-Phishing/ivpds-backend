@@ -1,0 +1,32 @@
+{
+ "reviewed": 100,
+ "reviewer": "claude (not human)",
+ "date": "2026-12-08",
+ "ratings": {
+  "usable": 69,
+  "good": 24,
+  "broken": 7
+ },
+ "broken_rate": 0.07,
+ "label_still_correct_no": 7,
+ "by_source": {
+  "translated_from_vi:ivpds_generated_vi/broken": 3,
+  "translated_from_vi:ivpds_generated_vi/good": 20,
+  "translated_from_vi:ivpds_generated_vi/usable": 25,
+  "translated_from_vi:ivpds_handwritten_vi/good": 4,
+  "translated_from_vi:ivpds_handwritten_vi/usable": 44,
+  "translated_from_vi:youtube_calls/broken": 4
+ },
+ "threshold": "broken <= 10% (PLAN E5)",
+ "passed": true,
+ "criteria": {
+  "good": "meaning and the scam/normal cues preserved, readable English",
+  "usable": "errors (wrong pronouns, odd wording, lost details) but the cues that decide the label survive",
+  "broken": "incoherent, or a key cue reversed/lost so the label is no longer supported by the text"
+ },
+ "findings": [
+  "all 4 youtube_calls translations (ASR transcripts of real calls) are broken: recommend excluding translated_from_vi:youtube_calls from training",
+  "systematic weakness: Vietnamese kinship pronouns (anh/chị/em/cháu) make the model reverse who asks whom (\"read me your OTP\" -> \"I read you the code\"); 3/96 non-YouTube rows broken this way, more rows usable-with-reversal",
+  "money amounts verified automatically: 3,506 rows with VND amounts, 0 mismatches between converted VI amounts and EN amounts"
+ ]
+}

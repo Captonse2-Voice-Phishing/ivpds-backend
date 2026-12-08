@@ -1,14 +1,16 @@
+import gc
 import subprocess
 from pathlib import Path
 
 import pytest
 
 # Imported first: it sets AI_API_KEY before the app reads its settings.
-from helpers import API_KEY, SPEECH_TEXT, make_settings
+from helpers import API_KEY, SPEECH_TEXT, SPEECH_TEXT_EN, make_settings
 
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.main import create_app  # noqa: E402
+from app.language import WhisperLanguageDetector  # noqa: E402
 from app.stt import WhisperTranscriber  # noqa: E402
 
 
@@ -42,11 +44,12 @@ def samples(tmp_path_factory) -> dict[str, Path]:
     folder = tmp_path_factory.mktemp("audio")
     files = {name: folder / name for name in [
         "speech.wav", "speech.mp3", "speech.m4a", "speech.ogg", "speech.webm", "speech.flac", "speech.3gp",
-        "speech.aac", "tone_stereo_44k.wav", "silence.wav", "video.mp4",
+        "speech.aac", "speech_en.wav", "tone_stereo_44k.wav", "silence.wav", "video.mp4",
         "text.wav", "empty.wav", "playlist.wav", "concat.wav",
     ]}
 
     _run("espeak-ng", "-v", "vi", "-s", "140", "-w", files["speech.wav"], SPEECH_TEXT)
+    _run("espeak-ng", "-v", "en-us", "-s", "150", "-w", files["speech_en.wav"], SPEECH_TEXT_EN)
     for name, codec in [
         ("speech.mp3", ["-c:a", "libmp3lame"]),
         ("speech.m4a", ["-c:a", "aac"]),
@@ -84,3 +87,46 @@ def whisper() -> WhisperTranscriber:
         beam_size=settings.whisper_beam_size,
         cpu_threads=settings.whisper_cpu_threads,
     )
+
+
+# Module scope, not session: the English models are only used in test_language.py, and keeping them loaded while
+# later test modules load PhoWhisper and PhoBERT again runs a Docker VM with 8 GB out of memory.
+@pytest.fixture(scope="module")
+def english_whisper():
+    """The real English Whisper model (AI_WHISPER_MODEL_EN), loaded once per test module."""
+    settings = make_settings()
+    _skip_unless_mounted(settings.whisper_model_en)
+    model = WhisperTranscriber(
+        model=settings.whisper_model_en,
+        compute_type=settings.whisper_compute_type_en,
+        language="en",
+        beam_size=settings.whisper_beam_size,
+        cpu_threads=settings.whisper_cpu_threads,
+    )
+    yield model
+    del model
+    gc.collect()
+
+
+@pytest.fixture(scope="module")
+def language_detector():
+    """The real language detection model (AI_LANGUAGE_DETECTOR_MODEL), loaded once per test module."""
+    settings = make_settings()
+    _skip_unless_mounted(settings.language_detector_model)
+    detector = WhisperLanguageDetector(
+        model=settings.language_detector_model,
+        compute_type=settings.whisper_compute_type,
+        cpu_threads=settings.whisper_cpu_threads,
+        windows=settings.language_detection_windows,
+        window_seconds=settings.language_detection_window_seconds,
+        threshold=settings.language_detection_threshold,
+    )
+    yield detector
+    del detector
+    gc.collect()
+
+
+def _skip_unless_mounted(model: str) -> None:
+    """The English models are not in the image: they are fetched with tools/stt_models_fetch.py and mounted."""
+    if "/" in model and not (Path(model) / "model.bin").is_file():
+        pytest.skip(f"{model} is not mounted (run tools/stt_models_fetch.py and mount ai/models/stt)")

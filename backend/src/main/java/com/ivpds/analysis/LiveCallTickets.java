@@ -25,7 +25,7 @@ import org.springframework.stereotype.Component;
 public class LiveCallTickets {
 
     /** Cuộc gọi mà một vé cho phép truyền âm thanh. */
-    public record Ticket(UUID callId, UUID analysisId, UUID userId, Instant expiresAt) {
+    public record Ticket(UUID callId, UUID analysisId, UUID userId, String language, Instant expiresAt) {
     }
 
     private final SecureRandom random = new SecureRandom();
@@ -41,11 +41,11 @@ public class LiveCallTickets {
     }
 
     /** Phát một vé mới cho cuộc gọi vừa mở. */
-    public String issue(UUID callId, UUID analysisId, UUID userId) {
+    public String issue(UUID callId, UUID analysisId, UUID userId, String language) {
         byte[] bytes = new byte[32];
         random.nextBytes(bytes);
         String value = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-        tickets.put(value, new Ticket(callId, analysisId, userId, Instant.now().plus(ttl)));
+        tickets.put(value, new Ticket(callId, analysisId, userId, language, Instant.now().plus(ttl)));
         return value;
     }
 

@@ -1,0 +1,375 @@
+{
+  "language": "en",
+  "risk_engine_version": "2026.12.1-en",
+  "ruleset_version": "2026.12.3-en",
+  "parameters": {
+    "version": "2026.12.1-en",
+    "model_weight": 70.0,
+    "rule_score_cap": 35.0,
+    "pattern_bonus": 25.0,
+    "indicator_points": {
+      "LOW": 3.0,
+      "MEDIUM": 8.0,
+      "HIGH": 15.0
+    },
+    "severity_points": {
+      "LOW": 3.0,
+      "MEDIUM": 8.0,
+      "HIGH": 20.0
+    },
+    "medium_threshold": 30,
+    "high_threshold": 60,
+    "short_text_words": 45,
+    "short_text_support": 17.0,
+    "long_text_words": 300,
+    "long_text_clear_probability": 0.02
+  },
+  "final_test_included": true,
+  "detected_means": "risk level MEDIUM or HIGH",
+  "sets": {
+    "validation_en (real)": {
+      "scam": {
+        "total": 0,
+        "levels": {}
+      },
+      "normal": {
+        "total": 1089,
+        "levels": {
+          "LOW": 1085,
+          "HIGH": 1,
+          "MEDIUM": 3
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 0,
+        "normal_flagged": 4
+      },
+      "model_only": {
+        "scam_missed": 0,
+        "normal_flagged": 1
+      },
+      "rule_only": {
+        "scam_missed": 0,
+        "normal_flagged": 93
+      }
+    },
+    "validation_en (synthetic)": {
+      "scam": {
+        "total": 1167,
+        "levels": {
+          "HIGH": 737,
+          "MEDIUM": 391,
+          "LOW": 39
+        }
+      },
+      "normal": {
+        "total": 934,
+        "levels": {
+          "LOW": 860,
+          "HIGH": 16,
+          "MEDIUM": 58
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 39,
+        "normal_flagged": 74
+      },
+      "model_only": {
+        "scam_missed": 42,
+        "normal_flagged": 40
+      },
+      "rule_only": {
+        "scam_missed": 780,
+        "normal_flagged": 44
+      }
+    },
+    "validation_en_context (synthetic)": {
+      "scam": {
+        "total": 62,
+        "levels": {
+          "HIGH": 55,
+          "MEDIUM": 4,
+          "LOW": 3
+        }
+      },
+      "normal": {
+        "total": 38,
+        "levels": {
+          "LOW": 38
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 3,
+        "normal_flagged": 0
+      },
+      "model_only": {
+        "scam_missed": 7,
+        "normal_flagged": 0
+      },
+      "rule_only": {
+        "scam_missed": 1,
+        "normal_flagged": 0
+      }
+    },
+    "validation_en_robocall (synthetic)": {
+      "scam": {
+        "total": 120,
+        "levels": {
+          "HIGH": 113,
+          "MEDIUM": 5,
+          "LOW": 2
+        }
+      },
+      "normal": {
+        "total": 80,
+        "levels": {
+          "LOW": 59,
+          "MEDIUM": 12,
+          "HIGH": 9
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 2,
+        "normal_flagged": 21
+      },
+      "model_only": {
+        "scam_missed": 3,
+        "normal_flagged": 20
+      },
+      "rule_only": {
+        "scam_missed": 7,
+        "normal_flagged": 0
+      }
+    },
+    "tune_en_robocall_real (real)": {
+      "scam": {
+        "total": 324,
+        "levels": {
+          "HIGH": 268,
+          "MEDIUM": 22,
+          "LOW": 34
+        }
+      },
+      "normal": {
+        "total": 3,
+        "levels": {
+          "LOW": 3
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 34,
+        "normal_flagged": 0
+      },
+      "model_only": {
+        "scam_missed": 43,
+        "normal_flagged": 0
+      },
+      "rule_only": {
+        "scam_missed": 41,
+        "normal_flagged": 0
+      }
+    },
+    "test_real_calls_en (real)": {
+      "scam": {
+        "total": 128,
+        "levels": {
+          "HIGH": 79,
+          "MEDIUM": 25,
+          "LOW": 24
+        }
+      },
+      "normal": {
+        "total": 377,
+        "levels": {
+          "LOW": 370,
+          "HIGH": 2,
+          "MEDIUM": 5
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 24,
+        "normal_flagged": 7
+      },
+      "model_only": {
+        "scam_missed": 33,
+        "normal_flagged": 2
+      },
+      "rule_only": {
+        "scam_missed": 50,
+        "normal_flagged": 5
+      }
+    },
+    "test_en_context (synthetic)": {
+      "scam": {
+        "total": 32,
+        "levels": {
+          "HIGH": 31,
+          "LOW": 1
+        }
+      },
+      "normal": {
+        "total": 18,
+        "levels": {
+          "LOW": 16,
+          "HIGH": 2
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 1,
+        "normal_flagged": 2
+      },
+      "model_only": {
+        "scam_missed": 1,
+        "normal_flagged": 2
+      },
+      "rule_only": {
+        "scam_missed": 4,
+        "normal_flagged": 1
+      }
+    },
+    "test_en_native_synth (synthetic)": {
+      "scam": {
+        "total": 266,
+        "levels": {
+          "HIGH": 265,
+          "MEDIUM": 1
+        }
+      },
+      "normal": {
+        "total": 279,
+        "levels": {
+          "LOW": 250,
+          "MEDIUM": 23,
+          "HIGH": 6
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 0,
+        "normal_flagged": 29
+      },
+      "model_only": {
+        "scam_missed": 1,
+        "normal_flagged": 8
+      },
+      "rule_only": {
+        "scam_missed": 32,
+        "normal_flagged": 25
+      }
+    },
+    "test_en_native_synth (real)": {
+      "scam": {
+        "total": 0,
+        "levels": {}
+      },
+      "normal": {
+        "total": 526,
+        "levels": {
+          "LOW": 514,
+          "MEDIUM": 12
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 0,
+        "normal_flagged": 12
+      },
+      "model_only": {
+        "scam_missed": 0,
+        "normal_flagged": 1
+      },
+      "rule_only": {
+        "scam_missed": 0,
+        "normal_flagged": 10
+      }
+    },
+    "TOTAL tuning sets": {
+      "scam": {
+        "total": 1673,
+        "levels": {
+          "HIGH": 1173,
+          "MEDIUM": 422,
+          "LOW": 78
+        }
+      },
+      "normal": {
+        "total": 2144,
+        "levels": {
+          "LOW": 2045,
+          "HIGH": 26,
+          "MEDIUM": 73
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 78,
+        "normal_flagged": 99
+      },
+      "model_only": {
+        "scam_missed": 95,
+        "normal_flagged": 61
+      },
+      "rule_only": {
+        "scam_missed": 829,
+        "normal_flagged": 137
+      }
+    },
+    "TOTAL tuning sets (real)": {
+      "scam": {
+        "total": 324,
+        "levels": {
+          "HIGH": 268,
+          "MEDIUM": 22,
+          "LOW": 34
+        }
+      },
+      "normal": {
+        "total": 1092,
+        "levels": {
+          "LOW": 1088,
+          "HIGH": 1,
+          "MEDIUM": 3
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 34,
+        "normal_flagged": 4
+      },
+      "model_only": {
+        "scam_missed": 43,
+        "normal_flagged": 1
+      },
+      "rule_only": {
+        "scam_missed": 41,
+        "normal_flagged": 93
+      }
+    },
+    "TOTAL final test (new calls)": {
+      "scam": {
+        "total": 426,
+        "levels": {
+          "HIGH": 375,
+          "MEDIUM": 26,
+          "LOW": 25
+        }
+      },
+      "normal": {
+        "total": 1200,
+        "levels": {
+          "LOW": 1150,
+          "HIGH": 10,
+          "MEDIUM": 40
+        }
+      },
+      "risk_engine": {
+        "scam_missed": 25,
+        "normal_flagged": 50
+      },
+      "model_only": {
+        "scam_missed": 35,
+        "normal_flagged": 13
+      },
+      "rule_only": {
+        "scam_missed": 86,
+        "normal_flagged": 41
+      }
+    }
+  }
+}

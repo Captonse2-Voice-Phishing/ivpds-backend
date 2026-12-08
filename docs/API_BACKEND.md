@@ -273,6 +273,7 @@ Một "cuộc gọi" là một bản ghi gồm: số người gọi (nếu biế
 | `callerNumber` | Không | Số người gọi |
 | `calledAt` | Không | Thời điểm cuộc gọi diễn ra (ISO 8601) |
 | `source` | Không | `UPLOADED` (mặc định: chọn file từ máy) hoặc `RECORDED` (ghi âm trong ứng dụng). `LIVE` không dùng được ở đây |
+| `language` | Không | Ngôn ngữ cuộc gọi: `vi` (mặc định), `en`, hoặc `auto` (AI service tự phát hiện). Giá trị khác trả `400 INVALID_LANGUAGE`. Ngôn ngữ thực sự dùng để phân tích nằm trong kết quả phân tích (`language`, `languageSource`, `languageConfirmationRequired`) |
 
 ```bash
 curl -X POST http://127.0.0.1:8080/api/v1/calls \
@@ -288,6 +289,7 @@ Trả `201`:
   "callerNumber": "+84901234567",
   "calledAt": null,
   "source": "RECORDED",
+  "language": "vi",
   "createdAt": "2026-10-10T06:15:30Z",
   "audio": {
     "id": "a41e...",
@@ -419,10 +421,10 @@ Dành cho ứng dụng tự thực hiện cuộc gọi (VoIP): âm thanh đượ
 ### POST `/api/v1/live-calls` — Mở cuộc gọi
 
 ```json
-{ "callerNumber": "0901234567" }
+{ "callerNumber": "0901234567", "language": "en" }
 ```
 
-`callerNumber` không bắt buộc. Trả `201`:
+`callerNumber` không bắt buộc. `language`: `vi` (mặc định), `en`, hoặc `auto` (AI service phát hiện từ khoảng 10 giây lời nói đầu rồi gửi sự kiện `language` và khóa cho cả cuộc gọi); giá trị khác trả `400 INVALID_LANGUAGE`. Trả `201`:
 
 ```json
 {
@@ -462,6 +464,7 @@ Giống danh sách cuộc gọi nhưng kèm kết quả phân tích mới nhất
 | `status` | `PENDING` / `PROCESSING` / `COMPLETED` / `FAILED` (trạng thái của lần phân tích mới nhất) |
 | `from`, `to` | Khoảng thời điểm gửi cuộc gọi lên (ISO 8601) |
 | `callerNumber` | Một phần chữ số của số người gọi |
+| `language` | `vi` / `en`: ngôn ngữ lần phân tích mới nhất đã dùng (chưa có transcript thì theo ngôn ngữ người dùng chọn); `auto`: cuộc gọi chọn auto chưa có transcript |
 | `page`, `size` | Phân trang |
 
 Ví dụ: `GET /api/v1/history?riskLevel=HIGH&callerNumber=0901&size=10`

@@ -1,0 +1,610 @@
+{
+ "author": "claude",
+ "qa_reviewer": "claude (not human)",
+ "synthetic": true,
+ "written": "2026-12-08",
+ "note": "Synthetic English robocall/voicemail transcripts for IVPDS rule tuning and validation. Fictional; no real data.",
+ "purpose": "rule tuning and validation only (not training)",
+ "dialogues": [
+  {
+   "id": "enr-b-001",
+   "label_name": "PHISHING",
+   "type": "vacation_prize",
+   "text": "Congratulations! You have been selected to receive a complimentary three night stay in the Bahamas plus a seven day cruise for two. This is not a sales call. Our records show you participated in a survey last month and your name was chosen. To claim your vacation package before it expires at midnight tonight, press 1 now to speak with a travel coordinator. Press 9 to be removed from our list."
+  },
+  {
+   "id": "enr-b-002",
+   "label_name": "PHISHING",
+   "type": "vacation_prize",
+   "text": "hello this is a courtesy call from sunwave resorts youve won a free 5 day 4 night hotel stay in orlando florida all you pay is the port taxes and fees press one to claim your prize now this offer is only valid for the next 24 hours"
+  },
+  {
+   "id": "enr-b-003",
+   "label_name": "PHISHING",
+   "type": "vacation_prize",
+   "text": "...ected as one of our lucky winners for an all inclusive cruise to the Caribbean. Your reservation is being held under your phone number but we must confirm your identity and a small booking deposit. Stay on the line and an agent will assist you shortly."
+  },
+  {
+   "id": "enr-b-004",
+   "label_name": "PHISHING",
+   "type": "vacation_prize",
+   "text": "hi its jenny from the travel rewards center sorry i missed you you got a free vacation voucher that was registered to your number its about to expire so call us back at 555 0142 we just need to verify the card for the resort fee thanks bye"
+  },
+  {
+   "id": "enr-b-005",
+   "label_name": "PHISHING",
+   "type": "vacation_prize",
+   "text": "This is an important message regarding your hotel reward points. You have earned two free nights at any participating resort, but your points will be forfeited today if not redeemed. Press one to redeem now and have your credit card ready for verification of the reward."
+  },
+  {
+   "id": "enr-b-006",
+   "label_name": "PHISHING",
+   "type": "student_loan",
+   "text": "This message is for borrowers with federal student loans. Due to new government forgiveness programs, you may qualify to have your balance reduced or fully eliminated. However the enrollment deadline is this Friday. Press 1 now to speak with a student loan specialist and see if you qualify."
+  },
+  {
+   "id": "enr-b-007",
+   "label_name": "PHISHING",
+   "type": "student_loan",
+   "text": "hi this is the student loan department calling about your account your loan is now eligible for forgiveness under the new federal guidelines but your file will be closed if we dont hear back press one or call 555 0119 have your fsa id ready"
+  },
+  {
+   "id": "enr-b-008",
+   "label_name": "PHISHING",
+   "type": "student_loan",
+   "text": "Final notice. Your student loan is in default status and your wages may be garnished starting next month. You have been pre approved for a consolidation program that can lower your payment to zero. To stop collection, press one now. A one time processing fee applies."
+  },
+  {
+   "id": "enr-b-009",
+   "label_name": "PHISHING",
+   "type": "student_loan",
+   "text": "...regarding the student debt relief act, your application was flagged as incomplete. Please call the education processing center back at 555-0177 at your earliest convenience to verify your social security number and avoid losing your eligibility."
+  },
+  {
+   "id": "enr-b-010",
+   "label_name": "PHISHING",
+   "type": "student_loan",
+   "text": "attention borrowers this is a message from the loan forgiveness services we noticed you have not applied for your student lone forgiveness benefit this program end soon press 1 to speak to a counselor"
+  },
+  {
+   "id": "enr-b-011",
+   "label_name": "PHISHING",
+   "type": "legal_case_file",
+   "text": "This message is intended for you. My name is Officer Daniel Brooks from the legal department. We have a case file registered under your name and social security number. You are being sued for fraudulent activity. Before this goes to the county courthouse, call us back immediately at 555-0123. Ignoring this message will be an intentional second attempt to avoid initial appearance."
+  },
+  {
+   "id": "enr-b-012",
+   "label_name": "PHISHING",
+   "type": "legal_case_file",
+   "text": "this call is from the legal department regarding a pending case against you if you do not respond to this message within 24 hours legal action will be taken press 1 to be connected to the case officer"
+  },
+  {
+   "id": "enr-b-013",
+   "label_name": "PHISHING",
+   "type": "legal_case_file",
+   "text": "Hello, this is a time sensitive message from the litigation unit. A complaint has been filed in your name and there is a case number attached to your file. To avoid the proceedings and an arrest, press one now to speak with an attorney. This is your final notice."
+  },
+  {
+   "id": "enr-b-014",
+   "label_name": "PHISHING",
+   "type": "legal_case_file",
+   "text": "we are calling in regard to a legal matter there is a lawsuit filed under your name for unpaid debt to know more about this case and to resolve it out of court please call 555 0164 and reference your case number before the end of business today"
+  },
+  {
+   "id": "enr-b-015",
+   "label_name": "PHISHING",
+   "type": "legal_case_file",
+   "text": "...ttempt to reach you before your file is forwarded to the district attorney. Once forwarded, we cannot stop the process. Press nine to speak with a representative regarding your case. Again, this is your final notice. Once the file is sent we are not able to help you anymore, so act now."
+  },
+  {
+   "id": "enr-b-016",
+   "label_name": "PHISHING",
+   "type": "police_warrant",
+   "text": "This is Sergeant Mike Harlow with the county sheriff's office. There is an active warrant for your arrest due to missed jury duty. To avoid being taken into custody, you must pay the fine immediately. Call 555-0188 right away. Do not discuss this with anyone."
+  },
+  {
+   "id": "enr-b-017",
+   "label_name": "PHISHING",
+   "type": "police_warrant",
+   "text": "this is an urgent message from the police department a warrant has been issued for your arrest local officers will be dispatched to your address if you do not call us back press one now to speak with an officer"
+  },
+  {
+   "id": "enr-b-018",
+   "label_name": "PHISHING",
+   "type": "police_warrant",
+   "text": "We are calling from the federal crime unit. Your identity has been linked to illegal drug trafficking across the border. Your bank accounts will be frozen and a warrant will be issued. Press 1 to talk to the investigating officer about clearing your name."
+  },
+  {
+   "id": "enr-b-019",
+   "label_name": "PHISHING",
+   "type": "police_warrant",
+   "text": "...and that is why your arrest warrant has been released. You must stay on the line and the officer will guide you how to settle the bail amount with gift cards or a bank transfer today."
+  },
+  {
+   "id": "enr-b-020",
+   "label_name": "PHISHING",
+   "type": "police_warrant",
+   "text": "hello this message is from the sherif department about a warrant in your name for failure to appear you can resolve this by phone press 9 now or officers will come to your home or work place"
+  },
+  {
+   "id": "enr-b-021",
+   "label_name": "PHISHING",
+   "type": "package_delivery",
+   "text": "Hello, this is an automated message from the delivery service. We attempted to deliver your package today but no one was available. Your parcel is now on hold. Press one to confirm your address and pay a small redelivery fee, or your package will be returned to the sender."
+  },
+  {
+   "id": "enr-b-022",
+   "label_name": "PHISHING",
+   "type": "package_delivery",
+   "text": "your package could not be delivered due to an incomplete address please press 1 to update your details and provide your card for the customs charge otherwise it will be destroyed in 48 hours Please make sure you have your card with you. This is a one time attempt and we will not call again."
+  },
+  {
+   "id": "enr-b-023",
+   "label_name": "PHISHING",
+   "type": "package_delivery",
+   "text": "This is the shipping department. A package with your name is being held at our warehouse. To release the shipment we need to verify your date of birth and billing information. Call us back at 555-0131."
+  },
+  {
+   "id": "enr-b-024",
+   "label_name": "PHISHING",
+   "type": "package_delivery",
+   "text": "hi there were notifying you about a failed delivery attemp for your parcel tracking number ending in 4 4 7 press one to speak with a customer care agent and reschedule Our office hours are 8 am to 8 pm. If we dont hear from you the package go back to the warehouse and will be disposed."
+  },
+  {
+   "id": "enr-b-025",
+   "label_name": "PHISHING",
+   "type": "package_delivery",
+   "text": "...ed to deliver your order. Because of the delay, a storage fee is being charged daily. To stop the charges and confirm your delivery, please stay on the line. Thank you for choosing our delivery service, we are here to serve you."
+  },
+  {
+   "id": "enr-b-026",
+   "label_name": "PHISHING",
+   "type": "loan_approval",
+   "text": "Good news! You have been pre approved for a personal loan of up to fifty thousand dollars with no credit check. This offer is only available today. Press 1 now to speak with a loan officer and receive your funds within 24 hours. A small insurance deposit is required."
+  },
+  {
+   "id": "enr-b-027",
+   "label_name": "PHISHING",
+   "type": "loan_approval",
+   "text": "hi this is the loan processing center calling about your application its been approved we just need to verify your bank account to send the money press one to finish your approval its quick and easy you dont need good credit and theres no paperwork just a few questions and the money will be in your account by tomorrow"
+  },
+  {
+   "id": "enr-b-028",
+   "label_name": "PHISHING",
+   "type": "loan_approval",
+   "text": "Congratulations, your business loan application has been approved. To release the funds we need you to purchase a prepaid card for the first payment as a guarantee. Call our finance team at 555-0154. Failure to do so within 48 hours will cancel your approval and the funds will go to the next applicant on our list."
+  },
+  {
+   "id": "enr-b-029",
+   "label_name": "PHISHING",
+   "type": "loan_approval",
+   "text": "...urgent message about your loan approval you qualify for 25 thousand dollars cash with low interest regardless of bad credit press 1 to talk to an agent offer ends tonight if you are not interested press 2 but remember this is a one time chance and spots are limited for the month"
+  },
+  {
+   "id": "enr-b-030",
+   "label_name": "PHISHING",
+   "type": "loan_approval",
+   "text": "Hello, this is a follow up from Capital Advance Lending. You were approved for an emergency loan. Our underwriting team needs your online banking login to verify income. Please press one or call 555-0109."
+  },
+  {
+   "id": "enr-b-031",
+   "label_name": "PHISHING",
+   "type": "subscription_refund",
+   "text": "Hello, this is from the technical support department. Your computer protection subscription was automatically renewed for 399 dollars. If you did not authorize this charge and would like a refund, press 1 to speak with a refund agent."
+  },
+  {
+   "id": "enr-b-032",
+   "label_name": "PHISHING",
+   "type": "subscription_refund",
+   "text": "this call is regarding your geek tech support auto renewal of 299 dollars and 99 cents it will be deducted from your account today if you want to cancel and get refund press one now"
+  },
+  {
+   "id": "enr-b-033",
+   "label_name": "PHISHING",
+   "type": "subscription_refund",
+   "text": "We are calling to inform you that you are owed a refund of 189 dollars because our company is shutting down its service. To process your refund, we need remote access to your computer. Stay on the line for a technician."
+  },
+  {
+   "id": "enr-b-034",
+   "label_name": "PHISHING",
+   "type": "subscription_refund",
+   "text": "...charge on your account for the annual membership. If you wish to cancel this order and receive a full refund, please call our cancellation department at 555-0172 immediately. Please do not hang up. Your refund is time sensitive and can only be processed today by our billing team."
+  },
+  {
+   "id": "enr-b-035",
+   "label_name": "PHISHING",
+   "type": "subscription_refund",
+   "text": "hi this is a message from your antivirus provider your licence has expired and was renewed with a fee of 499 dollars to stop this payment press 1 and a agent will help you cancel"
+  },
+  {
+   "id": "enr-b-036",
+   "label_name": "PHISHING",
+   "type": "embassy_parcel",
+   "text": "Hello, this is the Chinese embassy. You have an important document waiting for pick up. Your passport may be involved in an investigation. Press one to speak with an officer. For Mandarin, press nine."
+  },
+  {
+   "id": "enr-b-037",
+   "label_name": "PHISHING",
+   "type": "embassy_parcel",
+   "text": "this is a message from the consulate we have a parcel under your name that contains suspicious documents and bank cards the package has been seized press one for more information a officer will explain the procedure to you if you do not respond your name will be added to the international blacklist"
+  },
+  {
+   "id": "enr-b-038",
+   "label_name": "PHISHING",
+   "type": "embassy_parcel",
+   "text": "...the consulate general. There is an urgent notice concerning your visa. Your identity was used to send an illegal package overseas. Please press 1 to connect with the investigation department immediately. Failure to respond may result in the suspension of your passport and further legal consequences in your country of residence."
+  },
+  {
+   "id": "enr-b-039",
+   "label_name": "PHISHING",
+   "type": "embassy_parcel",
+   "text": "Hello, this is the express courier office on behalf of the embassy. A parcel sent in your name was returned with fake passports inside. The police have been notified. Press one to speak with customer service to clear this."
+  },
+  {
+   "id": "enr-b-040",
+   "label_name": "PHISHING",
+   "type": "embassy_parcel",
+   "text": "important notice from the embassy your document is expiring and will be cancelled if you dont process it today press nine to talk to staff this is the last notification after today the embassy will not be responsible for your document"
+  },
+  {
+   "id": "enr-b-041",
+   "label_name": "PHISHING",
+   "type": "energy_rebate",
+   "text": "Hi, this is a message from the state energy rebate program. Our records show your household qualifies for a rebate of up to 500 dollars on your electric bill. Press 1 now to claim your rebate before the program closes this week."
+  },
+  {
+   "id": "enr-b-042",
+   "label_name": "PHISHING",
+   "type": "energy_rebate",
+   "text": "hello were calling homeowners in your area because the government is now paying for solar panels on your roof at no cost to you press one to see if your home qualify before the funding runs out"
+  },
+  {
+   "id": "enr-b-043",
+   "label_name": "PHISHING",
+   "type": "energy_rebate",
+   "text": "This is your electric utility. Your account is past due and power will be disconnected in thirty minutes. To avoid disconnection, press one to make a payment immediately with a prepaid card. Do not hang up. Our billing department is waiting to process your payment. This is your last warning before the truck is sent out."
+  },
+  {
+   "id": "enr-b-044",
+   "label_name": "PHISHING",
+   "type": "energy_rebate",
+   "text": "...you were overcharged on your utility bill and are eligible for a refund. To receive the credit, call 555-0136 and provide your account number and banking details for direct deposit. If you dont call by friday the rebate will be given to another household and you will lose the credit for this year."
+  },
+  {
+   "id": "enr-b-045",
+   "label_name": "PHISHING",
+   "type": "energy_rebate",
+   "text": "attention customer you have a pending energy credit discount on your gas and light bill this is a limited time offer press 1 to speak with a representative and lock in your rate this rate is only available to the first 100 customers who respond today dont miss out on these savings"
+  },
+  {
+   "id": "enr-b-046",
+   "label_name": "PHISHING",
+   "type": "fake_order",
+   "text": "This is Amazon. We are calling about a suspicious purchase on your account for an iPhone 14 Pro Max totaling 1,499 dollars. If you did not authorize this order, press 1 to speak with an Amazon representative."
+  },
+  {
+   "id": "enr-b-047",
+   "label_name": "PHISHING",
+   "type": "fake_order",
+   "text": "hello this is apple support your icloud account has been compromised and someone is trying to make purchases press one now to talk to a apple advisor if you ignore this message your account will be locked and all your apple devices will stop working within the next hour"
+  },
+  {
+   "id": "enr-b-048",
+   "label_name": "PHISHING",
+   "type": "fake_order",
+   "text": "...order for a MacBook Air has been placed on your account and will be shipped today. To cancel, please press one. Otherwise, the amount will be charged to your card on file. To keep your account active, simply do nothing. Otherwise press 1 now and our cancellation team will process the refund to your card."
+  },
+  {
+   "id": "enr-b-049",
+   "label_name": "PHISHING",
+   "type": "fake_order",
+   "text": "this is a message from amazon prime your prime membership will be renewed today for 1 4 9 dollars if you wish to cancel press 1 or call 555 0158"
+  },
+  {
+   "id": "enr-b-050",
+   "label_name": "PHISHING",
+   "type": "fake_order",
+   "text": "Dear customer, this is Amazon security. A purchase of a gaming laptop was made from your account in another state. Stay on the line to be transferred to our fraud department. your number has been flagged and we need to confirm your identity with your full social and date of birth before the case is sent to the federal court"
+  },
+  {
+   "id": "enr-b-051",
+   "label_name": "PHISHING",
+   "type": "ssa_suspended",
+   "text": "This call is from the Social Security Administration. Your social security number has been suspended due to suspicious activity. To avoid legal action, press one to speak with an officer immediately."
+  },
+  {
+   "id": "enr-b-052",
+   "label_name": "PHISHING",
+   "type": "ssa_suspended",
+   "text": "the reason you are receiving this call is because your social security number has been used in a crime in texas your ssn will be blocked press one to talk to a federal agent"
+  },
+  {
+   "id": "enr-b-053",
+   "label_name": "PHISHING",
+   "type": "ssa_suspended",
+   "text": "...your social security benefits will be stopped because of fraudulent activity. Your number will be cancelled within 24 hours. Please call back at 555-0146 to reactivate. Failure to make the payment today will result in your arrest and your driver license being suspended. Call now."
+  },
+  {
+   "id": "enr-b-054",
+   "label_name": "PHISHING",
+   "type": "ssa_suspended",
+   "text": "Hello, this is an urgent message from the social security office. A suspicious car was found near the border with drugs and your social. To speak to an agent and avoid arrest, press one now."
+  },
+  {
+   "id": "enr-b-055",
+   "label_name": "PHISHING",
+   "type": "ssa_suspended",
+   "text": "this is officer tom becker from the ssa your social has been compromised and we need to issue you a new one to protect your money transfer it to a secure account press 1 now"
+  },
+  {
+   "id": "enr-b-056",
+   "label_name": "PHISHING",
+   "type": "irs_tax",
+   "text": "This is the Internal Revenue Service. We are filing a lawsuit against you for tax evasion. If you do not call us back immediately, you will be arrested. Our number is 555-0111. if you do not press one now this matter will be forwarded to the local police and a arrest warrant will be issued under your name"
+  },
+  {
+   "id": "enr-b-057",
+   "label_name": "PHISHING",
+   "type": "irs_tax",
+   "text": "final notice from the irs there are legal proceedings against you for unpaid taxes local police are on the way to your house press one to speak with a tax officer and settle your debt"
+  },
+  {
+   "id": "enr-b-058",
+   "label_name": "PHISHING",
+   "type": "irs_tax",
+   "text": "...owe back taxes and there is a lien being placed on your property. To avoid wage garnishment, press 1 and make a payment using iTunes cards or Google Play cards. Please do not ignore this call. The penalty increases each day and we can only offer this settlement option during this call."
+  },
+  {
+   "id": "enr-b-059",
+   "label_name": "PHISHING",
+   "type": "irs_tax",
+   "text": "Hello, this is the tax department calling about a discrepancy on your federal return. You owe 4,800 dollars and must pay today to stop the warrant. Press nine to talk to an agent."
+  },
+  {
+   "id": "enr-b-060",
+   "label_name": "PHISHING",
+   "type": "irs_tax",
+   "text": "this is the irs criminal investigation unit you have unpaid taxes and a pending lawsuit under your name press one to resolve this before we escalate it to the court this is your last chance to settle the case without court appearance press one immediately"
+  },
+  {
+   "id": "enr-b-061",
+   "label_name": "NORMAL",
+   "type": "pharmacy",
+   "text": "Hello, this is the pharmacy at Greenleaf Drug calling for Mary. Your prescription is ready for pickup. It will be held for seven days. If you have questions, please call us at 555-0102. Thank you."
+  },
+  {
+   "id": "enr-b-062",
+   "label_name": "NORMAL",
+   "type": "pharmacy",
+   "text": "hi this is the pharmacy at valley health your refill is ready and you can pick it up at the drive through window anytime during store hours have a great day we also have your flu shot available today no appointment needed just ask at the counter when you come in to pick up your medication"
+  },
+  {
+   "id": "enr-b-063",
+   "label_name": "NORMAL",
+   "type": "pharmacy",
+   "text": "This is an automated message from Riverside Pharmacy. One or more of your prescriptions has been filled. To hear your pharmacy hours, press 1. To speak with a pharmacist, press 2. There is no action needed if you plan to pick up this week."
+  },
+  {
+   "id": "enr-b-064",
+   "label_name": "NORMAL",
+   "type": "doctor_appointment",
+   "text": "Hello, this is Westbrook Family Medicine with a reminder that you have an appointment with Dr. Patel on Thursday at 10:30 a.m. Press 1 to confirm, press 2 to cancel, or call us at 555-0124 to reschedule. Please arrive fifteen minutes early with your insurance card."
+  },
+  {
+   "id": "enr-b-065",
+   "label_name": "NORMAL",
+   "type": "doctor_appointment",
+   "text": "hi this is bright smile dental reminding you of your cleaning appointment tomorrow at two pm press one to confirm or two to reschedule thanks and see you soon also please remember to bring a list of your current medications and any forms you received in the mail"
+  },
+  {
+   "id": "enr-b-066",
+   "label_name": "NORMAL",
+   "type": "doctor_appointment",
+   "text": "This is a reminder from Northside Eye Care. Your annual exam is scheduled for Monday, March 3rd at 9 a.m. If you need to change your appointment, please call our office during business hours. We look forward to seeing you."
+  },
+  {
+   "id": "enr-b-067",
+   "label_name": "NORMAL",
+   "type": "school_closure",
+   "text": "Good morning, this is Principal Linda Harper from Oak Ridge Elementary. Due to heavy snowfall and icy road conditions, all district schools will be closed today. All after school activities are cancelled. Stay safe and warm."
+  },
+  {
+   "id": "enr-b-068",
+   "label_name": "NORMAL",
+   "type": "school_closure",
+   "text": "hello parents this is lincoln middle school due to a water main break the school will be closed tomorrow students will have a remote learning day check the website for details thank you"
+  },
+  {
+   "id": "enr-b-069",
+   "label_name": "NORMAL",
+   "type": "school_closure",
+   "text": "This is a message from Maple County Schools. Schools will open two hours late tomorrow because of fog. Buses will run on the delayed schedule. Breakfast will not be served. the remote learning assignments will be posted by 9 am please make sure your child logs in for attendance we hope to see everyone back on thursday"
+  },
+  {
+   "id": "enr-b-070",
+   "label_name": "NORMAL",
+   "type": "bank_fraud_alert",
+   "text": "This is the fraud prevention department of First Harbor Bank calling about your debit card ending in 4421. We detected a purchase of 212 dollars at an online electronics store. If you made this purchase, press 1. If you did not, press 2. We will never ask for your PIN or full card number."
+  },
+  {
+   "id": "enr-b-071",
+   "label_name": "NORMAL",
+   "type": "bank_fraud_alert",
+   "text": "hi this is an automated alert from lakeside credit union we noticed unusual activity on your card if you recognize a charge of eighty nine dollars at gas station press 1 if not press 2 we will never ask for your pin or password"
+  },
+  {
+   "id": "enr-b-072",
+   "label_name": "NORMAL",
+   "type": "bank_fraud_alert",
+   "text": "This is a fraud alert from Summit Bank. Please verify recent transactions on your card. Press 1 if all transactions are yours. Press 2 if any are not. You can also call the number on the back of your card. We will never ask you to share your full card number or online banking password over the phone."
+  },
+  {
+   "id": "enr-b-073",
+   "label_name": "NORMAL",
+   "type": "utility_outage",
+   "text": "This is Metro Power with a notice of planned maintenance. Electric service in your area will be interrupted on Saturday from 8 a.m. to noon while crews upgrade equipment. No action is needed. We apologize for the inconvenience."
+  },
+  {
+   "id": "enr-b-074",
+   "label_name": "NORMAL",
+   "type": "utility_outage",
+   "text": "hello this is city water department we will be flushing water lines in your neighborhood tuesday night you may notice low pressure or discolored water run the cold tap for a few minutes thank you"
+  },
+  {
+   "id": "enr-b-075",
+   "label_name": "NORMAL",
+   "type": "utility_outage",
+   "text": "...ole replacement on Elm Street. Power may be off for up to four hours on Wednesday. For outage updates, visit our website or call our customer line. Thank you for your patience. Thank you for your patience while we work to keep your water system safe and reliable. Customer service is available Monday through Friday."
+  },
+  {
+   "id": "enr-b-076",
+   "label_name": "NORMAL",
+   "type": "political_vote",
+   "text": "Hi, this is Councilmember Rosa Delgado. Tomorrow is Election Day, and I'm asking for your vote. Polls are open from 7 a.m. to 8 p.m. Find your polling location on the county elections website. Paid for by Delgado for Council."
+  },
+  {
+   "id": "enr-b-077",
+   "label_name": "NORMAL",
+   "type": "political_vote",
+   "text": "hi neighbor this is a reminder that early voting ends this friday your voice matters so make a plan to vote paid for by the citizens for better parks committee every vote counts and polls are open saturday 9 to 5 at the downtown library and city hall annex"
+  },
+  {
+   "id": "enr-b-078",
+   "label_name": "NORMAL",
+   "type": "political_vote",
+   "text": "This is a message from the county election office. Your polling place has changed for the upcoming election. Your new location is the Community Center on Pine Avenue. Bring a valid ID."
+  },
+  {
+   "id": "enr-b-079",
+   "label_name": "NORMAL",
+   "type": "library_due",
+   "text": "Hello, this is the Fairview Public Library. You have one item due in three days. You can renew online or by calling 555-0118. Thank you for using your library. Late fees are no longer charged on overdue items, but please return items so other patrons can enjoy them. Visit our website to manage your account."
+  },
+  {
+   "id": "enr-b-080",
+   "label_name": "NORMAL",
+   "type": "library_due",
+   "text": "this is an automated message from the cedar grove library the book you have on hold is now available for pick up at the front desk it will be held for five days"
+  },
+  {
+   "id": "enr-b-081",
+   "label_name": "NORMAL",
+   "type": "package_delivered",
+   "text": "This is a message from UPS. Your package was delivered today at 2:14 p.m. and left at the front door. No action is required. you can also track any upcoming deliveries on our app there is no need to call back about this delivery"
+  },
+  {
+   "id": "enr-b-082",
+   "label_name": "NORMAL",
+   "type": "package_delivered",
+   "text": "hi this is fedex your package was delivered to your front porch at 11 am if you have any questions visit our website thank you"
+  },
+  {
+   "id": "enr-b-083",
+   "label_name": "NORMAL",
+   "type": "package_delivered",
+   "text": "Hello, this is the USPS automated notification. Your package was delivered to your mailbox this afternoon. Thank you for using USPS. Your tracking details are also available on usps dot com. Have a nice day."
+  },
+  {
+   "id": "enr-b-084",
+   "label_name": "NORMAL",
+   "type": "flight_delay",
+   "text": "This is Skyline Airways with an update for flight 482 to Denver. Your flight is now delayed and will depart at 6:45 p.m. from gate B12. We apologize for the inconvenience. Please check the app for the latest information."
+  },
+  {
+   "id": "enr-b-085",
+   "label_name": "NORMAL",
+   "type": "flight_delay",
+   "text": "hello this is an automated message from coastal air your flight 2 1 7 scheduled to depart at 9 am has been cancelled due to weather you have been rebooked on the next available flight check your email for details"
+  },
+  {
+   "id": "enr-b-086",
+   "label_name": "NORMAL",
+   "type": "emergency_alert",
+   "text": "This is an emergency alert from the City of Brookfield. A boil water advisory is in effect for the north side until further notice. Boil tap water for at least one minute before drinking or cooking. Updates will be posted on the city website."
+  },
+  {
+   "id": "enr-b-087",
+   "label_name": "NORMAL",
+   "type": "emergency_alert",
+   "text": "attention residents this is the county emergency management office a severe thunderstorm warning is in effect until 9 pm stay indoors and away from windows for live updates tune in to local radio or visit the county website we will send another message when the warning has expired"
+  },
+  {
+   "id": "enr-b-088",
+   "label_name": "NORMAL",
+   "type": "car_service",
+   "text": "Hi, this is Mike from Precision Auto Care. Your car is ready for pickup. The total for the oil change and tire rotation is 89 dollars, and you can pay when you arrive. We're open until 6. Thanks."
+  },
+  {
+   "id": "enr-b-089",
+   "label_name": "NORMAL",
+   "type": "car_service",
+   "text": "this is a reminder from city motors service center your vehicle is due for its 30000 mile service press one to schedule an appointment or call us back at 555 0133"
+  },
+  {
+   "id": "enr-b-090",
+   "label_name": "NORMAL",
+   "type": "car_service",
+   "text": "Hello, this is Hillside Honda confirming your service appointment on Friday at 8 a.m. Please press 1 to confirm. If you need to cancel, press 2. If you have questions about your service history, the details are on your receipt or you can call 555-0133. Please have your vehicle registration with you."
+  },
+  {
+   "id": "enr-b-091",
+   "label_name": "NORMAL",
+   "type": "survey",
+   "text": "Hello, this is Clearview Research conducting a short survey about local transportation. It takes about three minutes. Press 1 to participate. To be removed from our list, press 9 or say stop."
+  },
+  {
+   "id": "enr-b-092",
+   "label_name": "NORMAL",
+   "type": "survey",
+   "text": "hi were calling on behalf of your recent visit to sunny side clinic we would like your feedback in a brief survey press one to begin or simply hang up if you do not wish to participate"
+  },
+  {
+   "id": "enr-b-093",
+   "label_name": "NORMAL",
+   "type": "charity_thanks",
+   "text": "Hi, this is Sarah from the Hope Food Bank. I just wanted to thank you for your generous donation last month. Your gift helped us provide over 200 meals. No need to call us back. Have a wonderful day."
+  },
+  {
+   "id": "enr-b-094",
+   "label_name": "NORMAL",
+   "type": "charity_thanks",
+   "text": "hello this is a thank you call from the riverside animal shelter your donation helped us care for dogs and cats this winter we truly appreciate your support this call is not about any payment and we will never ask for your card details if you would like a receipt for your taxes please visit our website"
+  },
+  {
+   "id": "enr-b-095",
+   "label_name": "NORMAL",
+   "type": "gym_renewal",
+   "text": "Hi, this is Peak Fitness. This is a friendly reminder that your annual membership will renew on April 1st. If you would like to make any changes to your plan or payment method, stop by the front desk or call us at 555-0149."
+  },
+  {
+   "id": "enr-b-096",
+   "label_name": "NORMAL",
+   "type": "gym_renewal",
+   "text": "hey this is coreflex gym your membership is coming up for renewal next month no action is needed unless you want to cancel or switch plans see you at the gym if you would like to freeze your membership instead you can do that online in the member section of our app"
+  },
+  {
+   "id": "enr-b-097",
+   "label_name": "NORMAL",
+   "type": "business_callback",
+   "text": "Hi, this is Karen from Oakwood Insurance returning your call about your policy question. I have the information you asked for. Please call us back at 555-0167 when you get a chance. Thanks."
+  },
+  {
+   "id": "enr-b-098",
+   "label_name": "NORMAL",
+   "type": "business_callback",
+   "text": "hey its tony from tony's plumbing returning your call about the leaking faucet we can come out tuesday morning give me a call back when you get a chance at 555 0193 thanks"
+  },
+  {
+   "id": "enr-b-099",
+   "label_name": "NORMAL",
+   "type": "business_callback",
+   "text": "Hello, this is Emily from Harbor Bank customer service returning your call about your account statement question. I've reviewed the payment you asked about and it posted correctly. If you have any other questions, call us at the number on your card. Have a nice day."
+  },
+  {
+   "id": "enr-b-100",
+   "label_name": "NORMAL",
+   "type": "emergency_alert",
+   "text": "...this is the Riverton fire department with a reminder that the outdoor burn ban remains in effect through Sunday because of dry and windy conditions. Please do not burn yard waste. For more information, visit the city website. Thank you for helping keep our community safe."
+  }
+ ]
+}

@@ -27,7 +27,9 @@ PostgreSQL        MinIO
                                   |
                            +------+------+
                            |             |
-                        Whisper       NLP / Rules
+                Language Detection       |
+                           |             |
+                   Whisper (vi / en)  NLP / Rules (vi / en)
                            |             |
                            +------> Risk Engine
 
@@ -62,7 +64,7 @@ React Admin Web
 | DB Migration | **Flyway** | Đồng bộ version database schema giữa các thành viên |
 | Object Storage | **MinIO** | Lưu file audio riêng khỏi database; tương thích S3 nên dễ migrate sang AWS |
 | Audio Processing | **FFmpeg** | Chuẩn hóa codec, sample rate, mono và định dạng audio trước STT |
-| Speech-to-Text | **Whisper** | Hỗ trợ tiếng Việt tốt, có thể chạy/test local |
+| Speech-to-Text | **Whisper** | Hỗ trợ tiếng Việt (PhoWhisper) và tiếng Anh (Whisper gốc); tự phát hiện ngôn ngữ; chạy/test local |
 | AI Service | **Python + FastAPI** | Python phù hợp AI/ML; FastAPI nhẹ, dễ tạo API cho Spring Boot gọi |
 | NLP / ML | **Hugging Face Transformers + PyTorch + scikit-learn** | Phù hợp text classification, thử nghiệm model và đánh giá chất lượng |
 | Detection | **Rule Engine + NLP Model** | Rule dễ giải thích; NLP xử lý ngữ cảnh khi không có keyword trực tiếp |
@@ -98,6 +100,7 @@ Expo Image Picker
 - Quản lý hồ sơ cá nhân.
 - Đổi / quên mật khẩu.
 - Ghi âm hoặc upload audio.
+- Hệ thống tự nhận biết cuộc gọi tiếng Việt hay tiếng Anh; người dùng có thể chọn ngôn ngữ thủ công và xác nhận khi hệ thống không chắc chắn.
 - Gửi yêu cầu phân tích cuộc gọi.
 - Xem Risk Score và Risk Level.
 - Xem transcript và các dấu hiệu nghi ngờ.
@@ -126,6 +129,7 @@ Ant Design
 - Quản lý tài khoản người dùng.
 - Theo dõi các analysis có mức rủi ro cao.
 - Xem chi tiết kết quả phân tích.
+- Lọc và thống kê kết quả phân tích theo ngôn ngữ cuộc gọi (tiếng Việt / tiếng Anh).
 - Quản lý phishing pattern.
 - Quản lý blacklist.
 - Xem báo cáo và thống kê.
@@ -207,6 +211,9 @@ notifications
 
 Audio không nên lưu trực tiếp trong PostgreSQL. Database chỉ lưu metadata và đường dẫn/object key của file.
 
+Mỗi cuộc gọi lưu ngôn ngữ đã dùng để phân tích (`vi` hoặc `en`) và nguồn của giá trị đó
+(người dùng chọn / hệ thống tự phát hiện). Dữ liệu cũ mặc định là `vi`.
+
 ---
 
 ## 7. Audio Storage
@@ -243,6 +250,9 @@ Audio
 FFmpeg
   |
   v
+Language Detection (vi / en)
+  |
+  v
 Whisper
   |
   v
@@ -274,7 +284,13 @@ Dùng để:
 
 ### Whisper
 
-Chuyển audio tiếng Việt thành transcript để AI tiếp tục phân tích.
+Chuyển audio tiếng Việt hoặc tiếng Anh thành transcript để AI tiếp tục phân tích.
+Tiếng Việt dùng model Whisper huấn luyện thêm cho tiếng Việt (PhoWhisper); tiếng Anh dùng model Whisper gốc.
+
+### Language Detection
+
+Trước khi nhận dạng, hệ thống xác định ngôn ngữ của cuộc gọi bằng một model Whisper đa ngôn ngữ nhỏ.
+Khi không đủ chắc chắn, kết quả được đánh dấu để người dùng xác nhận; người dùng luôn có thể chọn ngôn ngữ thủ công.
 
 ### Rule Engine
 
@@ -291,6 +307,8 @@ SENSITIVE_INFORMATION
 
 Rule Engine phù hợp với các pattern dễ xác định và có ưu điểm là dễ giải thích.
 
+Rule Engine có bộ luật riêng cho tiếng Việt và tiếng Anh, cùng dùng một danh sách indicator.
+
 ### NLP Model
 
 Sử dụng:
@@ -304,6 +322,9 @@ scikit-learn
 NLP giúp phát hiện ngữ nghĩa và scam intent ngay cả khi hội thoại không chứa keyword trực tiếp.
 
 Có thể nghiên cứu các model phù hợp tiếng Việt như **PhoBERT**.
+
+Với tiếng Anh, dùng một NLP Model riêng (ví dụ DeBERTa-v3 / RoBERTa) được fine-tune trên dữ liệu tiếng Anh;
+model tiếng Việt và tiếng Anh được huấn luyện, đánh giá và báo cáo metric tách biệt.
 
 ---
 
@@ -331,6 +352,7 @@ Ví dụ ban đầu:
 ```
 
 Các ngưỡng này cần được điều chỉnh sau khi AI Team đánh giá trên dataset thực tế.
+Công thức dùng chung cho mọi ngôn ngữ; ngưỡng và trọng số được hiệu chỉnh riêng cho từng ngôn ngữ.
 
 ---
 
@@ -349,6 +371,8 @@ AI Service nên trả về cấu trúc thống nhất, ví dụ:
 ```json
 {
   "transcript": "...",
+  "language": "en",
+  "languageSource": "AUTO",
   "riskScore": 85,
   "riskLevel": "HIGH",
   "confidence": 0.91,
@@ -382,7 +406,7 @@ pytest
 scikit-learn metrics
 ```
 
-Các metric AI cần theo dõi:
+Các metric AI cần theo dõi (báo cáo riêng cho từng ngôn ngữ):
 
 ```text
 Precision
@@ -414,6 +438,27 @@ Docker Compose
 ```
 
 Mục tiêu là mọi thành viên sử dụng cùng một môi trường development.
+
+### Model cho cuộc gọi tiếng Anh (chạy một lần trên mỗi máy)
+
+Model Whisper tiếng Anh và model phát hiện ngôn ngữ (~1,7 GB) không nằm trong image hay git.
+Tải một lần về `ai/models/stt/` (đúng commit đã ghi, có kiểm checksum), rồi chạy compose như bình thường:
+
+```text
+py -3 ai/tools/stt_models_fetch.py        # Windows (cần Python 3, chỉ dùng thư viện chuẩn)
+python3 ai/tools/stt_models_fetch.py      # Linux / macOS
+docker compose up -d --build
+```
+
+Không có Python trên máy thì chạy script trong một container Python (chỉ dùng được khi Docker kết nối HTTPS ra
+Hugging Face bình thường):
+
+```text
+docker run --rm -v "<đường dẫn tới ivpds-backend>/ai:/work" python:3.12-slim python /work/tools/stt_models_fetch.py
+```
+
+Bỏ qua bước này thì tiếng Việt vẫn chạy như cũ; tiếng Anh và tự phát hiện ngôn ngữ báo `UNAVAILABLE` trong `/v1/info`.
+Không cần tiếng Anh thì đặt `AI_STT_LANGUAGES=vi` trong `.env`.
 
 ---
 
@@ -534,7 +579,7 @@ Audio:
 FFmpeg
 
 Speech-to-Text:
-Whisper
+Whisper (PhoWhisper cho tiếng Việt, Whisper gốc cho tiếng Anh, tự phát hiện ngôn ngữ)
 
 AI Service:
 Python + FastAPI

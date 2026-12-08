@@ -5,6 +5,9 @@ import com.ivpds.analysis.AiClient.Transcription;
 import com.ivpds.audio.AudioFile;
 import com.ivpds.audio.AudioFileRepository;
 import com.ivpds.audio.AudioStorage;
+import com.ivpds.call.CallLanguages;
+import com.ivpds.call.CallRecord;
+import com.ivpds.call.CallRecordRepository;
 import com.ivpds.common.error.ApiException;
 import com.ivpds.phishingpattern.ActivePhishingPatterns;
 import java.io.IOException;
@@ -12,6 +15,7 @@ import java.io.InputStream;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -50,6 +54,7 @@ public class AnalysisProcessor {
             Map.entry("STT_UNAVAILABLE", "Speech recognition is temporarily unavailable."),
             Map.entry("STT_FAILED", "Speech recognition failed for this audio."),
             Map.entry("NLP_MODEL_UNAVAILABLE", "The risk model is temporarily unavailable."),
+            Map.entry("RULE_ENGINE_UNAVAILABLE", "The risk rules are temporarily unavailable."),
             Map.entry("AUDIO_PROCESSING_UNAVAILABLE", "Audio processing is temporarily unavailable."),
             Map.entry("AUDIO_PROCESSING_TIMEOUT", "Audio processing took too long."),
             Map.entry("INVALID_AUDIO", "The file could not be read as audio."),
@@ -67,6 +72,7 @@ public class AnalysisProcessor {
             Map.entry("LIVE_SESSION_FAILED", "The live analysis failed."),
             Map.entry(INTERNAL_ERROR, "The analysis failed unexpectedly."));
     private static final String DEFAULT_MESSAGE = "The analysis could not be completed.";
+    private static final Set<String> LANGUAGE_SOURCES = Set.of("USER", "DEFAULT", "AUTO", "FALLBACK");
 
     private final AnalysisRepository analyses;
     private final TranscriptRepository transcripts;
@@ -77,11 +83,13 @@ public class AnalysisProcessor {
     private final TransactionTemplate transaction;
     private final ApplicationEventPublisher events;
     private final ActivePhishingPatterns patterns;
+    private final CallRecordRepository calls;
 
     public AnalysisProcessor(AnalysisRepository analyses, TranscriptRepository transcripts,
             RiskResultRepository riskResults, AudioFileRepository audioFiles, AudioStorage storage, AiClient ai,
             PlatformTransactionManager transactionManager, ApplicationEventPublisher events,
-            ActivePhishingPatterns patterns) {
+            ActivePhishingPatterns patterns, CallRecordRepository calls) {
+        this.calls = calls;
         this.events = events;
         this.patterns = patterns;
         this.analyses = analyses;
@@ -105,18 +113,20 @@ public class AnalysisProcessor {
     public void process(UUID analysisId) {
         String requestId = analysisId.toString();
         try {
-            AudioFile audio = begin(analysisId);
-            if (audio == null) {
+            Job job = begin(analysisId);
+            if (job == null) {
                 return;
             }
-            Transcription transcription = transcribe(audio, requestId);
+            AudioFile audio = job.audio();
+            Transcription transcription = transcribe(audio, requestId, job.language());
             saveDuration(audio.getId(), transcription);
             String text = transcription.transcript().strip();
             if (text.isEmpty()) {
                 throw new Failure(NO_SPEECH_DETECTED);
             }
             saveTranscript(analysisId, transcription, text);
-            RiskAssessment risk = ai.assessRisk(text, requestId, patterns.list());
+            // Đánh giá rủi ro theo ngôn ngữ AI service đã thực sự dùng (với auto: ngôn ngữ phát hiện được).
+            RiskAssessment risk = ai.assessRisk(text, transcription.language(), requestId, patterns.list());
             complete(analysisId, risk);
             log.info("Analysis {} completed: {} ({})", analysisId, risk.riskLevel(), risk.riskScore());
         } catch (AiServiceException e) {
@@ -131,25 +141,32 @@ public class AnalysisProcessor {
         }
     }
 
+    /** Việc cần làm của một lần phân tích: file audio và ngôn ngữ người dùng chọn cho cuộc gọi. */
+    private record Job(AudioFile audio, String language) {
+    }
+
     /**
-     * Chuyển lần phân tích sang PROCESSING và trả về file audio cần xử lý.
+     * Chuyển lần phân tích sang PROCESSING và trả về file audio cần xử lý cùng ngôn ngữ của cuộc gọi.
      *
      * @return null nếu lần phân tích không còn tồn tại hoặc không ở trạng thái PENDING (không có gì để làm)
      */
-    private AudioFile begin(UUID analysisId) {
+    private Job begin(UUID analysisId) {
         return transaction.execute(status -> {
             Analysis analysis = analyses.findById(analysisId).orElse(null);
             if (analysis == null || analysis.getStatus() != Analysis.Status.PENDING) {
                 return null;
             }
             analysis.start();
-            return audioFiles.findByCallRecordId(analysis.getCallRecordId())
+            AudioFile audio = audioFiles.findByCallRecordId(analysis.getCallRecordId())
                     .orElseThrow(() -> new Failure(NO_AUDIO));
+            String language = calls.findById(analysis.getCallRecordId()).map(CallRecord::getLanguage)
+                    .orElse(CallLanguages.DEFAULT);
+            return new Job(audio, language);
         });
     }
 
     /** Mở audio trong kho lưu trữ và gửi sang AI service; luồng đọc luôn được đóng. */
-    private Transcription transcribe(AudioFile audio, String requestId) {
+    private Transcription transcribe(AudioFile audio, String requestId, String language) {
         InputStream content;
         try {
             content = storage.open(audio.getObjectKey()).orElseThrow(() -> new Failure(AUDIO_OBJECT_MISSING));
@@ -158,7 +175,7 @@ public class AnalysisProcessor {
         }
         try (content) {
             String filename = audio.getOriginalFilename() != null ? audio.getOriginalFilename() : "audio";
-            return ai.transcribe(content, audio.getSizeBytes(), filename, audio.getContentType(), requestId);
+            return ai.transcribe(content, audio.getSizeBytes(), filename, audio.getContentType(), requestId, language);
         } catch (IOException e) {
             // Chỉ xảy ra khi đóng luồng; kết quả nhận dạng (nếu có) đã bị bỏ qua nên coi như lỗi kho lưu trữ.
             throw new Failure(STORAGE_UNAVAILABLE);
@@ -177,10 +194,16 @@ public class AnalysisProcessor {
 
     /** Lưu transcript ngay khi có, để nó còn lại dù bước đánh giá rủi ro thất bại. */
     private void saveTranscript(UUID analysisId, Transcription transcription, String text) {
-        String language = transcription.language() == null || transcription.language().isBlank()
-                ? "vi" : transcription.language();
+        // AiClient đã kiểm tra ngôn ngữ là vi hoặc en.
         transaction.executeWithoutResult(status -> transcripts.save(new Transcript(analysisId, text,
-                truncate(language, 10), truncate(transcription.sttModel(), 100))));
+                transcription.language(), truncate(transcription.sttModel(), 100),
+                languageSource(transcription.languageSource()),
+                Boolean.TRUE.equals(transcription.languageConfirmationRequired()))));
+    }
+
+    /** Căn cứ chọn ngôn ngữ do AI service báo; giá trị lạ không được ghi (database chỉ nhận bốn giá trị). */
+    static String languageSource(String value) {
+        return value != null && LANGUAGE_SOURCES.contains(value) ? value : null;
     }
 
     /** Lưu kết quả đánh giá rủi ro và đánh dấu hoàn tất, trong cùng một transaction. */

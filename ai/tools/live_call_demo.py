@@ -48,7 +48,7 @@ async def run(args: argparse.Namespace) -> None:
     except SystemExit:
         token = request(base, "POST", "/api/v1/auth/register", body=credentials | {"fullName": "Live demo"})["accessToken"]
 
-    opened = request(base, "POST", "/api/v1/live-calls", token, {})
+    opened = request(base, "POST", "/api/v1/live-calls", token, {"language": args.language})
     print(f"opened live call {opened['callId']} (analysis {opened['analysisId']})")
     url = base.replace("http", "ws", 1) + opened["streamPath"] + "?ticket=" + opened["ticket"]
     pcm = open(args.audio, "rb").read()
@@ -86,6 +86,9 @@ async def run(args: argparse.Namespace) -> None:
             elif kind == "final":
                 print(f"[{clock:6.1f}s] FINAL {event['riskLevel']} {event['riskScore']} confidence={event['confidence']} "
                       f"indicators={event['indicators']} turns={len(event['turns'])} endedBy={event['endedBy']}")
+            elif kind == "language":
+                print(f"[{clock:6.1f}s] language {event.get('language')} source={event.get('languageSource')} "
+                      f"p={event.get('languageProbability')} confirm={event.get('languageConfirmationRequired')}")
             else:
                 print(f"[{clock:6.1f}s] {kind}: {json.dumps(event, ensure_ascii=False)[:200]}")
         await sender
@@ -93,7 +96,8 @@ async def run(args: argparse.Namespace) -> None:
     stored = request(base, "GET", f"/api/v1/calls/{opened['callId']}/analyses/latest", token)
     call = request(base, "GET", f"/api/v1/calls/{opened['callId']}", token)
     print(f"stored: status={stored['status']} errorCode={stored['errorCode']} riskLevel={stored['riskLevel']} "
-          f"riskScore={stored['riskScore']} transcriptWords={len((stored['transcript'] or '').split())} "
+          f"riskScore={stored['riskScore']} language={stored.get('language')}/{stored.get('languageSource')} "
+          f"riskEngine={(stored.get('details') or {}).get('riskEngineVersion')} transcriptWords={len((stored['transcript'] or '').split())} "
           f"source={call['source']} audio={call['audio'] and (call['audio']['contentType'], call['audio']['durationSeconds'])}")
 
 
@@ -106,6 +110,7 @@ def main() -> None:
     parser.add_argument("--speaker", choices=("caller", "callee"), default="caller")
     parser.add_argument("--seconds", type=float, default=0, help="only play the first N seconds")
     parser.add_argument("--speed", type=float, default=1.0, help="1.0 is real time")
+    parser.add_argument("--language", choices=("vi", "en", "auto"), default="vi", help="ngôn ngữ cuộc gọi")
     asyncio.run(run(parser.parse_args()))
 
 

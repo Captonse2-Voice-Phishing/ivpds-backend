@@ -71,7 +71,7 @@ class AiClientTest {
 
     @Test
     void riskAssessmentSendsTheTranscriptAsJsonAndReadsTheResult() {
-        RiskAssessment result = client.assessRisk("Anh đọc mã OTP cho em.", "req-2", List.of());
+        RiskAssessment result = client.assessRisk("Anh đọc mã OTP cho em.", "vi", "req-2", List.of());
 
         assertThat(result.riskScore()).isEqualTo(100);
         assertThat(result.riskLevel()).isEqualTo("HIGH");
@@ -86,12 +86,12 @@ class AiClientTest {
         assertThat(request.apiKey()).isEqualTo(API_KEY);
         assertThat(request.requestId()).isEqualTo("req-2");
         assertThat(request.contentType()).startsWith("application/json");
-        assertThat(new String(request.body(), StandardCharsets.UTF_8)).isEqualTo("{\"text\":\"Anh đọc mã OTP cho em.\"}");
+        assertThat(new String(request.body(), StandardCharsets.UTF_8)).isEqualTo("{\"text\":\"Anh đọc mã OTP cho em.\",\"language\":\"vi\"}");
     }
 
     @Test
     void riskAssessmentCarriesTheAdministratorsPatternsWhenThereAreAny() throws Exception {
-        client.assessRisk("xin chào", "req-3", List.of(
+        client.assessRisk("xin chào", "vi", "req-3", List.of(
                 new Pattern("p-1", "FINANCIAL_BAIT", "gói bảo an tâm phúc"),
                 new Pattern("p-2", "OTP_REQUEST", "đọc mã cho em")));
 
@@ -119,7 +119,7 @@ class AiClientTest {
         // Port 9 (discard) is not listening.
         AiClient unreachable = client("http://127.0.0.1:9", Duration.ofSeconds(5));
 
-        assertFails(() -> unreachable.assessRisk("xin chào", "r", List.of()), AiServiceException.UNAVAILABLE);
+        assertFails(() -> unreachable.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.UNAVAILABLE);
         assertFails(() -> transcribe(unreachable), AiServiceException.UNAVAILABLE);
     }
 
@@ -127,7 +127,7 @@ class AiClientTest {
     void aConnectionClosedWithoutAnAnswerIsReportedAsUnavailable() {
         stub.onRisk(dropConnection());
 
-        assertFails(() -> client.assessRisk("xin chào", "r", List.of()), AiServiceException.UNAVAILABLE);
+        assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.UNAVAILABLE);
     }
 
     @Test
@@ -136,7 +136,7 @@ class AiClientTest {
         stub.onRisk(delayed(2_000, json(200, riskBody(10, "LOW", 0.9))));
         stub.onTranscription(delayed(2_000, json(200, transcriptionBody("xin chào"))));
 
-        assertFails(() -> impatient.assessRisk("xin chào", "r", List.of()), AiServiceException.TIMEOUT);
+        assertFails(() -> impatient.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.TIMEOUT);
         assertFails(() -> transcribe(impatient), AiServiceException.TIMEOUT);
     }
 
@@ -146,13 +146,13 @@ class AiClientTest {
     void anUnexplainedServerErrorIsReportedAsAServiceError() {
         stub.onRisk(raw(500, "text/plain", "Internal Server Error"));
 
-        assertFails(() -> client.assessRisk("xin chào", "r", List.of()), AiServiceException.ERROR);
+        assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.ERROR);
     }
 
     @Test
     void errorCodesOfTheAiServiceAreKeptWhenItSaysWhyItCannotAnswer() {
         stub.onRisk(error(503, "NLP_MODEL_UNAVAILABLE"));
-        assertFails(() -> client.assessRisk("xin chào", "r", List.of()), "NLP_MODEL_UNAVAILABLE");
+        assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), "NLP_MODEL_UNAVAILABLE");
 
         stub.onTranscription(error(503, "STT_UNAVAILABLE"));
         assertFails(() -> transcribe(client), "STT_UNAVAILABLE");
@@ -168,28 +168,28 @@ class AiClientTest {
     void aBare503IsReportedAsUnavailable() {
         stub.onRisk(raw(503, "text/html", "<html>Bad Gateway</html>"));
 
-        assertFails(() -> client.assessRisk("xin chào", "r", List.of()), AiServiceException.UNAVAILABLE);
+        assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.UNAVAILABLE);
     }
 
     @Test
     void aRejectedApiKeyIsReportedAsAnAuthenticationFailure() {
         stub.onRisk(error(401, "UNAUTHORIZED"));
 
-        assertFails(() -> client.assessRisk("xin chào", "r", List.of()), AiServiceException.AUTH_FAILED);
+        assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.AUTH_FAILED);
     }
 
     @Test
     void anUnexpectedClientErrorIsReportedAsARejectedRequest() {
         stub.onRisk(error(400, "VALIDATION_FAILED"));
 
-        assertFails(() -> client.assessRisk("xin chào", "r", List.of()), AiServiceException.REQUEST_REJECTED);
+        assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.REQUEST_REJECTED);
     }
 
     @Test
     void anErrorCodeThatDoesNotLookLikeACodeIsNotTrusted() {
         stub.onRisk(json(503, "{\"code\":\"<script>alert(1)</script>\"}"));
 
-        assertFails(() -> client.assessRisk("xin chào", "r", List.of()), AiServiceException.UNAVAILABLE);
+        assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.UNAVAILABLE);
     }
 
     // ------------------------------------------------------- invalid responses
@@ -197,7 +197,7 @@ class AiClientTest {
     @Test
     void aSuccessfulAnswerThatIsNotJsonIsAnInvalidResponse() {
         stub.onRisk(raw(200, "application/json", "this is not json"));
-        assertFails(() -> client.assessRisk("xin chào", "r", List.of()), AiServiceException.INVALID_RESPONSE);
+        assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.INVALID_RESPONSE);
 
         stub.onTranscription(raw(200, "text/html", "<html>hello</html>"));
         assertFails(() -> transcribe(client), AiServiceException.INVALID_RESPONSE);
@@ -230,8 +230,64 @@ class AiClientTest {
         }) {
             stub.onRisk(json(200, body));
 
-            assertFails(() -> client.assessRisk("xin chào", "r", List.of()), AiServiceException.INVALID_RESPONSE);
+            assertFails(() -> client.assessRisk("xin chào", "vi", "r", List.of()), AiServiceException.INVALID_RESPONSE);
         }
+    }
+
+    // -------------------------------------------------- call language (step E10)
+
+    @Test
+    void transcriptionSendsTheCallLanguageAsAFormField() {
+        transcribe(client, "vi");
+        stub.onTranscription(json(200, StubAiServer.transcriptionBody("hello", "en", "USER", false)));
+        transcribe(client, "en");
+
+        List<Received> requests = stub.received("/v1/transcriptions");
+        assertThat(new String(requests.get(0).body(), StandardCharsets.UTF_8))
+                .containsPattern("name=\"language\"\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\nvi\\r\\n");
+        assertThat(new String(requests.get(1).body(), StandardCharsets.UTF_8))
+                .containsPattern("name=\"language\"\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\nen\\r\\n");
+    }
+
+    @Test
+    void anAutoTranscriptionReportsTheDetectedLanguageAndHowSureItIs() {
+        stub.onTranscription(json(200, StubAiServer.transcriptionBody("hello there", "en", "AUTO", false)));
+        Transcription detected = transcribe(client, "auto");
+
+        stub.onTranscription(json(200, StubAiServer.transcriptionBody("xin chào", "vi", "FALLBACK", true)));
+        Transcription unsure = transcribe(client, "auto");
+
+        assertThat(detected.language()).isEqualTo("en");
+        assertThat(detected.languageSource()).isEqualTo("AUTO");
+        assertThat(detected.languageConfirmationRequired()).isFalse();
+        assertThat(unsure.language()).isEqualTo("vi");
+        assertThat(unsure.languageSource()).isEqualTo("FALLBACK");
+        assertThat(unsure.languageConfirmationRequired()).isTrue();
+    }
+
+    @Test
+    void aTranscriptionInAnotherOrUnknownLanguageIsAnInvalidResponse() {
+        // Asked for English, answered in Vietnamese: analysing it with English rules would be wrong without notice.
+        stub.onTranscription(json(200, transcriptionBody("xin chào")));
+        assertFails(() -> transcribe(client, "en"), AiServiceException.INVALID_RESPONSE);
+
+        for (String language : new String[] {"fr", "auto", ""}) {
+            stub.onTranscription(json(200, StubAiServer.transcriptionBody("bonjour", language, "AUTO", false)));
+            assertFails(() -> transcribe(client, "auto"), AiServiceException.INVALID_RESPONSE);
+        }
+        stub.onTranscription(json(200, "{\"transcript\":\"hello\",\"sttModel\":\"stub\"}"));
+        assertFails(() -> transcribe(client, "auto"), AiServiceException.INVALID_RESPONSE);
+    }
+
+    @Test
+    void englishRiskAssessmentSendsTheLanguageAndKeepsTheAiServiceErrorCode() throws Exception {
+        client.assessRisk("Read me the code we just sent.", "en", "req-en", List.of());
+        JsonNode body = new ObjectMapper().readTree(stub.received("/v1/risk-assessments").get(0).body());
+        assertThat(body.get("language").asText()).isEqualTo("en");
+
+        // The English model is missing on the AI service: the error is kept, no risk is made up.
+        stub.onRisk(error(503, "NLP_MODEL_UNAVAILABLE"));
+        assertFails(() -> client.assessRisk("Hello", "en", "r", List.of()), "NLP_MODEL_UNAVAILABLE");
     }
 
     // ----------------------------------------------------------------- helpers
@@ -243,7 +299,12 @@ class AiClientTest {
     }
 
     private static Transcription transcribe(AiClient client) {
-        return client.transcribe(new ByteArrayInputStream(AUDIO), AUDIO.length, "call.wav", "audio/wav", "req-1");
+        return transcribe(client, "vi");
+    }
+
+    private static Transcription transcribe(AiClient client, String language) {
+        return client.transcribe(new ByteArrayInputStream(AUDIO), AUDIO.length, "call.wav", "audio/wav", "req-1",
+                language);
     }
 
     private static void assertFails(ThrowingCallable call, String code) {

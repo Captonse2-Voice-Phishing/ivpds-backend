@@ -1,7 +1,9 @@
 {
+  "language": "vi",
   "risk_engine_version": "2026.10.2",
   "ruleset_version": "2026.10.6",
   "parameters": {
+    "version": "2026.10.2",
     "model_weight": 70.0,
     "rule_score_cap": 35.0,
     "pattern_bonus": 25.0,
@@ -16,8 +18,13 @@
       "HIGH": 20.0
     },
     "medium_threshold": 30,
-    "high_threshold": 60
+    "high_threshold": 60,
+    "short_text_words": 45,
+    "short_text_support": 17.0,
+    "long_text_words": null,
+    "long_text_clear_probability": 0.0
   },
+  "final_test_included": true,
   "detected_means": "risk level MEDIUM or HIGH",
   "sets": {
     "validation": {

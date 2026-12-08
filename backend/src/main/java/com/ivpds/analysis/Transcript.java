@@ -27,6 +27,14 @@ public class Transcript {
     @Column(nullable = false, length = 10)
     private String language;
 
+    /** Ngôn ngữ được chọn như thế nào: USER, DEFAULT, AUTO, FALLBACK; null với transcript trước bước E10. */
+    @Column(name = "language_source", length = 10)
+    private String languageSource;
+
+    /** AI service không chắc ngôn ngữ (tự phát hiện): người dùng nên xác nhận lại. */
+    @Column(name = "language_confirmation_required", nullable = false)
+    private boolean languageConfirmationRequired;
+
     /** Tên model speech-to-text đã tạo ra transcript này. */
     @Column(name = "stt_model", length = 100)
     private String sttModel;
@@ -39,10 +47,22 @@ public class Transcript {
     }
 
     public Transcript(UUID analysisId, String content, String language, String sttModel) {
+        this(analysisId, content, language, sttModel, null, false);
+    }
+
+    /**
+     * @param language                     ngôn ngữ đã dùng để phân tích (vi hoặc en)
+     * @param languageSource               căn cứ chọn ngôn ngữ do AI service báo, hoặc null
+     * @param languageConfirmationRequired AI service đề nghị người dùng xác nhận lại ngôn ngữ
+     */
+    public Transcript(UUID analysisId, String content, String language, String sttModel, String languageSource,
+            boolean languageConfirmationRequired) {
         this.analysisId = analysisId;
         this.content = content;
         this.language = language;
         this.sttModel = sttModel;
+        this.languageSource = languageSource;
+        this.languageConfirmationRequired = languageConfirmationRequired;
         this.createdAt = Instant.now();
     }
 
@@ -56,6 +76,14 @@ public class Transcript {
 
     public String getLanguage() {
         return language;
+    }
+
+    public String getLanguageSource() {
+        return languageSource;
+    }
+
+    public boolean isLanguageConfirmationRequired() {
+        return languageConfirmationRequired;
     }
 
     public String getSttModel() {

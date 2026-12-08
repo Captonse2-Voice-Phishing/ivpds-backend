@@ -369,11 +369,11 @@ class LiveCallIntegrationTest extends AnalysisTestSupport {
     void aLiveCallThatWasOpenedButNeverStreamedIsFailedWhenItsTicketExpires() {
         LiveCallTickets shortLived = new LiveCallTickets(Duration.ofMillis(50));
         UUID callId = UUID.randomUUID();
-        String ticket = shortLived.issue(callId, UUID.randomUUID(), UUID.randomUUID());
+        String ticket = shortLived.issue(callId, UUID.randomUUID(), UUID.randomUUID(), "vi");
         sleep(120);
 
         assertThat(shortLived.consume(ticket)).isEmpty();
-        String second = shortLived.issue(callId, UUID.randomUUID(), UUID.randomUUID());
+        String second = shortLived.issue(callId, UUID.randomUUID(), UUID.randomUUID(), "vi");
         sleep(120);
         assertThat(shortLived.removeExpired()).extracting(LiveCallTickets.Ticket::callId).containsExactly(callId);
         assertThat(shortLived.removeExpired()).isEmpty();
@@ -382,12 +382,132 @@ class LiveCallIntegrationTest extends AnalysisTestSupport {
         assertThat(tickets.ttl()).isEqualTo(Duration.ofSeconds(60));
     }
 
+    // ------------------------------------------------------- language (step E10)
+
+    @Test
+    void aLiveCallIsVietnameseByDefaultAndTheLanguageIsPassedToTheAiService() throws Exception {
+        Session user = register("live-default-language");
+        JsonNode opened = open(user, null).getBody();
+        UUID callId = UUID.fromString(opened.get("callId").asText());
+
+        streamAndEnd(opened.get("ticket").asText());
+
+        assertThat(ai.resource()).isEqualTo("/v1/live-sessions?language=vi");
+        assertThat(get(user, "/api/v1/calls/" + callId).getBody().get("language").asText()).isEqualTo("vi");
+        JsonNode done = awaitFinished(user, callId);
+        assertThat(done.get("language").asText()).isEqualTo("vi");
+        assertThat(done.get("languageSource").asText()).isEqualTo("USER");
+        assertThat(done.get("languageConfirmationRequired").asBoolean()).isFalse();
+    }
+
+    @Test
+    void anAutoLiveCallStoresTheLanguageTheAiServiceLockedForTheSession() throws Exception {
+        ai.script(new Script() {
+            @Override
+            public void onAudio(WebSocket connection, byte[] frame, int framesSoFar) {
+                if (framesSoFar == 1) {
+                    connection.send("""
+                            {"type":"language","seq":1,"language":"en","languageSource":"AUTO","detectedLanguage":"en",
+                             "languageProbability":0.97,"languageConfirmationRequired":false,"languageUncertainReason":null}""");
+                }
+            }
+
+            @Override
+            public void onEnd(WebSocket connection) {
+                connection.send("""
+                        {"type":"final","seq":9,"riskScore":100,"riskLevel":"HIGH","confidence":0.98,
+                         "indicators":["OTP_REQUEST","BANK_IMPERSONATION"],"modelProbability":0.97,"endedBy":"CLIENT",
+                         "durationSeconds":2.0,"transcript":"I'm calling from your bank. Read me the code.","turns":[],
+                         "modelVersion":"stub-model-en","rulesetVersion":"stub-rules-en","riskEngineVersion":"stub-risk-en",
+                         "language":"en","languageSource":"AUTO","detectedLanguage":"en","languageProbability":0.97,
+                         "languageConfirmationRequired":false,"languageUncertainReason":null}""");
+                connection.close(1000);
+            }
+        });
+        Session user = register("live-auto");
+        JsonNode opened = open(user, null, "auto").getBody();
+        UUID callId = UUID.fromString(opened.get("callId").asText());
+
+        List<String> types = streamAndEnd(opened.get("ticket").asText());
+
+        assertThat(ai.resource()).isEqualTo("/v1/live-sessions?language=auto");
+        // The app sees the language event as it happens.
+        assertThat(types).contains("language").endsWith("final");
+        assertThat(get(user, "/api/v1/calls/" + callId).getBody().get("language").asText()).isEqualTo("auto");
+        JsonNode done = awaitFinished(user, callId);
+        assertThat(done.get("status").asText()).isEqualTo("COMPLETED");
+        assertThat(done.get("language").asText()).isEqualTo("en");
+        assertThat(done.get("languageSource").asText()).isEqualTo("AUTO");
+        assertThat(done.get("details").get("riskEngineVersion").asText()).isEqualTo("stub-risk-en");
+    }
+
+    @Test
+    void anEnglishLiveCallThatTheAiServiceCannotAnalyseFailsWithItsCodeAndNoRisk() throws Exception {
+        ai.script(new Script() {
+            @Override
+            public void onOpen(WebSocket connection) {
+                connection.send("""
+                        {"type":"error","code":"NLP_MODEL_UNAVAILABLE","message":"The NLP model for language 'en' is not available."}""");
+                connection.close(1013);
+            }
+        });
+        Session user = register("live-en-503");
+        JsonNode opened = open(user, null, "en").getBody();
+        UUID callId = UUID.fromString(opened.get("callId").asText());
+
+        try (Client client = connect(opened.get("ticket").asText())) {
+            JsonNode error = client.next();
+            assertThat(error.get("type").asText()).isEqualTo("error");
+            assertThat(error.get("code").asText()).isEqualTo("NLP_MODEL_UNAVAILABLE");
+        }
+
+        assertThat(ai.resource()).isEqualTo("/v1/live-sessions?language=en");
+        JsonNode done = awaitFinished(user, callId);
+        assertThat(done.get("status").asText()).isEqualTo("FAILED");
+        assertThat(done.get("errorCode").asText()).isEqualTo("NLP_MODEL_UNAVAILABLE");
+        assertThat(done.get("riskScore").isNull()).isTrue();
+        assertThat(done.get("riskLevel").isNull()).isTrue();
+    }
+
+    @Test
+    void anUnknownLiveCallLanguageIsRejected() {
+        assertError(open(register("live-bad-language"), null, "fr"), HttpStatus.BAD_REQUEST, "INVALID_LANGUAGE");
+    }
+
+    /** Send one frame, end the call, and return the types of all events until the stream closes. */
+    private List<String> streamAndEnd(String ticket) throws Exception {
+        List<String> types = new ArrayList<>();
+        try (Client client = connect(ticket)) {
+            types.add(client.next().get("type").asText());
+            client.send(frame(0, tone(0.5)));
+            client.sendText("{\"type\":\"end\"}");
+            JsonNode event;
+            while ((event = client.poll(Duration.ofSeconds(5))) != null) {
+                types.add(event.get("type").asText());
+                if ("final".equals(event.get("type").asText())) {
+                    break;
+                }
+            }
+        }
+        return types;
+    }
+
     // ----------------------------------------------------------------- helpers
 
     private ResponseEntity<JsonNode> open(Session session, String callerNumber) {
+        return open(session, callerNumber, null);
+    }
+
+    private ResponseEntity<JsonNode> open(Session session, String callerNumber, String language) {
         HttpHeaders headers = bearer(session);
         headers.setContentType(MediaType.APPLICATION_JSON);
-        Map<String, String> body = callerNumber == null ? Map.of() : Map.of("callerNumber", callerNumber);
+        Map<String, String> body = new java.util.HashMap<>();
+        if (callerNumber != null) {
+            body.put("callerNumber", callerNumber);
+        }
+        if (language != null) {
+            body.put("language", language);
+        }
         return rest.exchange("/api/v1/live-calls", HttpMethod.POST, new HttpEntity<>(body, headers), JsonNode.class);
     }
 

@@ -2,7 +2,7 @@
 
 Cách dùng (cần mạng; chạy từ thư mục ``ai``):
 
-    docker run --rm -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_fetch_vlsp
+    docker run --rm -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_fetch_vlsp
 
 Nguồn: https://huggingface.co/datasets/doof-ferb/vlsp2020_vinai_100h (CC-BY-4.0). Chỉ lấy cột chữ, không tải âm
 thanh. Chủ dự án đồng ý dùng nguồn này để huấn luyện ngày 2026-10-09, sau khi phép thử cho thấy model báo nhầm

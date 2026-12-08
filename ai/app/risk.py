@@ -62,6 +62,87 @@ SHORT_TEXT_WORDS = 45
 # đủ); một dấu hiệu HIGH cho 15 + 20 = 35, hai dấu hiệu MEDIUM và LOW cho 11 + 8 = 19 (đủ).
 SHORT_TEXT_SUPPORT = 17.0
 
+
+@dataclass(frozen=True)
+class RiskConfig:
+    """Bộ tham số của Risk Engine cho một ngôn ngữ (bước E9 của docs/PLAN_ENGLISH_SUPPORT.md).
+
+    Công thức dùng chung cho mọi ngôn ngữ; chỉ các con số khác nhau, vì Rule Engine và NLP Model của mỗi ngôn ngữ
+    khác nhau. Ngưỡng mức rủi ro (30/60) giữ như README cho mọi ngôn ngữ để LOW/MEDIUM/HIGH có cùng ý nghĩa với
+    backend và app.
+    """
+
+    version: str
+    model_weight: float
+    indicator_points: dict
+    rule_score_cap: float
+    pattern_bonus: float
+    severity_points: dict
+    short_text_words: int
+    short_text_support: float
+    medium_threshold: int = MEDIUM_THRESHOLD
+    high_threshold: int = HIGH_THRESHOLD
+    # Chốt chặn cho cuộc gọi dài (chỉ tiếng Anh; None là tắt): từ ``long_text_words`` từ trở lên mà NLP Model cho
+    # xác suất dưới ``long_text_clear_probability`` thì riêng Rule Engine không đẩy được lên MEDIUM. Xem ENGLISH.
+    long_text_words: int | None = None
+    long_text_clear_probability: float = 0.0
+
+    def parameters(self) -> dict:
+        """Tham số dạng JSON, để ghi vào báo cáo đánh giá."""
+        return {
+            "version": self.version, "model_weight": self.model_weight, "rule_score_cap": self.rule_score_cap,
+            "pattern_bonus": self.pattern_bonus,
+            "indicator_points": {key.value: value for key, value in self.indicator_points.items()},
+            "severity_points": {key.value: value for key, value in self.severity_points.items()},
+            "medium_threshold": self.medium_threshold, "high_threshold": self.high_threshold,
+            "short_text_words": self.short_text_words, "short_text_support": self.short_text_support,
+            "long_text_words": self.long_text_words, "long_text_clear_probability": self.long_text_clear_probability,
+        }
+
+
+# Tiếng Việt: đúng các hằng số ở trên, không đổi so với trước khi có tiếng Anh.
+VIETNAMESE = RiskConfig(
+    version=RISK_ENGINE_VERSION, model_weight=MODEL_WEIGHT, indicator_points=INDICATOR_POINTS,
+    rule_score_cap=RULE_SCORE_CAP, pattern_bonus=PATTERN_BONUS, severity_points=SEVERITY_POINTS,
+    short_text_words=SHORT_TEXT_WORDS, short_text_support=SHORT_TEXT_SUPPORT,
+)
+
+# Tiếng Anh (bước E9, ruleset 2026.12.3-en + NLP distilroberta-en-all). Chỉnh bằng
+# ``python -m tools.risk_evaluate --language en --tuning-only`` CHỈ trên các tập tuning (validation_en,
+# validation_en_context, validation_en_robocall, tune_en_robocall_real; 3.817 cuộc), chốt trước khi chấm test đóng
+# băng. Báo cáo: training/reports/risk-engine-en-tuning.json và risk-engine-en.json, docs/E9_EN_REPORT.md.
+#
+# Khác tiếng Việt đúng một điểm, chốt chặn cho cuộc gọi dài: từ 300 từ trở lên mà model cho xác suất < 0,02 thì riêng
+# luật không lên được MEDIUM. Lý do: 47/48 cuộc tổng đài THẬT bị báo nhầm trên tập tuning là cuộc dài (458-1.697 từ),
+# model cho ~0, còn luật khớp các câu xác minh danh tính thật ("can I have your date of birth"). Với chốt này cuộc
+# thật bị báo nhầm giảm 48 -> 4 / 1.092. Trên tập tuning không có cuộc lừa đảo dài nào bị model chấm < 0,02 (0/204),
+# nên không thấy cái giá ở đó; nhưng cái giá có thật: một cuộc lừa đảo dài mà model bỏ sót sẽ không còn được luật
+# cứu. Đây là KNOWN LIMITATION.
+#
+# Đã thử và KHÔNG dùng:
+# * PATTERN_BONUS 25 -> 15: bớt 6 cuộc bình thường tổng hợp bị báo nhầm trên tập tuning, nhưng làm Case C của README
+#   ("I'm calling from your bank ... Give me your account number": hai dấu hiệu LOW) rơi xuống LOW (25 điểm).
+#   Tổ hợp "giả danh + đòi hỏi" phải đủ lên MEDIUM như ở tiếng Việt.
+# * Trọng số model 60-80, điểm dấu hiệu, chốt đoạn ngắn 45/60 từ: không giảm được cuộc lừa đảo bị sót trên tập tuning
+#   (các cuộc sót là robocall ngắn model cho ~0 và luật chỉ thấy dấu hiệu LOW/MEDIUM).
+# * Hạ đoạn ngắn không có dấu hiệu nào xuống LOW (để Case F "I logged into my bank and entered my own one time code",
+#   model 0,986, thành LOW): làm sót 271 đoạn lừa đảo ngắn của tập tuning. Case F giữ ở MEDIUM (59) nhờ chốt đoạn ngắn.
+ENGLISH = RiskConfig(
+    version="2026.12.1-en", model_weight=MODEL_WEIGHT, indicator_points=INDICATOR_POINTS,
+    rule_score_cap=RULE_SCORE_CAP, pattern_bonus=PATTERN_BONUS, severity_points=SEVERITY_POINTS,
+    short_text_words=SHORT_TEXT_WORDS, short_text_support=SHORT_TEXT_SUPPORT,
+    long_text_words=300, long_text_clear_probability=0.02,
+)
+
+
+CONFIGS = {"vi": VIETNAMESE, "en": ENGLISH}
+
+
+def config_for(language: str) -> RiskConfig:
+    """Bộ tham số Risk Engine của ngôn ngữ cuộc gọi."""
+    return CONFIGS[language]
+
+
 _SEVERITY_ORDER = {Severity.LOW: 0, Severity.MEDIUM: 1, Severity.HIGH: 2}
 
 
@@ -91,18 +172,20 @@ class RiskAssessment:
     highest_severity: Severity | None
     # Điểm đã bị giữ dưới ngưỡng HIGH vì nội dung quá ngắn và Rule Engine không thấy đủ dấu hiệu.
     short_text_capped: bool = False
+    # Cuộc gọi dài, NLP Model chắc chắn là bình thường: điểm do riêng luật bị giữ dưới MEDIUM (chỉ tiếng Anh).
+    long_text_cleared: bool = False
 
 
-def level_of(score: int) -> RiskLevel:
+def level_of(score: int, config: RiskConfig = VIETNAMESE) -> RiskLevel:
     """Đổi điểm rủi ro thành mức rủi ro theo hai ngưỡng."""
-    if score >= HIGH_THRESHOLD:
+    if score >= config.high_threshold:
         return RiskLevel.HIGH
-    if score >= MEDIUM_THRESHOLD:
+    if score >= config.medium_threshold:
         return RiskLevel.MEDIUM
     return RiskLevel.LOW
 
 
-def _confidence(model_probability: float, rule_points: float) -> float:
+def _confidence(model_probability: float, rule_points: float, medium_threshold: int = MEDIUM_THRESHOLD) -> float:
     """Mức chắc chắn của kết quả: cao khi model dứt khoát và Rule Engine không nói ngược lại.
 
     Gồm hai nửa, mỗi nửa tối đa 0.5:
@@ -123,7 +206,7 @@ def _confidence(model_probability: float, rule_points: float) -> float:
     """
     decisiveness = abs(2.0 * model_probability - 1.0)
     says_scam = model_probability >= 0.5
-    if rule_points >= MEDIUM_THRESHOLD:
+    if rule_points >= medium_threshold:
         support = 1.0 if says_scam else 0.0
     elif rule_points == 0:
         support = 0.5 if says_scam else 1.0
@@ -132,35 +215,43 @@ def _confidence(model_probability: float, rule_points: float) -> float:
     return round(0.5 * decisiveness + 0.5 * support, 2)
 
 
-def assess(indicators: list[IndicatorMatch], model_probability: float, words: int | None = None) -> RiskAssessment:
+def assess(indicators: list[IndicatorMatch], model_probability: float, words: int | None = None,
+           config: RiskConfig = VIETNAMESE) -> RiskAssessment:
     """Tính điểm và mức rủi ro từ các dấu hiệu của Rule Engine và xác suất của NLP Model.
 
     :param indicators: các dấu hiệu Rule Engine tìm thấy (có thể rỗng)
     :param model_probability: xác suất lừa đảo do NLP Model tính, từ 0 đến 1
     :param words: số từ của nội dung được đánh giá, để áp dụng chốt chặn cho đoạn ngắn; ``None`` thì không áp dụng
+    :param config: bộ tham số của ngôn ngữ cuộc gọi (mặc định tiếng Việt)
     :raises ValueError: nếu xác suất nằm ngoài khoảng 0 đến 1
     """
     if not 0.0 <= model_probability <= 1.0:
         raise ValueError("model_probability must be between 0 and 1")
 
-    model_points = MODEL_WEIGHT * model_probability
+    model_points = config.model_weight * model_probability
     codes = {match.code for match in indicators}
-    pattern = PATTERN_BONUS if codes & _IMPERSONATION and codes & _REQUEST else 0.0
-    rule_score = min(RULE_SCORE_CAP, sum(INDICATOR_POINTS[match.severity] for match in indicators) + pattern)
+    pattern = config.pattern_bonus if codes & _IMPERSONATION and codes & _REQUEST else 0.0
+    rule_score = min(config.rule_score_cap,
+                     sum(config.indicator_points[match.severity] for match in indicators) + pattern)
     highest = max((match.severity for match in indicators), key=_SEVERITY_ORDER.__getitem__, default=None)
-    severity_points = SEVERITY_POINTS[highest] if highest is not None else 0.0
+    severity_points = config.severity_points[highest] if highest is not None else 0.0
 
     score = int(round(min(100.0, model_points + rule_score + severity_points)))
-    confidence = _confidence(model_probability, rule_score + severity_points)
-    capped = (words is not None and words < SHORT_TEXT_WORDS and score >= HIGH_THRESHOLD
-              and rule_score + severity_points < SHORT_TEXT_SUPPORT)
+    confidence = _confidence(model_probability, rule_score + severity_points, config.medium_threshold)
+    capped = (words is not None and words < config.short_text_words and score >= config.high_threshold
+              and rule_score + severity_points < config.short_text_support)
     if capped:
-        score = HIGH_THRESHOLD - 1
+        score = config.high_threshold - 1
         # Kết luận đã bị hạ vì thiếu ngữ cảnh, nên không thể báo là chắc chắn.
         confidence = min(confidence, 0.5)
+    long_cleared = (config.long_text_words is not None and words is not None and words >= config.long_text_words
+                    and model_probability < config.long_text_clear_probability
+                    and score >= config.medium_threshold)
+    if long_cleared:
+        score = config.medium_threshold - 1
     return RiskAssessment(
         risk_score=score,
-        risk_level=level_of(score),
+        risk_level=level_of(score, config),
         confidence=confidence,
         model_points=round(model_points, 2),
         rule_score=round(rule_score, 2),
@@ -168,4 +259,5 @@ def assess(indicators: list[IndicatorMatch], model_probability: float, words: in
         model_probability=model_probability,
         highest_severity=highest,
         short_text_capped=capped,
+        long_text_cleared=long_cleared,
     )

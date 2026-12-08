@@ -46,6 +46,10 @@ RUN pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu \
     && pip install -r requirements.txt
 RUN useradd --system --no-create-home ivpds
 COPY --from=model /model /opt/models/phowhisper-medium-int8
+# English call support (docs/PLAN_ENGLISH_SUPPORT.md): the English Whisper model and the language detection model
+# are not built in. They are fetched on the host with tools/stt_models_fetch.py (pinned commits, checksums verified)
+# and mounted at /opt/models/stt; see that script for why. Without them, Vietnamese works exactly as before and
+# /v1/info reports English speech-to-text and language detection as UNAVAILABLE.
 COPY app app
 COPY tools tools
 

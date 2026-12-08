@@ -3,7 +3,8 @@
 from fastapi import APIRouter, Request
 
 from app.errors import ApiError
-from app.risk import RISK_ENGINE_VERSION, assess
+from app.language import classifier_for, rules_for, unavailable_message
+from app.risk import assess, config_for
 from app.rules import Turn
 from app.schemas import IndicatorResult, RiskAssessmentRequest, RiskAssessmentResponse, RiskComponents
 
@@ -18,10 +19,13 @@ def assess_risk(request: Request, body: RiskAssessmentRequest) -> RiskAssessment
     quả đầy đủ, vì như vậy mức rủi ro sẽ sai lệch mà bên gọi không biết.
     Hàm khai báo đồng bộ (``def``) để FastAPI chạy nó trong luồng riêng, vì suy luận tốn CPU.
     """
-    classifier = request.app.state.nlp
+    classifier = classifier_for(request.app.state, body.language)
     if classifier is None:
-        raise ApiError(503, "NLP_MODEL_UNAVAILABLE", "The NLP model is not available.")
-    engine = request.app.state.rules
+        raise ApiError(503, "NLP_MODEL_UNAVAILABLE", unavailable_message("NLP model", body.language))
+    engine = rules_for(request.app.state, body.language)
+    if engine is None:
+        # Không bao giờ chạy luật tiếng Việt trên văn bản tiếng Anh: kết quả sẽ sai mà bên gọi không biết.
+        raise ApiError(503, "RULE_ENGINE_UNAVAILABLE", unavailable_message("rule engine", body.language))
     extra_rules = body.extra_rules()
     if body.turns is not None:
         analysis = engine.analyze_conversation([Turn(speaker=t.speaker.strip(), text=t.text) for t in body.turns],
@@ -32,7 +36,9 @@ def assess_risk(request: Request, body: RiskAssessmentRequest) -> RiskAssessment
         analysis = engine.analyze_text(body.text, extra_rules)
         text = body.text
     prediction = classifier.predict(text)
-    result = assess(analysis.indicators, prediction.phishing_probability, words=len(text.split()))
+    # Mỗi ngôn ngữ một bộ tham số Risk Engine (bước E9); tiếng Việt giữ nguyên như trước.
+    risk_config = config_for(body.language)
+    result = assess(analysis.indicators, prediction.phishing_probability, words=len(text.split()), config=risk_config)
     return RiskAssessmentResponse(
         risk_score=result.risk_score,
         risk_level=result.risk_level.value,
@@ -49,8 +55,9 @@ def assess_risk(request: Request, body: RiskAssessmentRequest) -> RiskAssessment
             highest_severity=result.highest_severity.value if result.highest_severity else None,
             severity_points=result.severity_points,
             short_text_capped=result.short_text_capped,
+            long_text_cleared=result.long_text_cleared,
         ),
         model_version=classifier.config["version"],
         ruleset_version=engine.version,
-        risk_engine_version=RISK_ENGINE_VERSION,
+        risk_engine_version=risk_config.version,
     )

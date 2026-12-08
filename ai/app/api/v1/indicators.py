@@ -2,6 +2,8 @@
 
 from fastapi import APIRouter, Request
 
+from app.errors import ApiError
+from app.language import rules_for, unavailable_message
 from app.rules import Turn
 from app.schemas import IndicatorRequest, IndicatorResponse, IndicatorResult, SpeakerResult
 
@@ -15,7 +17,10 @@ def find_indicators(request: Request, body: IndicatorRequest) -> IndicatorRespon
     Khi biết ai nói câu nào (gửi ``turns``, hoặc ``text`` có nhãn người nói), kết quả có thêm phần
     tổng hợp theo từng người nói. Nội dung rỗng hoặc không có dấu hiệu nào cho danh sách rỗng, không phải lỗi.
     """
-    engine = request.app.state.rules
+    engine = rules_for(request.app.state, body.language)
+    if engine is None:
+        # Không bao giờ chạy luật tiếng Việt trên văn bản tiếng Anh: kết quả sẽ sai mà bên gọi không biết.
+        raise ApiError(503, "RULE_ENGINE_UNAVAILABLE", unavailable_message("rule engine", body.language))
     extra_rules = body.extra_rules()
     if body.turns is not None:
         analysis = engine.analyze_conversation([Turn(speaker=t.speaker.strip(), text=t.text) for t in body.turns],

@@ -29,8 +29,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -131,6 +137,117 @@ class AnalysisIntegrationTest extends AnalysisTestSupport {
                 BigDecimal.class, callId)).isEqualByComparingTo("2");
         assertThat(get(user, "/api/v1/calls/" + callId).getBody().get("audio").get("durationSeconds").decimalValue())
                 .isEqualByComparingTo("2");
+    }
+
+    // ------------------------------------------------------- language (step E10)
+
+    @Test
+    void anEnglishCallIsTranscribedAndAssessedInEnglish() throws Exception {
+        ai.onTranscription(json(200, transcriptionBody("I'm calling from your bank. Read me the code.", "en", "USER",
+                false)));
+        Session user = register("analysis-en");
+        UUID callId = uploadCall(user, wav(2), Map.of("language", "en"));
+
+        assertThat(get(user, "/api/v1/calls/" + callId).getBody().get("language").asText()).isEqualTo("en");
+        requestAnalysis(user, callId);
+        JsonNode done = awaitFinished(user, callId);
+
+        assertThat(done.get("status").asText()).isEqualTo("COMPLETED");
+        assertThat(done.get("language").asText()).isEqualTo("en");
+        assertThat(done.get("languageSource").asText()).isEqualTo("USER");
+        assertThat(done.get("languageConfirmationRequired").asBoolean()).isFalse();
+        String sent = new String(ai.received("/v1/transcriptions").get(0).body(), StandardCharsets.UTF_8);
+        assertThat(sent).containsPattern("name=\"language\"\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\nen\\r\\n");
+        JsonNode risk = new com.fasterxml.jackson.databind.ObjectMapper()
+                .readTree(ai.received("/v1/risk-assessments").get(0).body());
+        assertThat(risk.get("language").asText()).isEqualTo("en");
+        assertThat(jdbc.queryForObject("""
+                select t.language || '/' || t.language_source from transcripts t join analyses a on a.id = t.analysis_id
+                 where a.call_record_id = ?""", String.class, callId)).isEqualTo("en/USER");
+        JsonNode history = get(user, "/api/v1/history/" + callId).getBody();
+        assertThat(history.get("language").asText()).isEqualTo("en");
+        assertThat(history.get("analysis").get("language").asText()).isEqualTo("en");
+        assertThat(get(user, "/api/v1/history?language=en").getBody().get("items")).hasSize(1);
+        assertThat(get(user, "/api/v1/history?language=vi").getBody().get("items")).isEmpty();
+    }
+
+    @Test
+    void anEnglishCallFailsClearlyWhenTheAiServiceHasNoEnglishModelAndGetsNoRisk() {
+        ai.onTranscription(json(200, transcriptionBody("Hello, this is your bank.", "en", "USER", false)));
+        ai.onRisk(error(503, "NLP_MODEL_UNAVAILABLE"));
+        Session user = register("analysis-en-503");
+        UUID callId = uploadCall(user, wav(2), Map.of("language", "en"));
+
+        requestAnalysis(user, callId);
+        JsonNode done = awaitFinished(user, callId);
+
+        assertThat(done.get("status").asText()).isEqualTo("FAILED");
+        assertThat(done.get("errorCode").asText()).isEqualTo("NLP_MODEL_UNAVAILABLE");
+        assertThat(done.get("riskScore").isNull()).isTrue();
+        assertThat(done.get("riskLevel").isNull()).isTrue();
+        // The transcript is kept, in the language it was made in.
+        assertThat(done.get("transcript").asText()).isEqualTo("Hello, this is your bank.");
+        assertThat(done.get("language").asText()).isEqualTo("en");
+        assertThat(jdbc.queryForObject("""
+                select count(*) from risk_results r join analyses a on a.id = r.analysis_id where a.call_record_id = ?""",
+                Integer.class, callId)).isZero();
+    }
+
+    @Test
+    void anAutoCallIsAssessedInTheLanguageTheAiServiceUsedAndKeepsItsDoubt() throws Exception {
+        ai.onTranscription(json(200, transcriptionBody("xin chào anh", "vi", "FALLBACK", true)));
+        Session user = register("analysis-auto");
+        UUID callId = uploadCall(user, wav(2), Map.of("language", "auto"));
+
+        requestAnalysis(user, callId);
+        JsonNode done = awaitFinished(user, callId);
+
+        assertThat(done.get("status").asText()).isEqualTo("COMPLETED");
+        assertThat(done.get("language").asText()).isEqualTo("vi");
+        assertThat(done.get("languageSource").asText()).isEqualTo("FALLBACK");
+        assertThat(done.get("languageConfirmationRequired").asBoolean()).isTrue();
+        JsonNode risk = new com.fasterxml.jackson.databind.ObjectMapper()
+                .readTree(ai.received("/v1/risk-assessments").get(0).body());
+        assertThat(risk.get("language").asText()).isEqualTo("vi");
+        assertThat(get(user, "/api/v1/calls/" + callId).getBody().get("language").asText()).isEqualTo("auto");
+    }
+
+    @Test
+    void aCallWithoutALanguageIsVietnameseAsBefore() {
+        Session user = register("analysis-default-language");
+        UUID callId = uploadCall(user, wav(2));
+
+        requestAnalysis(user, callId);
+        awaitFinished(user, callId);
+
+        assertThat(get(user, "/api/v1/calls/" + callId).getBody().get("language").asText()).isEqualTo("vi");
+        String sent = new String(ai.received("/v1/transcriptions").get(0).body(), StandardCharsets.UTF_8);
+        assertThat(sent).containsPattern("name=\"language\"\\r\\n(?:[^\\r\\n]+\\r\\n)*\\r\\nvi\\r\\n");
+    }
+
+    @Test
+    void anUnknownLanguageIsRejectedAndNothingIsStored() {
+        Session user = register("analysis-bad-language");
+        HttpHeaders partHeaders = new HttpHeaders();
+        partHeaders.setContentType(MediaType.parseMediaType("audio/wav"));
+        LinkedMultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+        form.add("audio", new HttpEntity<>(new ByteArrayResource(wav(1)) {
+            @Override
+            public String getFilename() {
+                return "call.wav";
+            }
+        }, partHeaders));
+        form.add("language", "fr");
+        HttpHeaders headers = bearer(user);
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        ResponseEntity<JsonNode> response = rest.exchange("/api/v1/calls", HttpMethod.POST,
+                new HttpEntity<>(form, headers), JsonNode.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(response.getBody().get("code").asText()).isEqualTo("INVALID_LANGUAGE");
+        assertThat(jdbc.queryForObject("select count(*) from call_records where user_id = ?", Integer.class,
+                user.id())).isZero();
     }
 
     @Test

@@ -83,7 +83,8 @@ public abstract class AnalysisTestSupport {
         return uploadCall(session, audio, Map.of());
     }
 
-    private UUID uploadCall(Session session, byte[] audio, Map<String, String> fields) {
+    /** Uploads a call with extra form fields (callerNumber, language...) and returns its id. */
+    protected UUID uploadCall(Session session, byte[] audio, Map<String, String> fields) {
         HttpHeaders partHeaders = new HttpHeaders();
         partHeaders.setContentType(MediaType.parseMediaType("audio/wav"));
         MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();

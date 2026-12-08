@@ -8,12 +8,16 @@ import java.util.UUID;
 /**
  * Thông tin một cuộc gọi trả về cho chủ sở hữu.
  * Chi tiết lưu trữ (bucket, khóa object) không bao giờ được đưa ra ngoài.
+ *
+ * @param language ngôn ngữ người dùng chọn cho cuộc gọi (vi, en, auto); ngôn ngữ thực sự dùng để phân tích nằm
+ *                 trong kết quả phân tích
  */
 public record CallResponse(
         UUID id,
         String callerNumber,
         Instant calledAt,
         CallSource source,
+        String language,
         Instant createdAt,
         Audio audio) {
 
@@ -32,6 +36,6 @@ public record CallResponse(
         Audio audioPart = audio == null ? null : new Audio(audio.getId(), audio.getOriginalFilename(),
                 audio.getContentType(), audio.getSizeBytes(), audio.getDurationSeconds(), audio.getChecksumSha256());
         return new CallResponse(call.getId(), call.getCallerNumber(), call.getCalledAt(), call.getSource(),
-                call.getCreatedAt(), audioPart);
+                call.getLanguage(), call.getCreatedAt(), audioPart);
     }
 }

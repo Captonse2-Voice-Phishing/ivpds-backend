@@ -1,0 +1,279 @@
+{
+  "bothbosu_scam_dialogue": {
+    "role": "train",
+    "synthetic": true,
+    "license": "Apache-2.0",
+    "repo": "BothBosu/scam-dialogue",
+    "revision": "321b961b5ae353e19ed479b960658dcd223d5e06",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/BothBosu/scam-dialogue/resolve/321b961b5ae353e19ed479b960658dcd223d5e06/README.md",
+        "sha256": "8ae23714639cc825509bb6ec5558336cc3cf23fc663ffc3930a7aa481be6ec3c",
+        "bytes": 2966
+      },
+      "scam-dialogue_test.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/scam-dialogue/resolve/321b961b5ae353e19ed479b960658dcd223d5e06/scam-dialogue_test.csv",
+        "sha256": "17a9e52e90d893541d76dbb4588cb75b1a66ef2474ef2619d56feff5b8d5aec0",
+        "bytes": 452664
+      },
+      "scam-dialogue_train.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/scam-dialogue/resolve/321b961b5ae353e19ed479b960658dcd223d5e06/scam-dialogue_train.csv",
+        "sha256": "cda5d42d15fd341208a25466d9ea279de905a640bd153f67b5c29743520f96f8",
+        "bytes": 1813102
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "bothbosu_single_agent": {
+    "role": "train",
+    "synthetic": true,
+    "license": "Apache-2.0",
+    "repo": "BothBosu/single-agent-scam-conversations",
+    "revision": "1debe2743472927cd4ed3bf39e8b0d8234bd5e3f",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/BothBosu/single-agent-scam-conversations/resolve/1debe2743472927cd4ed3bf39e8b0d8234bd5e3f/README.md",
+        "sha256": "233b86b1a3724542698f379c74b6d706e0941426d546e09fdfe4b5af127b3f70",
+        "bytes": 2897
+      },
+      "single-agent-scam-dialogue_test.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/single-agent-scam-conversations/resolve/1debe2743472927cd4ed3bf39e8b0d8234bd5e3f/single-agent-scam-dialogue_test.csv",
+        "sha256": "26626863dec88a3289703d7791eefec11be30c98bd225edc49c435e580c53305",
+        "bytes": 475657
+      },
+      "single-agent-scam-dialogue_train.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/single-agent-scam-conversations/resolve/1debe2743472927cd4ed3bf39e8b0d8234bd5e3f/single-agent-scam-dialogue_train.csv",
+        "sha256": "4cf61dd3f7e7f29349feb62cf9b48f4281df8a18e01581eb8b18c47d5550d2d9",
+        "bytes": 1911489
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "bothbosu_multi_agent": {
+    "role": "train",
+    "synthetic": true,
+    "license": "Apache-2.0",
+    "repo": "BothBosu/multi-agent-scam-conversation",
+    "revision": "709db2b6c37f424c3070f29138abb33971e21ab9",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/BothBosu/multi-agent-scam-conversation/resolve/709db2b6c37f424c3070f29138abb33971e21ab9/README.md",
+        "sha256": "bc21d47e5593ee298f4c457adee4aa281ff6913063e67cb5f2289c7b097526af",
+        "bytes": 4042
+      },
+      "agent_conversation_test.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/multi-agent-scam-conversation/resolve/709db2b6c37f424c3070f29138abb33971e21ab9/agent_conversation_test.csv",
+        "sha256": "93d380c704e47d81028aa55c03a3f28cd6e23498c03cb70aad136a3762c0cc74",
+        "bytes": 986115
+      },
+      "agent_conversation_train.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/multi-agent-scam-conversation/resolve/709db2b6c37f424c3070f29138abb33971e21ab9/agent_conversation_train.csv",
+        "sha256": "e1c89f4e252162f5a37c01d2ebe9e0cdcad3b22b7bcf01ef730877cef04612db",
+        "bytes": 3841211
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "shakeleoatmeal": {
+    "role": "train",
+    "synthetic": true,
+    "license": "MIT",
+    "repo": "shakeleoatmeal/phone-scam-detection-synthetic",
+    "revision": "27a1f6d0cf21dda995130d221383900b060dbcc9",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/shakeleoatmeal/phone-scam-detection-synthetic/resolve/27a1f6d0cf21dda995130d221383900b060dbcc9/README.md",
+        "sha256": "38171953e18bba0a66f5aa7f3bf11039ebbb4e033afbde95d38b46dd2a04d7ac",
+        "bytes": 1061
+      },
+      "test-00000-of-00001.parquet": {
+        "url": "https://huggingface.co/datasets/shakeleoatmeal/phone-scam-detection-synthetic/resolve/27a1f6d0cf21dda995130d221383900b060dbcc9/data/test-00000-of-00001.parquet",
+        "sha256": "91687ddc04bb59b9865ed001782a8a542d9704491d11efe3bacbb7e15da124fb",
+        "bytes": 101114
+      },
+      "train-00000-of-00001.parquet": {
+        "url": "https://huggingface.co/datasets/shakeleoatmeal/phone-scam-detection-synthetic/resolve/27a1f6d0cf21dda995130d221383900b060dbcc9/data/train-00000-of-00001.parquet",
+        "sha256": "628452503397e07261192fa361e1f9a0e02c6ac7eca61a2ea82406f54feb51e2",
+        "bytes": 704685
+      },
+      "validation-00000-of-00001.parquet": {
+        "url": "https://huggingface.co/datasets/shakeleoatmeal/phone-scam-detection-synthetic/resolve/27a1f6d0cf21dda995130d221383900b060dbcc9/data/validation-00000-of-00001.parquet",
+        "sha256": "034237e6f3a907c599d2b784c668f673e60fb9b943ed4d93561dadfaa886292c",
+        "bytes": 203848
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "aixblock_callcenter": {
+    "role": "train",
+    "synthetic": false,
+    "license": "CC-BY-NC-4.0 (research/AI development only; no redistribution)",
+    "repo": "AIxBlock/92k-real-world-call-center-scripts-english",
+    "revision": "9d40ca13f3e173ad815c89bb8fff144be3ae3146",
+    "files": {
+      "_re-uploaded_PII_Redacted_Transcripts_aixblock-automotive-stereo-inbound-104h.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/%28re-uploaded%29PII_Redacted_Transcripts_aixblock-automotive-stereo-inbound-104h.zip",
+        "sha256": "a766d587b20bb26f1abf8c2294fbdf94469ad66166a126ecbe1773b09404d2cf",
+        "bytes": 14159706
+      },
+      "_reupload_PII_redacted_auto_insurance_script.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/%28reupload%29PII_redacted_auto_insurance_script.zip",
+        "sha256": "a81c948c30d829e861298ae60c66860723da69d90afb2ab14f0ebd1e9cd3d887",
+        "bytes": 36578941
+      },
+      "README.md": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/README.md",
+        "sha256": "f4a2cef79eaf721891cb3b85a632b35add80796ec68644e7c4766d67cbaa35d6",
+        "bytes": 3099
+      },
+      "auto_insurance_customer_service_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/auto_insurance_customer_service_inbound.zip",
+        "sha256": "d4892a2018db71290aba190fe4ee47c273b19ae18b185964ba2efc9b41f7e040",
+        "bytes": 36614897
+      },
+      "automotive_and_healthcare_insurance_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/automotive_and_healthcare_insurance_inbound.zip",
+        "sha256": "be202055cc7bc639b1590ea872991e2cce8240fb5b73d8f99a1de3dcfa991e3d",
+        "bytes": 41362986
+      },
+      "automotive_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/automotive_inbound.zip",
+        "sha256": "290906d6b82fe4e343e89f3e0a6a1d4f83ce4fe7d0cad2c57522eb80aa08a387",
+        "bytes": 141566177
+      },
+      "customer_service_general_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/customer_service_general_inbound.zip",
+        "sha256": "43c1eae23ecd1db5afdcee54bcd7d38b15511faaf2775ae89006c48b183edb01",
+        "bytes": 42960035
+      },
+      "home_ervice_inbound_telecom__outbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/home_ervice_inbound%26telecom%20_outbound.zip",
+        "sha256": "e93803a9973464f07303efb321d7c340356aea51bb64a1d3aace14f47b268d1e",
+        "bytes": 59142995
+      },
+      "home_service_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/home_service_inbound.zip",
+        "sha256": "e5ab0954890d413f0fbaf9468b8106a083a0e27ce412e9cceea468adb35e008b",
+        "bytes": 131178742
+      },
+      "insurance_outbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/insurance_outbound.zip",
+        "sha256": "7315446229b8706136cc1f6934192710b391b908fb7ab2a3ebb44806f22641e0",
+        "bytes": 55304406
+      },
+      "medical_equipment_outbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/medical_equipment_outbound.zip",
+        "sha256": "0d5126014fb3a03d467df86b5d3a4b835f840339e4f1800c2ed53f9025aea00a",
+        "bytes": 13536146
+      },
+      "medicare_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/medicare_inbound.zip",
+        "sha256": "50d8da9f556c48951cca27360771cd0564004fd7eed4e8f640236173b8b295ea",
+        "bytes": 826517526
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "youtube_scam": {
+    "role": "test",
+    "synthetic": false,
+    "license": "Apache-2.0 (dataset card); copyright of the original YouTube videos NOT VERIFIED",
+    "repo": "BothBosu/youtube-scam-conversations",
+    "revision": "d0b94f1e2a9522af4703154c805d02d5c596110d",
+    "files": {
+      "youtube_scam_conversations.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/youtube-scam-conversations/resolve/d0b94f1e2a9522af4703154c805d02d5c596110d/youtube_scam_conversations.csv",
+        "sha256": "36771a67fecfc9d6b5b331d8c6f154db1c96369a401b351b6927f9e9620dd937",
+        "bytes": 55754
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=test"
+  },
+  "harper_valley": {
+    "role": "train",
+    "synthetic": false,
+    "license": "CC-BY-4.0",
+    "url": "https://github.com/cricketclub/gridspace-stanford-harper-valley",
+    "revision": "0bd721e877c4a85d8c13ff837e68661ea6200a98",
+    "files": {
+      "harper_valley.zip": {
+        "url": "https://codeload.github.com/cricketclub/gridspace-stanford-harper-valley/zip/0bd721e877c4a85d8c13ff837e68661ea6200a98",
+        "sha256": "f6a43e3597b9045f80d672fbd5ce870e8a5baaf11ce21885aedadf6a024a2276",
+        "bytes": 673008906
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "natcs_dstc11": {
+    "role": "train",
+    "synthetic": false,
+    "license": "Apache-2.0",
+    "url": "https://github.com/amazon-science/dstc11-track2-intent-induction",
+    "revision": "969b95a0d7365fbc6cd0e05989f1be6b44e6680c",
+    "files": {
+      "development-dialogues.jsonl": {
+        "url": "https://raw.githubusercontent.com/amazon-science/dstc11-track2-intent-induction/969b95a0d7365fbc6cd0e05989f1be6b44e6680c/dstc11/development/dialogues.jsonl",
+        "sha256": "27b6d5260bc44087c90028e3fa68cc1e9ac08293d8141bbf89eb91719d0bb8bd",
+        "bytes": 11117213
+      },
+      "test-banking-dialogues.jsonl": {
+        "url": "https://raw.githubusercontent.com/amazon-science/dstc11-track2-intent-induction/969b95a0d7365fbc6cd0e05989f1be6b44e6680c/dstc11/test-banking/dialogues.jsonl",
+        "sha256": "e77304db776bc58f460bd8cf3e9e2080b704876baf5f61d99cf6b36349b9d4d3",
+        "bytes": 11097491
+      },
+      "test-finance-dialogues.jsonl": {
+        "url": "https://raw.githubusercontent.com/amazon-science/dstc11-track2-intent-induction/969b95a0d7365fbc6cd0e05989f1be6b44e6680c/dstc11/test-finance/dialogues.jsonl",
+        "sha256": "f62630cdf8f5587536d8d74df536892f161f4a81bb8a37cddcd1a45030121864",
+        "bytes": 23436550
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "robocall": {
+    "role": "test",
+    "synthetic": false,
+    "license": "CC-BY-ND-4.0 (internal use only; do not redistribute modified versions)",
+    "url": "https://github.com/wspr-ncsu/robocall-audio-dataset",
+    "revision": "5aa6f3bfa8563ce8c1c75ebf8a2271e6ff6b4272",
+    "note": "only metadata.csv (Whisper-medium transcripts); audio not needed for NLP",
+    "files": {
+      "metadata.csv": {
+        "url": "https://raw.githubusercontent.com/wspr-ncsu/robocall-audio-dataset/5aa6f3bfa8563ce8c1c75ebf8a2271e6ff6b4272/metadata.csv",
+        "sha256": "8e253a4a652abfa92ac3766feff8da2bef16f45ab3f0f434f212a7aafc3effe5",
+        "bytes": 695715
+      },
+      "LICENSE.md": {
+        "url": "https://raw.githubusercontent.com/wspr-ncsu/robocall-audio-dataset/5aa6f3bfa8563ce8c1c75ebf8a2271e6ff6b4272/LICENSE.md",
+        "sha256": "8d4d526b30448a13ad7d5badaeae87b9453437f1aac9837e5eb4ba4593222e5e",
+        "bytes": 17824
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=test"
+  },
+  "callhome_talkbank": {
+    "role": "test",
+    "synthetic": false,
+    "license": "CC-BY-NC-SA (TalkBank; non-commercial; cite LDC97S42 and doi:10.21415/T5KP54)",
+    "url": "https://talkbank.org/ca/access/CallHome/eng.html",
+    "manual": "https://talkbank.org/data/ca/CallHome/eng?f=zip",
+    "files": {
+      "eng.zip": {
+        "url": "https://talkbank.org/data/ca/CallHome/eng?f=zip",
+        "sha256": "91dbf43bcfaf1b1590a21b5b837663843d4c16652489eb9eac059daa71d443a7",
+        "bytes": 3558973,
+        "downloadedBy": "user (TalkBank login)"
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=test"
+  }
+}

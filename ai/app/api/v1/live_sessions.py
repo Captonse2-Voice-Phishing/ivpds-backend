@@ -2,6 +2,12 @@
 
 Giao thức (phiên bản 1). Bên gọi là backend; kết nối tới ``/v1/live-sessions`` kèm header ``X-API-Key``.
 
+Ngôn ngữ cuộc gọi chọn bằng tham số ``?language=``: ``vi`` (mặc định, như trước khi có tiếng Anh), ``en``, hoặc ``auto``.
+Với ``auto``, service gom khoảng 10 giây lời nói đầu tiên, phát hiện ngôn ngữ, gửi sự kiện ``language`` rồi khóa ngôn
+ngữ đó cho cả phiên; các câu nói trong lúc chờ được nhận dạng ngay sau khi khóa. Ngôn ngữ nào chưa có đủ Whisper,
+Rule Engine và NLP Model thì phiên bị từ chối (sự kiện ``error``, mã đóng 4503), không bao giờ chạy luật hay model của
+ngôn ngữ khác thay vào.
+
 Bên gọi gửi:
 
 * Gói nhị phân: byte đầu cho biết người nói (0 = người gọi đến, 1 = người dùng ứng dụng), phần còn lại là PCM
@@ -12,7 +18,8 @@ Bên gọi gửi:
 
 Service gửi (JSON, mỗi sự kiện có ``type`` và số thứ tự ``seq``):
 
-* ``ready``: phiên đã mở, kèm định dạng âm thanh và phiên bản các thành phần.
+* ``ready``: phiên đã mở, kèm định dạng âm thanh, phiên bản các thành phần và ngôn ngữ (null khi đang chờ phát hiện).
+* ``language``: (chỉ với ``auto``) ngôn ngữ đã khóa cho phiên và căn cứ (``languageSource``, xác suất, có cần xác nhận).
 * ``transcript``: một câu vừa nhận dạng xong (``speaker``, ``start``, ``end``, ``text``).
 * ``risk``: điểm rủi ro cập nhật của cả cuộc gọi tính đến lúc này.
 * ``alert``: mức rủi ro vừa tăng lên MEDIUM hoặc HIGH; mỗi mức chỉ báo một lần.
@@ -27,12 +34,14 @@ import logging
 import secrets
 import uuid
 
+import numpy as np
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 
+from app.language import classifier_for, default_choice, rules_for, unavailable_message, user_choice
 from app.live import (BYTES_PER_SAMPLE, LIVE_API_VERSION, SAMPLE_RATE, SPEAKER_BY_PREFIX, LiveSession, Speaker,
                       Utterance, UtteranceSegmenter)
-from app.risk import RISK_ENGINE_VERSION
+from app.risk import config_for
 from app.schemas import CustomPattern
 from app.security import API_KEY_HEADER
 
@@ -70,12 +79,12 @@ async def live_session(websocket: WebSocket) -> None:
     await websocket.accept()
 
     session_id = websocket.headers.get("x-request-id") or str(uuid.uuid4())
-    transcription = app.state.transcription
+    requested = websocket.query_params.get("language")
     try:
-        if transcription.transcriber is None:
-            raise _SessionError("STT_UNAVAILABLE", "The speech-to-text model is not available.", CLOSE_UNAVAILABLE)
-        if app.state.nlp is None:
-            raise _SessionError("NLP_MODEL_UNAVAILABLE", "The NLP model is not available.", CLOSE_UNAVAILABLE)
+        if requested not in (None, "vi", "en", "auto"):
+            raise _SessionError("INVALID_LANGUAGE", "language must be vi, en or auto.")
+        # Với auto, tiếng Việt là ngôn ngữ dự phòng khi phát hiện không chắc chắn, nên nó phải dùng được ngay từ đầu.
+        await _require_language(app, "vi" if requested in (None, "auto") else requested)
         if app.state.live_sessions >= settings.live_max_sessions:
             raise _SessionError("LIVE_SESSION_LIMIT", "Too many calls are being analysed right now.",
                                 CLOSE_UNAVAILABLE)
@@ -86,7 +95,7 @@ async def live_session(websocket: WebSocket) -> None:
     app.state.live_sessions += 1
     log.info("Live session %s started", session_id)
     try:
-        await _run(websocket, session_id)
+        await _run(websocket, session_id, requested)
     except WebSocketDisconnect:
         log.info("Live session %s: caller disconnected", session_id)
     except _SessionError as error:
@@ -99,12 +108,33 @@ async def live_session(websocket: WebSocket) -> None:
         app.state.live_sessions -= 1
 
 
-async def _run(websocket: WebSocket, session_id: str) -> None:
+async def _require_language(app, language: str) -> None:
+    """Kiểm tra ngôn ngữ có đủ Whisper, NLP Model và Rule Engine; thiếu thì lỗi (thứ tự kiểm tra như trước)."""
+    loop = asyncio.get_running_loop()
+    try:
+        # Có thể phải nạp model lần đầu (AI_STT_LAZY_LOAD_EN): chạy ở luồng khác.
+        await loop.run_in_executor(None, app.state.transcription.transcriber_for, language)
+    except Exception:
+        raise _SessionError("STT_UNAVAILABLE", unavailable_message("speech-to-text model", language),
+                            CLOSE_UNAVAILABLE) from None
+    if classifier_for(app.state, language) is None:
+        raise _SessionError("NLP_MODEL_UNAVAILABLE", unavailable_message("NLP model", language), CLOSE_UNAVAILABLE)
+    if rules_for(app.state, language) is None:
+        raise _SessionError("RULE_ENGINE_UNAVAILABLE", unavailable_message("rule engine", language),
+                            CLOSE_UNAVAILABLE)
+
+
+async def _run(websocket: WebSocket, session_id: str, requested: str | None = None) -> None:
     """Vòng đời của một phiên: nhận âm thanh, xử lý từng câu theo thứ tự, gửi sự kiện, chốt kết quả."""
     app = websocket.app
     settings = app.state.settings
-    session = LiveSession(session_id=session_id, transcriber=app.state.transcription, rules=app.state.rules,
-                          classifier=app.state.nlp)
+    service = app.state.transcription
+    start_language = "vi" if requested in (None, "auto") else requested
+    session = LiveSession(session_id=session_id, transcriber=service.bound(start_language),
+                          rules=rules_for(app.state, start_language), classifier=classifier_for(app.state, start_language),
+                          risk_config=config_for(start_language))
+    if requested != "auto":
+        session.language = default_choice() if requested is None else user_choice(requested)
     segmenters = {
         speaker: UtteranceSegmenter(speaker, settings.live_speech_threshold, settings.live_end_silence_ms,
                                     settings.live_max_utterance_seconds)
@@ -114,8 +144,11 @@ async def _run(websocket: WebSocket, session_id: str) -> None:
         "type": "ready", "seq": 0, "sessionId": session_id, "apiVersion": LIVE_API_VERSION,
         "audioFormat": {"encoding": "pcm_s16le", "sampleRate": SAMPLE_RATE, "channels": 1,
                         "speakerPrefix": {str(prefix): speaker.value for prefix, speaker in SPEAKER_BY_PREFIX.items()}},
-        "modelVersion": app.state.nlp.config["version"], "rulesetVersion": app.state.rules.version,
-        "riskEngineVersion": RISK_ENGINE_VERSION, "sttModel": app.state.transcription.transcriber.name,
+        "modelVersion": session.classifier.config["version"], "rulesetVersion": session.rules.version,
+        "riskEngineVersion": session.risk_config.version,
+        "sttModel": session.transcriber.name if session.language is not None else None,
+        "language": session.language.language if session.language is not None else None,
+        "languageSource": session.language.source.value if session.language is not None else None,
     })
 
     # Các câu chờ nhận dạng. Một tác vụ duy nhất xử lý lần lượt, để sự kiện ra đúng thứ tự câu được nói.
@@ -145,6 +178,32 @@ async def _run(websocket: WebSocket, session_id: str) -> None:
             raise _SessionError("LIVE_SESSION_OVERLOADED", "The live analysis cannot keep up with the call.",
                                 CLOSE_UNAVAILABLE)
 
+    # language=auto: các câu nói đầu tiên được giữ lại cho tới khi đủ lời nói để phát hiện ngôn ngữ.
+    held: list[Utterance] = []
+
+    async def lock_language() -> None:
+        ordered = sorted(held, key=lambda item: item.start)
+        samples = np.concatenate([item.samples for item in ordered]).astype(np.float32) / 32768.0
+        decision = await loop.run_in_executor(None, service.detect_samples, samples)
+        await _require_language(app, decision.language)
+        event = session.use_language(decision, service.bound(decision.language), rules_for(app.state, decision.language),
+                                     classifier_for(app.state, decision.language))
+        # Mẫu của quản trị viên phải được chuẩn hóa theo ngôn ngữ vừa khóa.
+        session.extra_rules = [pattern.to_rule(decision.language) for pattern in session.custom_patterns]
+        await websocket.send_json(event)
+        log.info("Live session %s: language %s (%s)", session_id, decision.language, decision.source.value)
+        waiting = list(held)
+        held.clear()
+        await enqueue(waiting)
+
+    async def route(utterances: list[Utterance], final: bool = False) -> None:
+        if session.language is not None:
+            await enqueue(utterances)
+            return
+        held.extend(utterances)
+        if held and (final or sum(item.seconds for item in held) >= settings.live_language_detection_seconds):
+            await lock_language()
+
     task = asyncio.create_task(worker())
     ended_by = "CLIENT"
     try:
@@ -159,15 +218,15 @@ async def _run(websocket: WebSocket, session_id: str) -> None:
             if message["type"] == "websocket.disconnect":
                 raise WebSocketDisconnect(message.get("code", 1005))
             if (data := message.get("bytes")) is not None:
-                await enqueue(_feed(data, segmenters))
+                await route(_feed(data, segmenters))
                 if max(s.seconds_received for s in segmenters.values()) >= settings.live_max_session_seconds:
                     ended_by = "MAX_DURATION"
                     break
             elif _is_end(message.get("text"), session, audio_started=any(
                     segmenter.seconds_received > 0 for segmenter in segmenters.values())):
                 break
-        for segmenter in segmenters.values():
-            await enqueue(segmenter.flush())
+        flushed = [utterance for segmenter in segmenters.values() for utterance in segmenter.flush()]
+        await route(flushed, final=True)
         await pending.put(None)
         await task
     finally:
@@ -213,7 +272,9 @@ def _is_end(text: str | None, session: LiveSession, audio_started: bool) -> bool
             raise _SessionError("INVALID_CUSTOM_PATTERNS", "customPatterns is not valid.") from None
         if len(patterns) > _MAX_CUSTOM_PATTERNS:
             raise _SessionError("INVALID_CUSTOM_PATTERNS", "Too many custom patterns.")
-        session.extra_rules = [pattern.to_rule() for pattern in patterns]
+        session.custom_patterns = patterns
+        language = session.language.language if session.language is not None else "vi"
+        session.extra_rules = [pattern.to_rule(language) for pattern in patterns]
         return False
     raise _SessionError("INVALID_MESSAGE", 'Text messages must be {"type": "end"}, or {"type": "start"} before any audio.')
 

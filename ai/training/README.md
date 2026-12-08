@@ -48,10 +48,10 @@ Kết quả nằm trong `data/processed/`:
 Lệnh:
 
 ```powershell
-docker run --rm -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_download
-docker run --rm --network none -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_synthesize_vi
-docker run --rm --network none -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test python -m tools.youtube_calls_build
-docker run --rm --network none -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_prepare
+docker run --rm -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_download
+docker run --rm --network none -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_synthesize_vi
+docker run --rm --network none -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test python -m tools.youtube_calls_build
+docker run --rm --network none -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test python -m tools.dataset_prepare
 ```
 
 `youtube_calls_build` cần các transcript trong `data/raw/youtube_calls/transcripts/`. Thư mục này không có trong
@@ -96,7 +96,7 @@ mốc này thì không có lý do dùng nó.
 Lệnh:
 
 ```powershell
-docker run --rm -e PYTHONPATH=/work -v "D:/Capstone2/ai:/work" -w /work ivpds/train:dev python -m training.baseline
+docker run --rm -e PYTHONPATH=/work -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work ivpds/train:dev python -m training.baseline
 ```
 
 ---
@@ -124,14 +124,14 @@ Lấy một model đã biết tiếng Việt, dạy thêm cho nó việc phân l
 Lệnh cho một model:
 
 ```powershell
-docker run --rm --gpus all -e PYTHONPATH=/work -v "D:/Capstone2/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work `
+docker run --rm --gpus all -e PYTHONPATH=/work -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work `
     ivpds/train:dev python -m training.finetune --model FacebookAI/xlm-roberta-base --name xlmr-base --batch-size 8
 ```
 
 Chạy bước 3, 4 và 5 cho tất cả model ứng viên bằng một lệnh:
 
 ```powershell
-docker run --rm --gpus all -e PYTHONPATH=/work -v "D:/Capstone2/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work `
+docker run --rm --gpus all -e PYTHONPATH=/work -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work `
     ivpds/train:dev sh training/run_all.sh
 ```
 
@@ -160,7 +160,7 @@ Chấm model trên các tập test bằng đúng đoạn code mà API dùng khi 
 Lệnh:
 
 ```powershell
-docker run --rm --gpus all -e PYTHONPATH=/work -v "D:/Capstone2/ai:/work" -w /work ivpds/train:dev `
+docker run --rm --gpus all -e PYTHONPATH=/work -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work ivpds/train:dev `
     python -m training.evaluate --name xlmr-base
 ```
 

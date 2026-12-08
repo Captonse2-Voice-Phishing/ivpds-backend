@@ -1097,7 +1097,8 @@ _MIN_CUSTOM_WORDS = 2
 _WORD = re.compile(r"\w+")
 
 
-def custom_rule(pattern_id: str, indicator: Indicator, phrase: str) -> Rule:
+def custom_rule(pattern_id: str, indicator: Indicator, phrase: str,
+                normalizer: Callable[[str], str] = normalize) -> Rule:
     """Tạo một luật từ một cụm từ do quản trị viên nhập (bảng ``phishing_patterns`` của backend).
 
     Cụm từ được chuẩn hóa như transcript (chữ thường, bỏ dấu câu) rồi khớp nguyên cụm, đúng ranh giới từ. Lần
@@ -1114,7 +1115,9 @@ def custom_rule(pattern_id: str, indicator: Indicator, phrase: str) -> Rule:
     # đếm theo đúng cách này khi nhận mẫu, nên một mẫu backend đã nhận thì không bị từ chối ở đây.
     if len(_WORD.findall(unicodedata.normalize("NFC", phrase))) < _MIN_CUSTOM_WORDS:
         raise ValueError(f"a custom pattern needs at least {_MIN_CUSTOM_WORDS} words")
-    words = [word for word in normalize(phrase).split() if set(word) != {"|"}]
+    # Tham số normalizer: hàm chuẩn hóa của bộ luật sẽ chạy mẫu này (tiếng Anh: app.rules_en.normalize), để cụm từ
+    # và transcript được chuẩn hóa giống nhau.
+    words = [word for word in normalizer(phrase).split() if set(word) != {"|"}]
     return Rule(
         rule_id=f"{CUSTOM_RULE_PREFIX}{pattern_id}", indicator=indicator, severity=CUSTOM_RULE_SEVERITY,
         pattern=re.compile(r"(?<!\S)" + re.escape(" ".join(words)) + r"(?!\S)"), exclusions=(_negated,),
@@ -1122,9 +1125,25 @@ def custom_rule(pattern_id: str, indicator: Indicator, phrase: str) -> Rule:
 
 
 class RuleEngine:
-    """Chạy toàn bộ bộ luật trên một transcript hoặc một hội thoại có phân biệt người nói."""
+    """Chạy toàn bộ bộ luật trên một transcript hoặc một hội thoại có phân biệt người nói.
+
+    Lớp này là bộ máy chung cho mọi ngôn ngữ: bộ luật tiếng Anh (app.rules_en.EnglishRuleEngine) kế thừa và chỉ thay
+    các thuộc tính dưới đây (bộ luật, cách chuẩn hóa, luật nâng mức, mã luật "hỏi số tài khoản để trả tiền").
+    """
 
     version = RULESET_VERSION
+    language = "vi"
+    rules: tuple[Rule, ...] = RULES
+    # Mã luật hỏi số tài khoản (mức thấp); bị bỏ khi người hỏi là người sẽ trả tiền (xem analyze_conversation).
+    account_number_rules: tuple[str, ...] = ("SI-3",)
+
+    @staticmethod
+    def normalize(text: str) -> str:
+        return normalize(text)
+
+    @staticmethod
+    def escalate(hits: "_Hits") -> None:
+        _escalate(hits)
 
     def analyze(self, text: str, extra_rules: Sequence[Rule] = ()) -> list[IndicatorMatch]:
         """Trả về các dấu hiệu tìm thấy, mỗi dấu hiệu một mục, theo thứ tự cố định của ``Indicator``.
@@ -1144,7 +1163,7 @@ class RuleEngine:
         if turns is not None:
             return self.analyze_conversation(turns, extra_rules)
         hits = self._scan(text, extra_rules)
-        _escalate(hits)
+        self.escalate(hits)
         return ConversationAnalysis(indicators=hits.matches(), speakers=[])
 
     def analyze_conversation(self, turns: list[Turn], extra_rules: Sequence[Rule] = ()) -> ConversationAnalysis:
@@ -1165,13 +1184,14 @@ class RuleEngine:
         # câu hỏi đó không phải là moi thông tin.
         demanding = {speaker for speaker, hits in by_speaker.items() if Indicator.MONEY_TRANSFER in hits.codes()}
         for speaker, hits in by_speaker.items():
-            if hits.rule_ids(Indicator.SENSITIVE_INFORMATION) == ["SI-3"] and demanding - {speaker}:
+            found = hits.rule_ids(Indicator.SENSITIVE_INFORMATION)
+            if found and set(found) <= set(self.account_number_rules) and demanding - {speaker}:
                 hits.discard(Indicator.SENSITIVE_INFORMATION)
 
         total = _Hits()
         for hits in by_speaker.values():
             total.merge(hits)
-        _escalate(total)
+        self.escalate(total)
 
         pressing = [
             speaker for speaker, hits in by_speaker.items()
@@ -1190,12 +1210,11 @@ class RuleEngine:
         ]
         return ConversationAnalysis(indicators=total.matches(), speakers=speakers)
 
-    @staticmethod
-    def _scan(text: str, extra_rules: Sequence[Rule] = ()) -> _Hits:
+    def _scan(self, text: str, extra_rules: Sequence[Rule] = ()) -> _Hits:
         """Chạy mọi luật trên một đoạn văn bản của một người nói (hoặc transcript không rõ người nói)."""
-        normalized = normalize(text)
+        normalized = self.normalize(text)
         hits = _Hits()
-        for rule in (*RULES, *extra_rules):
+        for rule in (*self.rules, *extra_rules):
             for match in rule.pattern.finditer(normalized):
                 if any(excluded(normalized, match) for excluded in rule.exclusions):
                     continue

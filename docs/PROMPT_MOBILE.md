@@ -527,10 +527,10 @@ docker ps --format "{{.Names}} {{.Status}}"
 
 **Bước 3 — Tạo dự án.** Trong thư mục hiện tại: `npx create-expo-app@latest . --template blank-typescript` (nếu thư mục chỉ có `CLAUDE.md` thì tạo vào thư mục tạm rồi chuyển file vào, giữ nguyên `CLAUDE.md`). Dùng `npx expo install <gói>` để cài các gói của Expo, để phiên bản khớp với SDK. Tạo `.env.example` và `.env` với `EXPO_PUBLIC_API_URL`; thêm `.env` vào `.gitignore`. Chạy `git init` nếu chưa có.
 
-**Bước 4 — Kiểm tra backend.** Backend nằm ở `D:\Capstone2` và chạy bằng Docker Compose.
+**Bước 4 — Kiểm tra backend.** Backend nằm ở `E:\Captonse2\Voice-Phishing\ivpds-backend` và chạy bằng Docker Compose.
 
 - Kiểm tra: `curl http://127.0.0.1:8080/actuator/health` phải trả `{"status":"UP"}`.
-- Nếu chưa chạy mà Docker Desktop đang mở: được phép chạy `docker compose up -d --wait` trong `D:\Capstone2`. Đó là thao tác duy nhất bạn được làm trong thư mục backend; **không sửa, không xóa file nào ở đó, không chạy `docker compose down -v`**.
+- Nếu chưa chạy mà Docker Desktop đang mở: được phép chạy `docker compose up -d --wait` trong `E:\Captonse2\Voice-Phishing\ivpds-backend`. Đó là thao tác duy nhất bạn được làm trong thư mục backend; **không sửa, không xóa file nào ở đó, không chạy `docker compose down -v`**.
 - Docker Desktop chưa mở hoặc backend không lên được: báo **BLOCKED**.
 
 **Bước 5 — Chạy thử.** Khởi động máy ảo, chạy `npx expo start --android`, và sửa màn hình mặc định để gọi `GET {EXPO_PUBLIC_API_URL}/actuator/health` rồi hiện kết quả. Giai đoạn 0 chỉ xong khi thấy `UP` trên màn hình máy ảo hoặc thiết bị. Với máy ảo, `EXPO_PUBLIC_API_URL` là `http://10.0.2.2:8080`.

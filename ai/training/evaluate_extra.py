@@ -2,7 +2,7 @@
 
 Chạy (từ thư mục ``ai``):
 
-    docker run --rm --gpus all -e PYTHONPATH=/work -v "D:/Capstone2/ai:/work" -w /work ivpds/train:dev \
+    docker run --rm --gpus all -e PYTHONPATH=/work -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work ivpds/train:dev \
         python -m training.evaluate_extra data/extra_tests/<tên>.jsonl
 
 Mỗi dòng của file là ``{"id", "label" (1 lừa đảo / 0 bình thường), "text", "group"}``. Kết quả được in ra và ghi

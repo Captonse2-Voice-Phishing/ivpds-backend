@@ -2,6 +2,8 @@
 torch==2.14.1
 transformers==5.19.0
 sentencepiece==0.2.2
+# Tokenizer của deberta-v3 (spm.model) cần protobuf để chuyển sang tokenizer nhanh.
+protobuf==7.36.2
 scikit-learn==1.9.1
 joblib==1.6.0
 # Tách từ tiếng Việt, chỉ cần khi thử PhoBERT.

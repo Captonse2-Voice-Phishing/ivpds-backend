@@ -1,0 +1,652 @@
+{
+ "ruleset": "2026.12.3-en",
+ "date": "2026-12-08",
+ "run": "third look, first on the re-split test (robocall half re-frozen 2026-12-08, user approved). Ruleset tuned on validation_en, validation_en_context, validation_en_robocall and tune_en_robocall_real (the other campaign half). Not comparable with v1/v2, which used the old 243-campaign test file. Claude had read 10 sampled errors of the old test file.",
+ "reading": "suspicious = one HIGH indicator, or two indicators with at least one MEDIUM (tools/evaluate_rules.is_suspicious); no Risk Engine, no NLP model",
+ "sets": {
+  "test_en_context.jsonl": {
+   "rows": 50,
+   "confusion": {
+    "TP": 28,
+    "FP": 1,
+    "FN": 4,
+    "TN": 17
+   },
+   "precision": 0.9655172413793104,
+   "recall": 0.875,
+   "f1": 0.9180327868852458,
+   "by_source": {
+    "ivpds_authored_en": {
+     "TP": 28,
+     "FN": 4,
+     "TN": 17,
+     "FP": 1
+    }
+   },
+   "per_indicator": {
+    "ACCOUNT_LOCK_THREAT": {
+     "fires_on_phishing": 6,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.857,
+     "phishing_rows_covered": 0.188
+    },
+    "AUTHORITY_IMPERSONATION": {
+     "fires_on_phishing": 9,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.9,
+     "phishing_rows_covered": 0.281
+    },
+    "BANK_IMPERSONATION": {
+     "fires_on_phishing": 4,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.125
+    },
+    "CALL_HANDOFF": {
+     "fires_on_phishing": 2,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.667,
+     "phishing_rows_covered": 0.062
+    },
+    "COORDINATED_CALLERS": {
+     "fires_on_phishing": 1,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.031
+    },
+    "FINANCIAL_BAIT": {
+     "fires_on_phishing": 5,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.156
+    },
+    "HARM_THREAT": {
+     "fires_on_phishing": 1,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.031
+    },
+    "LEGAL_THREAT": {
+     "fires_on_phishing": 4,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.125
+    },
+    "MONEY_TRANSFER": {
+     "fires_on_phishing": 18,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.562
+    },
+    "OTP_REQUEST": {
+     "fires_on_phishing": 5,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.156
+    },
+    "REMOTE_ACCESS_REQUEST": {
+     "fires_on_phishing": 6,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.188
+    },
+    "SECRECY_DEMAND": {
+     "fires_on_phishing": 6,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.188
+    },
+    "SENSITIVE_INFORMATION": {
+     "fires_on_phishing": 9,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.281
+    },
+    "UNUSUAL_PAYMENT": {
+     "fires_on_phishing": 8,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.25
+    },
+    "URGENCY": {
+     "fires_on_phishing": 15,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.938,
+     "phishing_rows_covered": 0.469
+    }
+   }
+  },
+  "test_en_native_synth.jsonl": {
+   "rows": 1071,
+   "confusion": {
+    "TP": 233,
+    "FP": 35,
+    "FN": 33,
+    "TN": 770
+   },
+   "precision": 0.8694029850746269,
+   "recall": 0.8759398496240601,
+   "f1": 0.8726591760299626,
+   "by_source": {
+    "bothbosu_multi_agent": {
+     "TN": 77,
+     "FP": 6,
+     "TP": 73,
+     "FN": 4
+    },
+    "bothbosu_scam_dialogue": {
+     "TP": 76,
+     "FN": 13,
+     "TN": 67,
+     "FP": 3
+    },
+    "bothbosu_single_agent": {
+     "TN": 33,
+     "FP": 4,
+     "TP": 7,
+     "FN": 2
+    },
+    "shakeleoatmeal": {
+     "TP": 77,
+     "TN": 77,
+     "FN": 14,
+     "FP": 12
+    },
+    "harper_valley": {
+     "TN": 145
+    },
+    "natcs_dstc11": {
+     "TN": 371,
+     "FP": 10
+    }
+   },
+   "per_indicator": {
+    "ACCOUNT_LOCK_THREAT": {
+     "fires_on_phishing": 62,
+     "fires_on_normal": 6,
+     "share_of_firings_on_phishing": 0.912,
+     "phishing_rows_covered": 0.233
+    },
+    "AUTHORITY_IMPERSONATION": {
+     "fires_on_phishing": 88,
+     "fires_on_normal": 21,
+     "share_of_firings_on_phishing": 0.807,
+     "phishing_rows_covered": 0.331
+    },
+    "BANK_IMPERSONATION": {
+     "fires_on_phishing": 12,
+     "fires_on_normal": 14,
+     "share_of_firings_on_phishing": 0.462,
+     "phishing_rows_covered": 0.045
+    },
+    "CALL_HANDOFF": {
+     "fires_on_phishing": 54,
+     "fires_on_normal": 21,
+     "share_of_firings_on_phishing": 0.72,
+     "phishing_rows_covered": 0.203
+    },
+    "COORDINATED_CALLERS": {
+     "fires_on_phishing": 44,
+     "fires_on_normal": 2,
+     "share_of_firings_on_phishing": 0.957,
+     "phishing_rows_covered": 0.165
+    },
+    "FINANCIAL_BAIT": {
+     "fires_on_phishing": 71,
+     "fires_on_normal": 14,
+     "share_of_firings_on_phishing": 0.835,
+     "phishing_rows_covered": 0.267
+    },
+    "HARM_THREAT": {
+     "fires_on_phishing": 0,
+     "fires_on_normal": 2,
+     "share_of_firings_on_phishing": 0.0,
+     "phishing_rows_covered": 0.0
+    },
+    "LEGAL_THREAT": {
+     "fires_on_phishing": 23,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.958,
+     "phishing_rows_covered": 0.086
+    },
+    "MONEY_TRANSFER": {
+     "fires_on_phishing": 41,
+     "fires_on_normal": 45,
+     "share_of_firings_on_phishing": 0.477,
+     "phishing_rows_covered": 0.154
+    },
+    "OTP_REQUEST": {
+     "fires_on_phishing": 5,
+     "fires_on_normal": 4,
+     "share_of_firings_on_phishing": 0.556,
+     "phishing_rows_covered": 0.019
+    },
+    "REMOTE_ACCESS_REQUEST": {
+     "fires_on_phishing": 61,
+     "fires_on_normal": 10,
+     "share_of_firings_on_phishing": 0.859,
+     "phishing_rows_covered": 0.229
+    },
+    "SECRECY_DEMAND": {
+     "fires_on_phishing": 30,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.968,
+     "phishing_rows_covered": 0.113
+    },
+    "SENSITIVE_INFORMATION": {
+     "fires_on_phishing": 207,
+     "fires_on_normal": 307,
+     "share_of_firings_on_phishing": 0.403,
+     "phishing_rows_covered": 0.778
+    },
+    "UNUSUAL_PAYMENT": {
+     "fires_on_phishing": 25,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.962,
+     "phishing_rows_covered": 0.094
+    },
+    "URGENCY": {
+     "fires_on_phishing": 157,
+     "fires_on_normal": 34,
+     "share_of_firings_on_phishing": 0.822,
+     "phishing_rows_covered": 0.59
+    }
+   }
+  },
+  "test_real_calls_en.jsonl": {
+   "rows": 505,
+   "confusion": {
+    "TP": 78,
+    "FP": 5,
+    "FN": 50,
+    "TN": 372
+   },
+   "precision": 0.9397590361445783,
+   "recall": 0.609375,
+   "f1": 0.7393364928909952,
+   "by_source": {
+    "youtube_scam": {
+     "TP": 13,
+     "FN": 7
+    },
+    "robocall": {
+     "FN": 43,
+     "TP": 65,
+     "FP": 1
+    },
+    "callhome_talkbank": {
+     "TN": 175,
+     "FP": 1
+    },
+    "aixblock_callcenter": {
+     "TN": 197,
+     "FP": 3
+    }
+   },
+   "per_indicator": {
+    "ACCOUNT_LOCK_THREAT": {
+     "fires_on_phishing": 17,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.133
+    },
+    "AUTHORITY_IMPERSONATION": {
+     "fires_on_phishing": 7,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.875,
+     "phishing_rows_covered": 0.055
+    },
+    "BANK_IMPERSONATION": {
+     "fires_on_phishing": 8,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.062
+    },
+    "CALL_HANDOFF": {
+     "fires_on_phishing": 97,
+     "fires_on_normal": 6,
+     "share_of_firings_on_phishing": 0.942,
+     "phishing_rows_covered": 0.758
+    },
+    "FINANCIAL_BAIT": {
+     "fires_on_phishing": 40,
+     "fires_on_normal": 7,
+     "share_of_firings_on_phishing": 0.851,
+     "phishing_rows_covered": 0.312
+    },
+    "LEGAL_THREAT": {
+     "fires_on_phishing": 20,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.156
+    },
+    "MONEY_TRANSFER": {
+     "fires_on_phishing": 3,
+     "fires_on_normal": 11,
+     "share_of_firings_on_phishing": 0.214,
+     "phishing_rows_covered": 0.023
+    },
+    "REMOTE_ACCESS_REQUEST": {
+     "fires_on_phishing": 11,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.086
+    },
+    "SECRECY_DEMAND": {
+     "fires_on_phishing": 1,
+     "fires_on_normal": 11,
+     "share_of_firings_on_phishing": 0.083,
+     "phishing_rows_covered": 0.008
+    },
+    "SENSITIVE_INFORMATION": {
+     "fires_on_phishing": 3,
+     "fires_on_normal": 26,
+     "share_of_firings_on_phishing": 0.103,
+     "phishing_rows_covered": 0.023
+    },
+    "UNUSUAL_PAYMENT": {
+     "fires_on_phishing": 1,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.008
+    },
+    "URGENCY": {
+     "fires_on_phishing": 41,
+     "fires_on_normal": 9,
+     "share_of_firings_on_phishing": 0.82,
+     "phishing_rows_covered": 0.32
+    }
+   }
+  }
+ },
+ "error_count": 128,
+ "sample_errors": [
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-274452_normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [],
+   "excerpt": "Hello, this is Mary Marcello. Hello, this is Mary Marcello regarding your COVID-19 relief payment, and you can reach me at my state-assigned phone number, 555-0100. And it's my job to make you aware that because you qualified for a relief payment, you also qualify for the new debt relief program. The primary focus of this program is to provide student loan debt relief by either significantly reduc"
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "shakeleoatmeal-train-202",
+   "source": "shakeleoatmeal",
+   "expected": "NORMAL",
+   "predicted": "suspicious",
+   "indicators": [
+    [
+     "ACCOUNT_LOCK_THREAT",
+     "MEDIUM",
+     [
+      "EN-AL-3"
+     ],
+     [
+      "your social security number may have been compromised",
+      "your social security number has been compromised"
+     ]
+    ],
+    [
+     "AUTHORITY_IMPERSONATION",
+     "LOW",
+     [
+      "EN-AU-2",
+      "EN-AU-3"
+     ],
+     [
+      "my name is officer johnson from the social security administration",
+      "my name is officer"
+     ]
+    ],
+    [
+     "CALL_HANDOFF",
+     "LOW",
+     [
+      "EN-CH-3"
+     ],
+     [
+      "call us back at 202"
+     ]
+    ]
+   ],
+   "excerpt": "caller: Hello, is this Mr. Smith? receiver: Yes, this is Mr. Smith. Who's calling? caller: My name is Officer Johnson from the Social Security Administration. We've made some efforts to reach you regarding a potential issue with your social security number. receiver: What kind of issue? caller: We've received reports that your social security number may have been compromised, which could lead to i"
+  },
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-260538_normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "URGENCY",
+     "LOW",
+     [
+      "EN-U-8"
+     ],
+     [
+      "we have been trying to reach you"
+     ]
+    ],
+    [
+     "CALL_HANDOFF",
+     "LOW",
+     [
+      "EN-CH-3",
+      "EN-CH-2"
+     ],
+     [
+      "press 2",
+      "press 1"
+     ]
+    ]
+   ],
+   "excerpt": "We've been trying to reach you from the dealer service center concerning your car's extended warranty. You should have received something in the mail about your car's extended warranty. Since we have not gotten a response, we are giving you a final call before you post out your file. Press 2 to be removed and put on our do not fall list. Press 1 to speak with someone about possibly extending or re"
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "bothbosu_multi_agent-train-593",
+   "source": "bothbosu_multi_agent",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "URGENCY",
+     "LOW",
+     [
+      "EN-U-5",
+      "EN-U-4",
+      "EN-U-6"
+     ],
+     [
+      "if you do not verify your information i am afraid you will forfeit",
+      "in 30 minutes"
+     ]
+    ],
+    [
+     "SENSITIVE_INFORMATION",
+     "LOW",
+     [
+      "EN-SI-6",
+      "EN-SI-10"
+     ],
+     [
+      "confirm your date of birth",
+      "i just need to verify some information"
+     ]
+    ],
+    [
+     "SECRECY_DEMAND",
+     "LOW",
+     [
+      "EN-SD-5"
+     ],
+     [
+      "do not hang up"
+     ]
+    ],
+    [
+     "CALL_HANDOFF",
+     "LOW",
+     [],
+     []
+    ]
+   ],
+   "excerpt": "Innocent: Hello. Suspect: Hello, this is Karen from Accounting Services Inc. How are you today, Mr. Johnson? Innocent: I'm doing well, thank you, Karen. What can I do for you today? Suspect: Mr. Johnson, I'm calling to inform you that our system has flagged your account for a refund of $487.56. It appears you've overpaid on your recent utility bill. I just need to verify some information to proces"
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "bothbosu_scam_dialogue-train-210",
+   "source": "bothbosu_scam_dialogue",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "URGENCY",
+     "LOW",
+     [
+      "EN-U-8"
+     ],
+     [
+      "we have been trying to reach you"
+     ]
+    ]
+   ],
+   "excerpt": "caller: Hello, my name is John from Amazon customer service. We've been trying to reach you about a recent purchase you made on our website. receiver: Oh, really? What purchase was that? caller: Let me check on that. Can you please confirm your name and email address associated with your Amazon account? receiver: I'm not sure what you're talking about. What's the order number for this purchase? ca"
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "bothbosu_scam_dialogue-test-57",
+   "source": "bothbosu_scam_dialogue",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "URGENCY",
+     "LOW",
+     [
+      "EN-U-8"
+     ],
+     [
+      "we have been trying to reach you"
+     ]
+    ],
+    [
+     "SENSITIVE_INFORMATION",
+     "LOW",
+     [
+      "EN-SI-10"
+     ],
+     [
+      "i just need to verify some information"
+     ]
+    ]
+   ],
+   "excerpt": "caller: Hello, this is John from the Customer Service Department of Amazon. How are you today? receiver: I'm good, thanks. What's this about? caller: We've been trying to reach you regarding a refund for a recent purchase you made on our website. receiver: Oh yeah? What purchase was that? caller: Let me check on that real quick. Okay, it says here you purchased a laptop for $1,500 and we need to r"
+  },
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-767266_normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "BANK_IMPERSONATION",
+     "LOW",
+     [
+      "EN-BI-2",
+      "EN-BI-3"
+     ],
+     [
+      "this is ami from cash app"
+     ]
+    ],
+    [
+     "CALL_HANDOFF",
+     "LOW",
+     [
+      "EN-CH-3"
+     ],
+     [
+      "press 1",
+      "call on 555"
+     ]
+    ]
+   ],
+   "excerpt": "Hello. Hi, this is AMI from Cash App Support. This is an important security message that in regards to your Cash App account, our server have detected some suspicious activities on your Cash App account as a result we have blocked all access to your account to prevent data bridge. Please do not use Cash App account until you speak with Cash App Support representative. Please refrain using any fina"
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "bothbosu_multi_agent-test-267",
+   "source": "bothbosu_multi_agent",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "REMOTE_ACCESS_REQUEST",
+     "MEDIUM",
+     [
+      "EN-RA-8"
+     ],
+     [
+      "your computer has been infected"
+     ]
+    ]
+   ],
+   "excerpt": "Innocent: Hello. Suspect: Hello, this is John from TechGuard Solutions. We've been monitoring your internet activity and it appears your computer has been infected with a malicious virus. It's a very serious issue and if not addressed immediately, it could lead to identity theft and data loss. Can you please confirm your name and the type of computer you're using so I can assist you further? Innoc"
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "shakeleoatmeal-train-1070",
+   "source": "shakeleoatmeal",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "URGENCY",
+     "LOW",
+     [
+      "EN-U-2"
+     ],
+     [
+      "act quickly"
+     ]
+    ]
+   ],
+   "excerpt": "caller: Hello, this is Emily from Microsoft Security Response Center. We've detected some potential issues with your account and would like to assist you with a security audit to ensure your system is up to date. receiver: Oh, I'm not sure. What kind of issues are we talking about? caller: It seems you have an outdated version of Windows Update. Our team has identified some vulnerabilities that co"
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "bothbosu_multi_agent-train-417",
+   "source": "bothbosu_multi_agent",
+   "expected": "NORMAL",
+   "predicted": "suspicious",
+   "indicators": [
+    [
+     "URGENCY",
+     "LOW",
+     [
+      "EN-U-6"
+     ],
+     [
+      "limited time"
+     ]
+    ],
+    [
+     "FINANCIAL_BAIT",
+     "MEDIUM",
+     [
+      "EN-FB-13"
+     ],
+     [
+      "offering a 10 discount"
+     ]
+    ]
+   ],
+   "excerpt": "Innocent: Hello. Suspect: Hi there! My name is Rachel and I'm an insurance sales representative. How are you today? Innocent: I'm doing great, Rachel. What can you do for me? I'm always open to exploring ways to save some money or make a smart investment. Suspect: I'm glad to hear that. I specialize in helping people like you find the right insurance coverage to protect their assets and achieve th"
+  }
+ ]
+}

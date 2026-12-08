@@ -23,7 +23,7 @@ from typing import Protocol
 import numpy as np
 
 from app.nlp import aggregate
-from app.risk import RISK_ENGINE_VERSION, RiskLevel, assess
+from app.risk import VIETNAMESE, RiskConfig, RiskLevel, assess, config_for
 from app.rules import RuleEngine, Turn
 
 SAMPLE_RATE = 16_000
@@ -199,6 +199,8 @@ class LiveSession:
     classifier: ChunkClassifier
     # Các luật bổ sung do quản trị viên quản lý, áp dụng cho riêng cuộc gọi này.
     extra_rules: list = field(default_factory=list)
+    # Các mẫu gốc (CustomPattern) của phiên: với language=auto, luật được tạo lại khi đã khóa ngôn ngữ.
+    custom_patterns: list = field(default_factory=list)
     turns: list[SpokenTurn] = field(default_factory=list)
     risk_score: int = 0
     risk_level: RiskLevel = RiskLevel.LOW
@@ -209,6 +211,31 @@ class LiveSession:
     _alerted_level: RiskLevel = RiskLevel.LOW
     _chunk_cache: dict[tuple[int, ...], float] = field(default_factory=dict)
     stt_seconds: float = 0.0
+    # Ngôn ngữ của phiên và căn cứ (LanguageDecision). None khi đang chờ đủ lời nói để tự phát hiện (language=auto).
+    language: object | None = None
+    # Tham số Risk Engine của ngôn ngữ phiên (bước E9).
+    risk_config: RiskConfig = VIETNAMESE
+
+    def use_language(self, decision, transcriber: SampleTranscriber, rules: RuleEngine,
+                     classifier: ChunkClassifier) -> dict:
+        """Khóa ngôn ngữ cho cả phiên và chuyển sang bộ nhận dạng, bộ luật, model của ngôn ngữ đó.
+
+        Chỉ gọi trước khi có câu nào được nhận dạng. Trả về sự kiện ``language`` để gửi cho bên gọi.
+        """
+        self.language = decision
+        self.transcriber, self.rules, self.classifier = transcriber, rules, classifier
+        self.risk_config = config_for(decision.language)
+        return self._event("language", **self._language_fields())
+
+    def _language_fields(self) -> dict:
+        decision = self.language
+        if decision is None:
+            return {"language": None, "languageSource": None, "detectedLanguage": None, "languageProbability": None,
+                    "languageConfirmationRequired": False, "languageUncertainReason": None}
+        return {"language": decision.language, "languageSource": decision.source.value,
+                "detectedLanguage": decision.detected_language, "languageProbability": decision.probability,
+                "languageConfirmationRequired": decision.confirmation_required,
+                "languageUncertainReason": decision.reason.value if decision.reason else None}
 
     def process(self, utterance: Utterance) -> list[dict]:
         """Nhận dạng một câu, chấm lại rủi ro của cả hội thoại, và trả về các sự kiện phát sinh.
@@ -237,7 +264,7 @@ class LiveSession:
         probability = self._model_probability(text)
         # Đầu cuộc gọi mới nghe được vài câu: chốt chặn cho đoạn ngắn của Risk Engine giữ mức ở MEDIUM cho tới khi
         # có thêm lời nói hoặc Rule Engine thấy dấu hiệu rõ.
-        result = assess(analysis.indicators, probability, words=len(text.split()))
+        result = assess(analysis.indicators, probability, words=len(text.split()), config=self.risk_config)
 
         codes = [match.code.value for match in analysis.indicators]
         new_codes = [code for code in codes if code not in self.indicators]
@@ -285,7 +312,7 @@ class LiveSession:
             turns=[{"speaker": turn.speaker.value, "start": turn.start, "end": turn.end, "text": turn.text}
                    for turn in self.turns],
             modelVersion=self.classifier.config["version"], rulesetVersion=self.rules.version,
-            riskEngineVersion=RISK_ENGINE_VERSION,
+            riskEngineVersion=self.risk_config.version, **self._language_fields(),
         )
 
     def _event(self, kind: str, **fields) -> dict:

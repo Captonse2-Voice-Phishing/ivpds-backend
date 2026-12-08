@@ -1,6 +1,6 @@
 #!/bin/sh
 # Huấn luyện và đánh giá lần lượt các model ứng viên. Chạy trong image ivpds/train:dev, từ thư mục ai:
-#   docker run --rm --gpus all -e PYTHONPATH=/work -v "D:/Capstone2/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work \
+#   docker run --rm --gpus all -e PYTHONPATH=/work -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work \
 #       ivpds/train:dev sh training/run_all.sh
 set -e
 python -m training.baseline
