@@ -21,9 +21,13 @@ LANGUAGES = {
            "tests": ("test", "test_vi_context", "test_real_calls"), "audit": "AUDIT.json"},
     "en": {"train": "train_en", "validation": "validation_en", "selection": "validation_en_context",
            "evaluation": ("validation_en", "validation_en_context", "validation_en_robocall", "tune_en_robocall_real",
-                          "test_en_context", "test_en_native_synth", "test_real_calls_en"),
+                          "validation_en_twoway_real", "validation_en_natural_normal", "test_en_context", "test_en_native_synth", "test_real_calls_en"),
            "tests": ("test_en_context", "test_en_native_synth", "test_real_calls_en"), "audit": "AUDIT_en.json"},
 }
+# Bộ train tiếng Anh được phép thay cho "train" qua --train-file. train_en_r2 = train_en + hội thoại lừa đảo hai chiều thật
+# (docs/PLAN_EN_TWOWAY_DATA.md, tools/dataset_prepare_en_twoway.py); validation_en_twoway_real là phần validation của nó.
+# train_en_r3 = train_en_r2 + hội thoại bình thường tự nhiên SwDA (docs/PLAN_EN_R3.md, tools/dataset_prepare_en_r3.py).
+TRAIN_FILES = ("train", "train_en", "train_en_r2", "train_en_r3")
 # Ablation dữ liệu của E8: "native" = hội thoại tiếng Anh gốc (kể cả hội thoại tiếng Anh do Claude viết),
 # "translated" = chỉ bản dịch từ dữ liệu tiếng Việt, "all" = gộp.
 TRAIN_SUBSETS = ("all", "native", "translated")

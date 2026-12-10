@@ -19,7 +19,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion, Pipeline
 
 from app.nlp import normalize_for_model
-from training.common import (LANGUAGES, MODELS, REPORTS, SEED, TRAIN_SUBSETS, check_frozen, evaluate, load, load_selection,
+from training.common import (LANGUAGES, MODELS, REPORTS, SEED, TRAIN_FILES, TRAIN_SUBSETS, check_frozen, evaluate, load, load_selection,
                              train_subset)
 
 C_VALUES = (0.1, 1.0, 10.0)
@@ -50,9 +50,12 @@ def main() -> int:
     parser.add_argument("name", nargs="?", default="baseline-tfidf-logreg")
     parser.add_argument("--language", choices=tuple(LANGUAGES), default="vi")
     parser.add_argument("--train-subset", choices=TRAIN_SUBSETS, default="all")
+    parser.add_argument("--train-file", choices=TRAIN_FILES, default=None)
     parser.add_argument("--include-tests", action="store_true")
     args = parser.parse_args()
-    NAME, sets = args.name, LANGUAGES[args.language]
+    NAME, sets = args.name, dict(LANGUAGES[args.language])
+    if args.train_file:
+        sets["train"] = args.train_file
     started = time.perf_counter()
     train = train_subset(load(sets["train"]), args.train_subset)
     validation = load_selection(args.language)
@@ -70,7 +73,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, out / "model.joblib")
     report = {
-        "name": NAME, "kind": "baseline", "language": args.language, "train_subset": args.train_subset, "seed": SEED,
+        "name": NAME, "kind": "baseline", "language": args.language, "train_subset": args.train_subset, "train_file": sets["train"], "seed": SEED,
         "selected_C": c, "selection_set": sets["selection"], "selection_size": len(validation), "selection_macro_f1_by_C": tried,
         "train_samples": len(train), "training_seconds": round(time.perf_counter() - started, 1),
         "hardware": "CPU", "threshold": 0.5, "results": {},

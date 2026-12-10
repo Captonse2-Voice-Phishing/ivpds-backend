@@ -1,0 +1,183 @@
+{
+  "plan": "docs/PLAN_EN_R3.md R2-R3",
+  "seed": 20261210,
+  "validation_share": 0.2,
+  "excerpt_words": 250,
+  "inputs": {
+    "train_en_r2.jsonl": "87e2c9d0e26883b44e28c0946a86e58b6d0a1ed674793acba5b3fccdde27b696",
+    "swda": {
+      "conversations": 1155,
+      "metadata_rows": 2866
+    }
+  },
+  "files": {
+    "train_en_r3.jsonl": "0ff53d52ed7eb9d85b8a518a5bfd036fe1aa69e91a38af08dd0d0e5502d81470",
+    "validation_en_natural_normal.jsonl": "538042448c70b2237a4fffb5b90809d60f596f61a11be222d06a7cf06b423f1b",
+    "test_en_callfriend.jsonl": "1e4fedc4062c3b47cfa3f1499417ef846c5e584087040808bc4b81f715abe8bd"
+  },
+  "splits": {
+    "train_en_r3": {
+      "total": 19869,
+      "real": 7687,
+      "synthetic": 12182,
+      "synthetic_percent": 61.3,
+      "labels": {
+        "NORMAL": 12778,
+        "PHISHING": 7091
+      },
+      "by_source_label": {
+        "aixblock_callcenter/NORMAL": 2185,
+        "bothbosu_multi_agent/NORMAL": 609,
+        "bothbosu_multi_agent/PHISHING": 614,
+        "bothbosu_scam_dialogue/NORMAL": 619,
+        "bothbosu_scam_dialogue/PHISHING": 603,
+        "bothbosu_single_agent/NORMAL": 310,
+        "bothbosu_single_agent/PHISHING": 52,
+        "harper_valley/NORMAL": 1149,
+        "ivpds_authored_long_en/NORMAL": 163,
+        "ivpds_authored_long_en/PHISHING": 163,
+        "natcs_dstc11/NORMAL": 3018,
+        "rivalcults/PHISHING": 190,
+        "shakeleoatmeal/NORMAL": 689,
+        "shakeleoatmeal/PHISHING": 687,
+        "sumitkant/NORMAL": 24,
+        "sumitkant/PHISHING": 50,
+        "swda/NORMAL": 924,
+        "translated_from_vi:ivpds_generated_vi/NORMAL": 2899,
+        "translated_from_vi:ivpds_generated_vi/PHISHING": 4360,
+        "translated_from_vi:ivpds_handwritten_vi/NORMAL": 189,
+        "translated_from_vi:ivpds_handwritten_vi/PHISHING": 225,
+        "uci_beatscams/PHISHING": 147
+      },
+      "words": {
+        "min": 5,
+        "median": 142,
+        "max": 2593
+      },
+      "clusters": 11458
+    },
+    "swda_added_to_train": {
+      "total": 924,
+      "real": 924,
+      "synthetic": 0,
+      "synthetic_percent": 0.0,
+      "labels": {
+        "NORMAL": 924
+      },
+      "by_source_label": {
+        "swda/NORMAL": 924
+      },
+      "words": {
+        "min": 223,
+        "median": 1096.5,
+        "max": 2593
+      },
+      "clusters": 52
+    },
+    "validation_en_natural_normal": {
+      "total": 231,
+      "real": 231,
+      "synthetic": 0,
+      "synthetic_percent": 0.0,
+      "labels": {
+        "NORMAL": 231
+      },
+      "by_source_label": {
+        "swda/NORMAL": 231
+      },
+      "words": {
+        "min": 250,
+        "median": 250,
+        "max": 250
+      },
+      "clusters": 14
+    },
+    "test_en_callfriend": {
+      "total": 459,
+      "real": 459,
+      "synthetic": 0,
+      "synthetic_percent": 0.0,
+      "labels": {
+        "NORMAL": 459
+      },
+      "by_source_label": {
+        "callfriend_talkbank/NORMAL": 459
+      },
+      "words": {
+        "min": 49,
+        "median": 250,
+        "max": 250
+      },
+      "clusters": 40
+    }
+  },
+  "validation_topics": [
+    "AUTO REPAIRS",
+    "BOATING AND SAILING",
+    "COMPUTERS",
+    "CREDIT CARD USE",
+    "CRIME",
+    "ETHICS IN GOVERNMENT",
+    "FEDERAL BUDGET",
+    "HOBBIES AND CRAFTS",
+    "MUSIC",
+    "RESTAURANTS",
+    "SPACE FLIGHT AND EXPLORATION",
+    "TV PROGRAMS",
+    "UNIVERSAL HEALTH INS",
+    "WEATHER CLIMATE"
+  ],
+  "train_topics": 52,
+  "swda_speakers": {
+    "train": 414,
+    "validation": 233,
+    "in_both": 207
+  },
+  "dropped": {
+    "callfriend: excerpt < 40 words": 6,
+    "near-duplicate / contained in a guarded evaluation set": 0
+  },
+  "near_duplicates_inside_new_data": [],
+  "leakage": {
+    "test_real_calls_en": {
+      "rows": 505,
+      "near_duplicate_new_ids": [],
+      "contained_new_ids": []
+    },
+    "test_en_context": {
+      "rows": 50,
+      "near_duplicate_new_ids": [],
+      "contained_new_ids": []
+    },
+    "test_en_native_synth": {
+      "rows": 1071,
+      "near_duplicate_new_ids": [],
+      "contained_new_ids": []
+    },
+    "validation_en_context": {
+      "rows": 100,
+      "near_duplicate_new_ids": [],
+      "contained_new_ids": []
+    },
+    "tune_en_robocall_real": {
+      "rows": 327,
+      "near_duplicate_new_ids": [],
+      "contained_new_ids": []
+    },
+    "validation_en_robocall": {
+      "rows": 200,
+      "near_duplicate_new_ids": [],
+      "contained_new_ids": []
+    },
+    "train_en": {
+      "rows": 18344,
+      "near_duplicate_new_ids": [],
+      "contained_new_ids": []
+    },
+    "validation_en": {
+      "rows": 3190,
+      "near_duplicate_new_ids": [],
+      "contained_new_ids": []
+    }
+  }
+}

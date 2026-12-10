@@ -27,7 +27,7 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
 from app.nlp import CONFIG_FILE, LABELS, aggregate, normalize_for_model, token_windows, with_special_tokens
-from training.common import DATA, LANGUAGES, MODELS, SEED, TRAIN_SUBSETS, evaluate, load, load_selection, train_subset
+from training.common import DATA, LANGUAGES, MODELS, SEED, TRAIN_FILES, TRAIN_SUBSETS, evaluate, load, load_selection, train_subset
 
 # Thứ tự cũng là thứ tự ưu tiên khi các cách gộp bằng điểm nhau trên validation. "top2" đứng đầu vì một cuộc gọi
 # dài là lừa đảo khi vài đoạn của nó là lừa đảo; lấy trung bình cả cuộc gọi sẽ bị các đoạn trò chuyện bình thường
@@ -55,6 +55,8 @@ def parse() -> argparse.Namespace:
     parser.add_argument("--language", choices=tuple(LANGUAGES), default="vi", help="Bộ dữ liệu: vi hoặc en")
     parser.add_argument("--train-subset", choices=TRAIN_SUBSETS, default="all",
                         help="Ablation dữ liệu (tiếng Anh): all, native (tiếng Anh gốc) hoặc translated (bản dịch)")
+    parser.add_argument("--train-file", choices=TRAIN_FILES, default=None,
+                        help="Tập train thay cho tập mặc định của ngôn ngữ (vd. train_en_r2); bỏ trống = mặc định")
     parser.add_argument("--gradient-checkpointing", action="store_true",
                         help="Tính lại kích hoạt khi lan truyền ngược: chậm hơn mỗi bước nhưng để model lớn vừa GPU 4 GB")
     parser.add_argument("--bf16", action="store_true",
@@ -78,7 +80,9 @@ def main() -> int:
       5. Lưu trọng số, tokenizer, cấu hình và nhật ký huấn luyện.
     """
     args = parse()
-    sets = LANGUAGES[args.language]
+    sets = dict(LANGUAGES[args.language])
+    if args.train_file:
+        sets["train"] = args.train_file
     selection_name = sets["selection"]
     # Model nền tải sẵn trên host (tools/nlp_en_models_fetch.py): lấy tên repo và commit từ PROVENANCE.json.
     base_model, base_revision = args.model, args.revision
@@ -241,7 +245,7 @@ def main() -> int:
     # Cấu hình mà service cần để dùng model đúng như lúc huấn luyện (độ dài đoạn, cách gộp, ngưỡng).
     config = {
         "version": time.strftime("%Y.%m.%d") + "-" + args.name, "language": args.language, "base_model": base_model,
-        "base_model_revision": base_revision, "train_subset": args.train_subset, "max_length": args.max_length, "stride": args.stride,
+        "base_model_revision": base_revision, "train_subset": args.train_subset, "train_file": sets["train"], "max_length": args.max_length, "stride": args.stride,
         "aggregation": best["aggregation"], "threshold": 0.5, "labels": list(LABELS),
         "word_segmentation": args.word_segmentation, "text_normalization": "app.nlp.normalize_for_model",
     }

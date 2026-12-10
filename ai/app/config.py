@@ -76,7 +76,8 @@ class Settings(BaseSettings):
     # Không có artifact thì service vẫn chạy, /v1/info báo NLP Model là UNAVAILABLE và API phân loại trả 503.
     nlp_model_dir: str = "/opt/models/nlp"
     nlp_device: Literal["cpu", "cuda"] = "cpu"
-    # NLP Model tiếng Anh (bước E9; model chọn ở E8: distilroberta-en-all). Chỉ nạp khi "en" có trong stt_languages.
+    # NLP Model tiếng Anh (bước E9). Model mặc định trong docker-compose: distilroberta-en-all-r3 (PLAN_EN_R3, 2026-12-10;
+    # trước đó là distilroberta-en-all của E8). Chỉ nạp khi "en" có trong stt_languages.
     # nlp_config.json của artifact phải ghi "language": "en"; lệch ngôn ngữ thì không nạp (tiếng Anh UNAVAILABLE).
     nlp_model_dir_en: str = "/opt/models/nlp-en"
 

@@ -1,0 +1,10 @@
+{
+  "note": "Frozen R3 test (PLAN_EN_R3). Written BEFORE any R3 training; score once, after the R4 selection decision.",
+  "files": {
+    "test_en_callfriend.jsonl": {
+      "sha256": "1e4fedc4062c3b47cfa3f1499417ef846c5e584087040808bc4b81f715abe8bd",
+      "rows": 459,
+      "calls": 40
+    }
+  }
+}

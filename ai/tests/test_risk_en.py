@@ -4,8 +4,9 @@
 * Loading tests: the model is chosen by language, a model whose nlp_config.json names another language is refused,
   a missing English artifact leaves English UNAVAILABLE and Vietnamese untouched. They use small fake artifact
   folders that hold only nlp_config.json: the language check runs before any weights are read.
-* Real-artifact tests at the bottom load the English model chosen in E8 and are skipped when it is not mounted
-  (``-v <repo>/ai/models:/opt/models/nlp:ro -e AI_NLP_MODEL_DIR_EN=/opt/models/nlp/distilroberta-en-all``).
+* Real-artifact tests at the bottom load the English model (default distilroberta-en-all-r3 since R6 of
+  docs/PLAN_EN_R3.md; E8 model: distilroberta-en-all) and are skipped when it is not mounted
+  (``-v <repo>/ai/models:/opt/models/nlp:ro -e AI_NLP_MODEL_DIR_EN=/opt/models/nlp/distilroberta-en-all-r3``).
 """
 
 import json
@@ -265,8 +266,9 @@ def test_case_c_en_bank_caller_asking_for_the_account_number_raises_the_risk(eng
 
 
 @needs_artifact
-@pytest.mark.xfail(strict=True, reason="KNOWN LIMITATION (E9 report): the English model gives Case B 0.95, so B is "
-                                       "MEDIUM (59) and scores above Case C; the Vietnamese test of this pair passes")
+@pytest.mark.xfail(ARTIFACT_EN.name == "distilroberta-en-all", strict=True,
+                   reason="KNOWN LIMITATION of the E8 model (E9 report): it gives Case B 0.95, so B is MEDIUM (59) and "
+                          "scores above Case C. Fixed by distilroberta-en-all-r3 (docs/PLAN_EN_R3.md), the default since R6")
 def test_case_c_en_scores_above_case_b(english_client, auth):
     assert risk_en(english_client, auth, CASES_EN["C"])["riskScore"] > risk_en(english_client, auth, CASES_EN["B"])["riskScore"]
 
