@@ -1,17 +1,13 @@
 package com.ivpds.call;
 
-import com.ivpds.call.CallService.AudioDownload;
 import com.ivpds.common.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.UUID;
 import org.springframework.core.io.InputStreamResource;
-import org.springframework.http.ContentDisposition;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -77,14 +73,7 @@ public class CallController {
     @GetMapping("/{id}/audio")
     @Operation(summary = "Download the audio of one of the signed-in user's calls")
     public ResponseEntity<InputStreamResource> audio(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
-        AudioDownload download = callService.openAudio(userId(jwt), id);
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.parseMediaType(download.contentType()));
-        headers.setContentLength(download.sizeBytes());
-        headers.setContentDisposition(ContentDisposition.attachment()
-                .filename(download.filename() != null ? download.filename() : "audio", StandardCharsets.UTF_8)
-                .build());
-        return new ResponseEntity<>(new InputStreamResource(download.content()), headers, HttpStatus.OK);
+        return callService.openAudio(userId(jwt), id).toResponse();
     }
 
     /** Xóa một cuộc gọi cùng audio và kết quả phân tích của nó. */

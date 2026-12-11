@@ -10,6 +10,7 @@ import com.ivpds.common.error.ApiException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
@@ -25,7 +26,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
@@ -142,6 +148,19 @@ public class CallService {
      */
     public AudioDownload openAudio(UUID userId, UUID callId) {
         ownedCall(userId, callId);
+        return openStoredAudio(callId);
+    }
+
+    /**
+     * Mở file audio của một cuộc gọi bất kỳ, không kiểm tra chủ cuộc gọi. Chỉ dùng cho quản trị viên nghe cuộc gọi
+     * mà người dùng đã gắn vào một báo cáo; nơi gọi phải tự kiểm tra điều kiện đó.
+     */
+    public AudioDownload openAudioForReview(UUID callId) {
+        calls.findById(callId).orElseThrow(CallService::notFound);
+        return openStoredAudio(callId);
+    }
+
+    private AudioDownload openStoredAudio(UUID callId) {
         AudioFile audio = audioFiles.findByCallRecordId(callId).orElseThrow(CallService::notFound);
         ResponseInputStream<GetObjectResponse> content = storage.open(audio.getObjectKey()).orElseThrow(() -> {
             log.error("Audio {} of call {} is missing from object storage (key {})", audio.getId(), callId,
@@ -175,6 +194,17 @@ public class CallService {
 
     /** Nội dung audio kèm thông tin cần thiết để trả về cho client. */
     public record AudioDownload(InputStream content, String contentType, long sizeBytes, String filename) {
+
+        /** Phản hồi HTTP truyền thẳng nội dung file về client, kèm loại file, kích thước và tên file. */
+        public ResponseEntity<InputStreamResource> toResponse() {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(contentType));
+            headers.setContentLength(sizeBytes);
+            headers.setContentDisposition(ContentDisposition.attachment()
+                    .filename(filename != null ? filename : "audio", StandardCharsets.UTF_8)
+                    .build());
+            return new ResponseEntity<>(new InputStreamResource(content), headers, HttpStatus.OK);
+        }
     }
 
     /**

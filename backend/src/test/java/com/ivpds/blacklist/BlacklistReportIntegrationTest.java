@@ -287,6 +287,89 @@ class BlacklistReportIntegrationTest extends AnalysisTestSupport {
         assertThat(counts.get("REJECTED").asLong()).isGreaterThanOrEqualTo(1);
     }
 
+    @Test
+    void aUserWithdrawsAPendingReportButNotOneThatWasAlreadyReviewed() {
+        Session admin = admin();
+        Session user = register("withdraw");
+        Session other = register("withdraw-other");
+        UUID callId = uploadCall(user, wav(1), "0948000001");
+        String fromCall = report(user, Map.of("callId", callId)).getBody().get("id").asText();
+        String approved = report(user, Map.of("phoneNumber", "0948000002")).getBody().get("id").asText();
+        send(admin, HttpMethod.POST, ADMIN_REPORTS + "/" + approved + "/approve", null);
+        assertThat(send(admin, HttpMethod.GET, "/api/v1/admin/calls/" + callId, null).getBody()
+                .get("audioReviewable").asBoolean()).isTrue();
+
+        // Someone else's report looks like a missing one.
+        assertError(send(other, HttpMethod.DELETE, REPORTS + "/" + fromCall, null), HttpStatus.NOT_FOUND,
+                "BLACKLIST_REPORT_NOT_FOUND");
+        assertThat(send(user, HttpMethod.DELETE, REPORTS + "/" + fromCall, null).getStatusCode())
+                .isEqualTo(HttpStatus.NO_CONTENT);
+
+        // Gone from both queues; the recording is private again; the call and its analysis stay.
+        assertThat(ids(get(user, REPORTS).getBody())).containsExactly(approved);
+        assertThat(ids(send(admin, HttpMethod.GET, ADMIN_REPORTS + "?size=100", null).getBody()))
+                .contains(approved).doesNotContain(fromCall);
+        assertThat(send(admin, HttpMethod.GET, "/api/v1/admin/calls/" + callId, null).getBody()
+                .get("audioReviewable").asBoolean()).isFalse();
+        assertError(get(admin, "/api/v1/admin/calls/" + callId + "/audio"), HttpStatus.FORBIDDEN,
+                "AUDIO_NOT_REPORTED");
+        assertThat(get(user, "/api/v1/calls/" + callId).getStatusCode()).isEqualTo(HttpStatus.OK);
+
+        assertError(send(user, HttpMethod.DELETE, REPORTS + "/" + fromCall, null), HttpStatus.NOT_FOUND,
+                "BLACKLIST_REPORT_NOT_FOUND");
+        assertError(send(user, HttpMethod.DELETE, REPORTS + "/" + approved, null), HttpStatus.CONFLICT,
+                "REPORT_ALREADY_REVIEWED");
+        // A withdrawn number can be reported again.
+        assertThat(report(user, Map.of("callId", callId)).getStatusCode()).isEqualTo(HttpStatus.CREATED);
+    }
+
+    @Test
+    void blockingANumberDirectlySettlesItsPendingReportsAndTheCallShowsWhyItIsBlocked() {
+        Session admin = admin();
+        Session user = register("direct-block");
+        UUID callId = uploadCall(user, wav(1), "0949000001");
+        String reportId = report(user, Map.of("callId", callId)).getBody().get("id").asText();
+
+        // Before the decision: the call knows it is in a pending report of its owner.
+        JsonNode before = get(user, "/api/v1/history/" + callId).getBody();
+        assertThat(before.get("callerBlacklisted").asBoolean()).isFalse();
+        assertThat(before.get("callerBlacklistReason").isNull()).isTrue();
+        assertThat(before.get("callerReportStatus").asText()).isEqualTo("PENDING");
+        assertThat(before.get("inPendingReport").asBoolean()).isTrue();
+
+        // The administrator blocks the number from the blacklist page, not from the report queue.
+        String entryId = send(admin, HttpMethod.POST, "/api/v1/admin/blacklist",
+                Map.of("phoneNumber", "0949000001", "reason", "Giả danh công an")).getBody().get("id").asText();
+
+        JsonNode mine = get(user, REPORTS).getBody().get("items").get(0);
+        assertThat(mine.get("id").asText()).isEqualTo(reportId);
+        assertThat(mine.get("status").asText()).isEqualTo("APPROVED");
+        assertThat(mine.get("numberBlacklisted").asBoolean()).isTrue();
+        JsonNode after = get(user, "/api/v1/history/" + callId).getBody();
+        assertThat(after.get("callerBlacklisted").asBoolean()).isTrue();
+        assertThat(after.get("callerBlacklistReason").asText()).isEqualTo("Giả danh công an");
+        assertThat(after.get("callerReportStatus").asText()).isEqualTo("APPROVED");
+        assertThat(after.get("inPendingReport").asBoolean()).isFalse();
+        // The list carries the same fields.
+        JsonNode row = get(user, "/api/v1/history?callerNumber=0949000001").getBody().get("items").get(0);
+        assertThat(row.get("callerReportStatus").asText()).isEqualTo("APPROVED");
+
+        // Unblocking later: the report stays approved but no longer claims the number is blocked.
+        send(admin, HttpMethod.PATCH, "/api/v1/admin/blacklist/" + entryId, Map.of("active", false));
+        mine = get(user, REPORTS).getBody().get("items").get(0);
+        assertThat(mine.get("status").asText()).isEqualTo("APPROVED");
+        assertThat(mine.get("numberBlacklisted").asBoolean()).isFalse();
+
+        // Switching the block back on settles reports made while it was off.
+        Session other = register("direct-block-2");
+        String second = report(other, Map.of("phoneNumber", "0949000001")).getBody().get("id").asText();
+        send(admin, HttpMethod.PATCH, "/api/v1/admin/blacklist/" + entryId, Map.of("active", true));
+        JsonNode reopened = get(other, REPORTS).getBody().get("items").get(0);
+        assertThat(reopened.get("id").asText()).isEqualTo(second);
+        assertThat(reopened.get("status").asText()).isEqualTo("APPROVED");
+        assertThat(reopened.get("numberBlacklisted").asBoolean()).isTrue();
+    }
+
     // ----------------------------------------------------------------- helpers
 
     private Session admin() {

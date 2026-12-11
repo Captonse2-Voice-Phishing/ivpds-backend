@@ -6,6 +6,7 @@ import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -18,6 +19,24 @@ public interface BlacklistReportRepository extends JpaRepository<BlacklistReport
     boolean existsByReporterIdAndPhoneNumber(UUID reporterId, String phoneNumber);
 
     long countByReporterIdAndStatus(UUID reporterId, BlacklistReport.Status status);
+
+    /**
+     * Cuộc gọi có được gắn vào ít nhất một báo cáo không, ở bất kỳ trạng thái nào. Người dùng gắn cuộc gọi vào báo
+     * cáo là đồng ý cho quản trị viên nghe ghi âm của nó để xác minh.
+     */
+    boolean existsByCallId(UUID callId);
+
+    /**
+     * Xóa một báo cáo của người dùng nếu nó còn chờ duyệt, trong một câu lệnh để không chạy đua với quản trị viên
+     * đang duyệt. Trả số dòng đã xóa (0 hoặc 1).
+     */
+    @Modifying
+    @Query("""
+            delete from BlacklistReport r
+             where r.id = :id and r.reporterId = :reporterId
+               and r.status = com.ivpds.blacklist.BlacklistReport.Status.PENDING
+            """)
+    int deletePending(@Param("id") UUID id, @Param("reporterId") UUID reporterId);
 
     /** Mọi báo cáo về một số đang ở một trạng thái. */
     List<BlacklistReport> findByPhoneNumberAndStatus(String phoneNumber, BlacklistReport.Status status);

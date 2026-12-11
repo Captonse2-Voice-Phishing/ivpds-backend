@@ -464,8 +464,11 @@ class AnalysisIntegrationTest extends AnalysisTestSupport {
         Session user = register("restart");
         UUID callId = uploadCall(user, wav(1));
         UUID leftover = UUID.randomUUID();
-        jdbc.update("insert into analyses (id, call_record_id, status, started_at) values (?, ?, 'PROCESSING', now())",
-                leftover, callId);
+        // Times come from the JVM clock, like the application's own analyses: the database container's clock can
+        // run slightly ahead of it, which would make this leftover look newer than the next analysis.
+        java.sql.Timestamp earlier = java.sql.Timestamp.from(java.time.Instant.now().minusSeconds(60));
+        jdbc.update("insert into analyses (id, call_record_id, status, started_at, created_at) "
+                + "values (?, ?, 'PROCESSING', ?, ?)", leftover, callId, earlier, earlier);
         assertError(requestAnalysis(user, callId), HttpStatus.CONFLICT, "ANALYSIS_IN_PROGRESS");
 
         analysisService.run(null);

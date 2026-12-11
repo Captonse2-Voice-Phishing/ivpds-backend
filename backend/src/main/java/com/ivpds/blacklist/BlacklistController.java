@@ -67,8 +67,9 @@ public class BlacklistController {
 
     @PatchMapping("/api/v1/admin/blacklist/{id}")
     @Operation(summary = "Admin: change the reason of an entry or switch it on or off")
-    public BlacklistResponse update(@PathVariable UUID id, @RequestBody UpdateRequest request) {
-        return blacklistService.update(id, request.reason(), request.active());
+    public BlacklistResponse update(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
+            @RequestBody UpdateRequest request) {
+        return blacklistService.update(UUID.fromString(jwt.getSubject()), id, request.reason(), request.active());
     }
 
     @DeleteMapping("/api/v1/admin/blacklist/{id}")

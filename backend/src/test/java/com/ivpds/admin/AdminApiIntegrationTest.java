@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -286,8 +287,56 @@ class AdminApiIntegrationTest extends AnalysisTestSupport {
         assertThat(detail.get("analysis").get("details").get("riskEngineVersion").asText()).isEqualTo("stub-risk-1");
         assertError(send(admin, HttpMethod.GET, "/api/v1/admin/calls/" + UUID.randomUUID(), null),
                 HttpStatus.NOT_FOUND, "CALL_NOT_FOUND");
-        // Administrators read results but cannot download a user's recording.
+        // The user's own download endpoint stays owner-only, administrators included.
         assertThat(get(admin, "/api/v1/calls/" + aliceHigh + "/audio").getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+    }
+
+    @Test
+    void adminsPlayTheAudioOfACallOnlyOnceItsOwnerAttachedItToAReport() {
+        Session admin = admin();
+        Session alice = register("audio-a");
+        Session bob = register("audio-b");
+        byte[] recording = wav(2);
+        UUID reported = uploadCall(alice, recording, "0925000001");
+        UUID kept = uploadCall(alice, wav(1), "0925000002");
+
+        // Before any report: transcript yes, audio no.
+        assertThat(send(admin, HttpMethod.GET, "/api/v1/admin/calls/" + reported, null).getBody()
+                .get("audioReviewable").asBoolean()).isFalse();
+        assertError(adminAudio(admin, reported), HttpStatus.FORBIDDEN, "AUDIO_NOT_REPORTED");
+
+        String reportId = send(alice, HttpMethod.POST, "/api/v1/blacklist/reports", Map.of("callId", reported))
+                .getBody().get("id").asText();
+
+        assertThat(send(admin, HttpMethod.GET, "/api/v1/admin/calls/" + reported, null).getBody()
+                .get("audioReviewable").asBoolean()).isTrue();
+        ResponseEntity<byte[]> played = rest.exchange("/api/v1/admin/calls/" + reported + "/audio", HttpMethod.GET,
+                new HttpEntity<>(bearer(admin)), byte[].class);
+        assertThat(played.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(played.getBody()).isEqualTo(recording);
+        assertThat(played.getHeaders().getContentType().toString()).startsWith("audio/");
+
+        // Still playable after the report is decided.
+        send(admin, HttpMethod.POST, "/api/v1/admin/blacklist/reports/" + reportId + "/approve", null);
+        assertThat(rest.exchange("/api/v1/admin/calls/" + reported + "/audio", HttpMethod.GET,
+                new HttpEntity<>(bearer(admin)), byte[].class).getBody()).isEqualTo(recording);
+
+        // Other calls of the same user stay private; ordinary users cannot use the admin endpoint.
+        assertError(adminAudio(admin, kept), HttpStatus.FORBIDDEN, "AUDIO_NOT_REPORTED");
+        assertThat(adminAudio(bob, reported).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
+        assertThat(adminAudio(alice, reported).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
+        assertError(adminAudio(admin, UUID.randomUUID()), HttpStatus.NOT_FOUND, "CALL_NOT_FOUND");
+        // The field is admin-only: the user's own history does not carry it.
+        assertThat(get(alice, "/api/v1/history/" + reported).getBody().has("audioReviewable")).isFalse();
+
+        // Deleting the call removes the recording; the report stays without it.
+        assertThat(send(alice, HttpMethod.DELETE, "/api/v1/calls/" + reported, null).getStatusCode())
+                .isEqualTo(HttpStatus.NO_CONTENT);
+        assertError(adminAudio(admin, reported), HttpStatus.NOT_FOUND, "CALL_NOT_FOUND");
+    }
+
+    private ResponseEntity<JsonNode> adminAudio(Session session, UUID callId) {
+        return get(session, "/api/v1/admin/calls/" + callId + "/audio");
     }
 
     // --------------------------------------------------------------- statistics
