@@ -6,13 +6,18 @@ import com.ivpds.auth.AuthDtos.ForgotPasswordRequest;
 import com.ivpds.auth.AuthDtos.LoginRequest;
 import com.ivpds.auth.AuthDtos.RefreshTokenRequest;
 import com.ivpds.auth.AuthDtos.RegisterRequest;
+import com.ivpds.auth.AuthDtos.RegistrationPendingResponse;
 import com.ivpds.auth.AuthDtos.ResetPasswordRequest;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,13 +43,23 @@ public class AuthController {
         this.passwordResetService = passwordResetService;
     }
 
-    /** Đăng ký tài khoản USER và trả về token để dùng ngay. */
+    /**
+     * Đăng ký tài khoản USER. Mặc định trả {@code 201} kèm token để dùng ngay; khi bật duyệt tài khoản
+     * ({@code REGISTRATION_REQUIRE_APPROVAL=true}) trả {@code 202} không có token, tài khoản chờ quản trị viên mở khóa.
+     */
     @PostMapping("/register")
-    @ResponseStatus(HttpStatus.CREATED)
     @SecurityRequirements
-    @Operation(summary = "Create a USER account and sign in")
-    public AuthResponse register(@Valid @RequestBody RegisterRequest request) {
-        return authService.register(request);
+    @Operation(summary = "Create a USER account: 201 with tokens, or 202 without tokens when accounts need approval")
+    @ApiResponse(responseCode = "201", description = "Account created and signed in",
+            content = @Content(schema = @Schema(implementation = AuthResponse.class)))
+    @ApiResponse(responseCode = "202", description = "Account created, waiting for an administrator to approve it",
+            content = @Content(schema = @Schema(implementation = RegistrationPendingResponse.class)))
+    public ResponseEntity<Object> register(@Valid @RequestBody RegisterRequest request) {
+        AuthService.RegistrationResult result = authService.register(request);
+        if (result.pending() != null) {
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body(result.pending());
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(result.tokens());
     }
 
     /** Đăng nhập bằng email và mật khẩu. */

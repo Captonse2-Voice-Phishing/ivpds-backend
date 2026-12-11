@@ -2,6 +2,7 @@ package com.ivpds.auth;
 
 import com.ivpds.auth.AuthDtos.AuthResponse;
 import com.ivpds.auth.AuthDtos.RegisterRequest;
+import com.ivpds.auth.AuthDtos.RegistrationPendingResponse;
 import com.ivpds.auth.AuthDtos.UserSummary;
 import com.ivpds.common.PhoneNumbers;
 import com.ivpds.user.Emails;
@@ -9,6 +10,7 @@ import com.ivpds.user.Role;
 import com.ivpds.user.RoleRepository;
 import com.ivpds.user.User;
 import com.ivpds.user.UserRepository;
+import com.ivpds.user.UserStatus;
 import java.util.UUID;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,26 +26,36 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AccessTokenService accessTokens;
     private final RefreshTokenService refreshTokens;
+    private final RegistrationProperties registration;
     // Hash giả dùng để so sánh khi email không tồn tại, để hai trường hợp đăng nhập thất bại
     // (sai email, sai mật khẩu) đều tốn một lần kiểm tra BCrypt và không phân biệt được qua thời gian.
     private final String dummyPasswordHash;
 
     public AuthService(UserRepository users, RoleRepository roles, PasswordEncoder passwordEncoder,
-            AccessTokenService accessTokens, RefreshTokenService refreshTokens) {
+            AccessTokenService accessTokens, RefreshTokenService refreshTokens, RegistrationProperties registration) {
         this.users = users;
         this.roles = roles;
         this.passwordEncoder = passwordEncoder;
         this.accessTokens = accessTokens;
         this.refreshTokens = refreshTokens;
+        this.registration = registration;
         this.dummyPasswordHash = passwordEncoder.encode(UUID.randomUUID().toString());
     }
 
     /**
-     * Đăng ký tài khoản mới với vai trò USER và đăng nhập luôn.
+     * Kết quả đăng ký: đúng một trong hai trường hợp, hoặc có token (đăng nhập luôn), hoặc tài khoản chờ duyệt.
+     */
+    public record RegistrationResult(AuthResponse tokens, RegistrationPendingResponse pending) {
+    }
+
+    /**
+     * Đăng ký tài khoản mới với vai trò USER.
      * Client không thể tự chọn vai trò; tài khoản ADMIN chỉ được tạo bởi {@link AdminBootstrap}.
+     * Khi bật {@code ivpds.registration.require-approval}, tài khoản được tạo ở trạng thái LOCKED và không có token;
+     * quản trị viên mở khóa thì mới đăng nhập được. Nếu không, đăng ký xong đăng nhập luôn.
      */
     @Transactional
-    public AuthResponse register(RegisterRequest request) {
+    public RegistrationResult register(RegisterRequest request) {
         String email = Emails.normalize(request.email());
         if (users.findByNormalizedEmail(email).isPresent()) {
             throw AuthErrors.emailAlreadyRegistered();
@@ -52,13 +64,19 @@ public class AuthService {
                 PhoneNumbers.normalize(request.phoneNumber()));
         user.addRole(roles.findByName(Role.USER)
                 .orElseThrow(() -> new IllegalStateException("Role USER is missing from the database")));
+        if (registration.requireApproval()) {
+            user.changeStatus(UserStatus.LOCKED);
+        }
         try {
             users.saveAndFlush(user);
         } catch (DataIntegrityViolationException e) {
             // Hai request đăng ký cùng email chạy đồng thời: ràng buộc unique của database quyết định.
             throw AuthErrors.emailAlreadyRegistered();
         }
-        return tokensFor(user);
+        if (registration.requireApproval()) {
+            return new RegistrationResult(null, RegistrationPendingResponse.of(user));
+        }
+        return new RegistrationResult(tokensFor(user), null);
     }
 
     /**
