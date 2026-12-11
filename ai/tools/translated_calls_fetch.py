@@ -2,7 +2,7 @@
 
 Cách dùng (cần mạng và GPU; chạy từ thư mục ``ai`` trong image huấn luyện):
 
-    docker run --rm --gpus all -e PYTHONPATH=/work -v "D:/Capstone2/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work \
+    docker run --rm --gpus all -e PYTHONPATH=/work -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work \
         ivpds/train:dev python -m tools.translated_calls_fetch
 
 Không có bộ cuộc gọi tiếng Việt có nhãn nào đủ lớn được công bố, nên bộ test này lấy hội thoại điện thoại tiếng

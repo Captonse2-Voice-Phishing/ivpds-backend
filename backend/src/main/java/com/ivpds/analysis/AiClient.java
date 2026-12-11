@@ -1,6 +1,7 @@
 package com.ivpds.analysis;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.ivpds.call.CallLanguages;
 import com.ivpds.phishingpattern.ActivePhishingPatterns.Pattern;
 import java.io.InputStream;
 import java.net.ConnectException;
@@ -8,6 +9,7 @@ import java.net.SocketTimeoutException;
 import java.net.http.HttpClient;
 import java.net.http.HttpTimeoutException;
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -38,6 +40,7 @@ public class AiClient {
     static final String REQUEST_ID_HEADER = "X-Request-Id";
 
     private static final Set<String> RISK_LEVELS = Set.of("LOW", "MEDIUM", "HIGH");
+    private static final Set<String> ANALYSABLE_LANGUAGES = CallLanguages.ANALYSABLE;
 
     private final RestClient transcriptionClient;
     private final RestClient riskClient;
@@ -70,14 +73,16 @@ public class AiClient {
      * @param sizeBytes số byte chính xác của audio
      * @param filename  tên file gửi kèm (AI service chỉ dùng để ghi log)
      * @param requestId mã theo dõi, gửi trong header để nối log của hai service
+     * @param language  ngôn ngữ cuộc gọi: vi, en hoặc auto (AI service tự phát hiện)
      * @throws AiServiceException nếu gọi thất bại hoặc kết quả không hợp lệ
      */
     public Transcription transcribe(InputStream content, long sizeBytes, String filename, String contentType,
-            String requestId) {
+            String requestId, String language) {
         HttpHeaders partHeaders = new HttpHeaders();
         partHeaders.setContentType(MediaType.parseMediaType(contentType));
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         body.add("audio", new HttpEntity<>(new SizedResource(content, sizeBytes, filename), partHeaders));
+        body.add("language", language);
 
         Transcription result = call(() -> transcriptionClient.post()
                 .uri("/v1/transcriptions")
@@ -89,21 +94,34 @@ public class AiClient {
         if (result == null || result.transcript() == null) {
             throw invalid("The transcription response has no transcript.");
         }
+        // Ngôn ngữ AI service đã dùng quyết định Rule Engine và NLP Model ở bước sau: phải là vi hoặc en.
+        if (result.language() == null || !ANALYSABLE_LANGUAGES.contains(result.language())) {
+            throw invalid("The transcription response has no usable language.");
+        }
+        if (!"auto".equals(language) && !language.equals(result.language())) {
+            throw invalid("The transcription response is in another language than requested.");
+        }
         return result;
     }
 
     /**
      * Gửi transcript sang AI service để Risk Engine đánh giá rủi ro.
      *
+     * @param language       ngôn ngữ của transcript (vi hoặc en): AI service dùng Rule Engine, NLP Model và tham số
+     *                       Risk Engine của ngôn ngữ đó
      * @param customPatterns các mẫu lừa đảo đang bật do quản trị viên quản lý, để Rule Engine dùng thêm
      *
      * @throws AiServiceException nếu gọi thất bại hoặc kết quả thiếu hay sai giá trị
      */
-    public RiskAssessment assessRisk(String transcript, String requestId, List<Pattern> customPatterns) {
+    public RiskAssessment assessRisk(String transcript, String language, String requestId,
+            List<Pattern> customPatterns) {
         // Chỉ thêm trường customPatterns khi có mẫu, để yêu cầu thông thường giữ nguyên hình dạng.
-        Map<String, Object> request = customPatterns.isEmpty()
-                ? Map.of("text", transcript)
-                : Map.of("text", transcript, "customPatterns", customPatterns);
+        Map<String, Object> request = new LinkedHashMap<>();
+        request.put("text", transcript);
+        request.put("language", language);
+        if (!customPatterns.isEmpty()) {
+            request.put("customPatterns", customPatterns);
+        }
         RiskAssessment result = call(() -> riskClient.post()
                 .uri("/v1/risk-assessments")
                 .header(REQUEST_ID_HEADER, requestId)
@@ -230,7 +248,13 @@ public class AiClient {
 
     /** Kết quả nhận dạng giọng nói của AI service (các trường backend dùng). */
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record Transcription(String transcript, String language, String sttModel, Audio audio) {
+    public record Transcription(String transcript, String language, String sttModel, Audio audio,
+            String languageSource, Boolean languageConfirmationRequired) {
+
+        /** Dạng ngắn cho test và cho chỗ không có thông tin ngôn ngữ. */
+        public Transcription(String transcript, String language, String sttModel, Audio audio) {
+            this(transcript, language, sttModel, audio, null, null);
+        }
 
         /** Thông tin kỹ thuật của audio do FFmpeg đo được. */
         @JsonIgnoreProperties(ignoreUnknown = true)

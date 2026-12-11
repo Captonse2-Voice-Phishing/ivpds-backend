@@ -133,11 +133,17 @@ public final class StubAiServer implements AutoCloseable {
     // ------------------------------------------------------------------ bodies
 
     public static String transcriptionBody(String transcript) {
+        return transcriptionBody(transcript, "vi", "USER", false);
+    }
+
+    /** A transcription in the given language, with how the AI service chose it (see app/language.py). */
+    public static String transcriptionBody(String transcript, String language, String source, boolean confirm) {
         return """
-                {"transcript":%s,"language":"vi","sttModel":"stub-whisper",
+                {"transcript":%s,"language":%s,"languageSource":%s,"languageConfirmationRequired":%s,
+                 "sttModel":"stub-whisper",
                  "audio":{"container":"wav","codec":"pcm_s16le","sampleRate":16000,"channels":1,"durationSeconds":2.0},
                  "segments":[],"processing":{"audioMs":1,"speechToTextMs":1}}
-                """.formatted(quote(transcript));
+                """.formatted(quote(transcript), quote(language), quote(source), confirm);
     }
 
     public static String riskBody(int score, String level, double confidence) {

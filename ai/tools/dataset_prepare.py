@@ -2,7 +2,7 @@
 
 Cách dùng (chạy từ thư mục ``ai``, sau ``tools.dataset_download``):
 
-    docker run --rm --network none -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test \
+    docker run --rm --network none -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test \
         python -m tools.dataset_prepare
 
 Đọc ``data/raw/`` (không sửa), ghi ``data/processed/{train,validation,validation_vi_context,test,test_vi_context,test_real_calls}.jsonl`` và báo cáo

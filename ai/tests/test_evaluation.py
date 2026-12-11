@@ -45,3 +45,25 @@ def test_empty_reference_is_an_error_not_a_score():
 
 def test_normalize_words_splits_on_whitespace_and_punctuation():
     assert normalize_words("  Chuyển tiền NGAY,\nnếu không... ") == ["chuyển", "tiền", "ngay", "nếu", "không"]
+
+
+# ------------------------------------------------- English evaluation helpers (step E2, tools/evaluate_stt.py)
+
+
+def test_edit_distance_counts_substitutions_insertions_and_deletions():
+    from tools.evaluate_stt import _edit_distance
+
+    assert _edit_distance("a b c".split(), "a b c".split()) == 0
+    assert _edit_distance("a b c".split(), "a x c".split()) == 1
+    assert _edit_distance("a b c".split(), "a c".split()) == 1
+    assert _edit_distance("a b c".split(), "a b c d".split()) == 1
+    assert _edit_distance([], "a b".split()) == 2
+
+
+def test_english_normalizer_ignores_case_punctuation_fillers_and_number_style():
+    from tools.evaluate_stt import english_normalizer
+
+    normalize = english_normalizer()
+
+    assert normalize("Um, I'd like to pay twenty five dollars.") == normalize("i would like to pay $25")
+    assert normalize("Hello, MR. Smith!") == normalize("hello mister smith")

@@ -69,6 +69,13 @@ public class CallService {
      */
     public CallResponse create(UUID userId, MultipartFile file, String callerNumber, Instant calledAt,
             CallSource source) {
+        return create(userId, file, callerNumber, calledAt, source, CallLanguages.DEFAULT);
+    }
+
+    /** Như trên, kèm ngôn ngữ cuộc gọi (vi, en, auto; null là vi). */
+    public CallResponse create(UUID userId, MultipartFile file, String callerNumber, Instant calledAt,
+            CallSource source, String language) {
+        String callLanguage = CallLanguages.requireValid(language);
         if (file == null || file.isEmpty()) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "EMPTY_AUDIO", "The audio file is empty.");
         }
@@ -88,7 +95,8 @@ public class CallService {
         CallResponse created;
         try {
             created = transaction.execute(status -> {
-                CallRecord call = calls.save(new CallRecord(userId, normalizedCaller, calledAt, source));
+                CallRecord call = calls.save(new CallRecord(userId, normalizedCaller, calledAt, source,
+                        callLanguage));
                 AudioFile audio = audioFiles.save(new AudioFile(call.getId(), storage.bucket(), key,
                         cleanFilename(file.getOriginalFilename()), format.contentType(), file.getSize(),
                         inspection.sha256()));

@@ -13,6 +13,9 @@ import java.util.UUID;
  * {@code transcript} có sau bước nhận dạng giọng nói, bốn trường còn lại chỉ có khi trạng thái là COMPLETED.
  * Một lần phân tích FAILED không bao giờ mang điểm hay mức rủi ro.
  *
+ * @param language     ngôn ngữ transcript đã được phân tích (vi hoặc en)
+ * @param languageSource căn cứ chọn ngôn ngữ: USER, DEFAULT, AUTO, FALLBACK (null với kết quả trước bước E10)
+ * @param languageConfirmationRequired true khi ngôn ngữ tự phát hiện không chắc chắn: người dùng nên xác nhận
  * @param errorCode    mã lỗi khi FAILED (ví dụ AI_SERVICE_UNAVAILABLE, INVALID_AUDIO, NO_SPEECH_DETECTED)
  * @param errorMessage thông báo lỗi cho người đọc
  * @param confidence   mức chắc chắn của kết quả (0 đến 1); không phải xác suất lừa đảo
@@ -30,6 +33,8 @@ public record AnalysisResponse(
         Instant completedAt,
         String transcript,
         String language,
+        String languageSource,
+        Boolean languageConfirmationRequired,
         Integer riskScore,
         RiskResult.Level riskLevel,
         BigDecimal confidence,
@@ -62,6 +67,8 @@ public record AnalysisResponse(
                 analysis.getStartedAt(), analysis.getCompletedAt(),
                 transcript == null ? null : transcript.getContent(),
                 transcript == null ? null : transcript.getLanguage(),
+                transcript == null ? null : transcript.getLanguageSource(),
+                transcript == null ? null : transcript.isLanguageConfirmationRequired(),
                 risk == null ? null : risk.getRiskScore(),
                 risk == null ? null : risk.getRiskLevel(),
                 risk == null ? null : risk.getConfidence(),

@@ -3,6 +3,8 @@ package com.ivpds.call;
 import com.ivpds.call.CallService.AudioDownload;
 import com.ivpds.common.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -49,8 +51,11 @@ public class CallController {
             @RequestPart("audio") MultipartFile audio,
             @RequestParam(required = false) String callerNumber,
             @RequestParam(required = false) Instant calledAt,
-            @RequestParam(defaultValue = "UPLOADED") CallSource source) {
-        return callService.create(userId(jwt), audio, callerNumber, calledAt, source);
+            @RequestParam(defaultValue = "UPLOADED") CallSource source,
+            @Parameter(description = "Call language: vi (default), en, or auto (the AI service detects it)",
+                    schema = @Schema(allowableValues = {"vi", "en", "auto"}, defaultValue = "vi"))
+            @RequestParam(required = false) String language) {
+        return callService.create(userId(jwt), audio, callerNumber, calledAt, source, language);
     }
 
     /** Danh sách cuộc gọi của người dùng đang đăng nhập, mới nhất trước. */

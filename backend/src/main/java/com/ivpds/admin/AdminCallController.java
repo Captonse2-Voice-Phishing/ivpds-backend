@@ -1,5 +1,6 @@
 package com.ivpds.admin;
 
+import com.ivpds.call.CallLanguages;
 import com.ivpds.analysis.Analysis;
 import com.ivpds.analysis.RiskResult;
 import com.ivpds.common.PageResponse;
@@ -9,6 +10,7 @@ import com.ivpds.history.CallHistoryQueries;
 import com.ivpds.history.CallHistoryQueries.Filter;
 import com.ivpds.history.HistoryResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.Instant;
 import java.util.UUID;
@@ -47,9 +49,13 @@ public class AdminCallController {
             @RequestParam(required = false) Instant from,
             @RequestParam(required = false) Instant to,
             @RequestParam(required = false) String callerNumber,
+            @Parameter(description = "vi or en: language the latest analysis used (or the chosen language before "
+                    + "there is a transcript); auto: calls set to auto that have no transcript yet")
+            @RequestParam(required = false) String language,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
-        Filter filter = new Filter(userId, riskLevel, status, from, to, PhoneNumbers.searchDigits(callerNumber));
+        Filter filter = new Filter(userId, riskLevel, status, from, to, PhoneNumbers.searchDigits(callerNumber),
+                language == null ? null : CallLanguages.requireValid(language));
         PageResponse<CallHistoryQueries.Row> rows = queries.search(filter, Math.max(page, 0),
                 Math.min(Math.max(size, 1), MAX_PAGE_SIZE));
         return new PageResponse<>(rows.items().stream().map(row -> HistoryResponse.from(row, false, true)).toList(),

@@ -1,0 +1,651 @@
+{
+  "bothbosu_scam_dialogue": {
+    "role": "train",
+    "synthetic": true,
+    "license": "Apache-2.0",
+    "repo": "BothBosu/scam-dialogue",
+    "revision": "321b961b5ae353e19ed479b960658dcd223d5e06",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/BothBosu/scam-dialogue/resolve/321b961b5ae353e19ed479b960658dcd223d5e06/README.md",
+        "sha256": "8ae23714639cc825509bb6ec5558336cc3cf23fc663ffc3930a7aa481be6ec3c",
+        "bytes": 2966
+      },
+      "scam-dialogue_test.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/scam-dialogue/resolve/321b961b5ae353e19ed479b960658dcd223d5e06/scam-dialogue_test.csv",
+        "sha256": "17a9e52e90d893541d76dbb4588cb75b1a66ef2474ef2619d56feff5b8d5aec0",
+        "bytes": 452664
+      },
+      "scam-dialogue_train.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/scam-dialogue/resolve/321b961b5ae353e19ed479b960658dcd223d5e06/scam-dialogue_train.csv",
+        "sha256": "cda5d42d15fd341208a25466d9ea279de905a640bd153f67b5c29743520f96f8",
+        "bytes": 1813102
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "bothbosu_single_agent": {
+    "role": "train",
+    "synthetic": true,
+    "license": "Apache-2.0",
+    "repo": "BothBosu/single-agent-scam-conversations",
+    "revision": "1debe2743472927cd4ed3bf39e8b0d8234bd5e3f",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/BothBosu/single-agent-scam-conversations/resolve/1debe2743472927cd4ed3bf39e8b0d8234bd5e3f/README.md",
+        "sha256": "233b86b1a3724542698f379c74b6d706e0941426d546e09fdfe4b5af127b3f70",
+        "bytes": 2897
+      },
+      "single-agent-scam-dialogue_test.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/single-agent-scam-conversations/resolve/1debe2743472927cd4ed3bf39e8b0d8234bd5e3f/single-agent-scam-dialogue_test.csv",
+        "sha256": "26626863dec88a3289703d7791eefec11be30c98bd225edc49c435e580c53305",
+        "bytes": 475657
+      },
+      "single-agent-scam-dialogue_train.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/single-agent-scam-conversations/resolve/1debe2743472927cd4ed3bf39e8b0d8234bd5e3f/single-agent-scam-dialogue_train.csv",
+        "sha256": "4cf61dd3f7e7f29349feb62cf9b48f4281df8a18e01581eb8b18c47d5550d2d9",
+        "bytes": 1911489
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "bothbosu_multi_agent": {
+    "role": "train",
+    "synthetic": true,
+    "license": "Apache-2.0",
+    "repo": "BothBosu/multi-agent-scam-conversation",
+    "revision": "709db2b6c37f424c3070f29138abb33971e21ab9",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/BothBosu/multi-agent-scam-conversation/resolve/709db2b6c37f424c3070f29138abb33971e21ab9/README.md",
+        "sha256": "bc21d47e5593ee298f4c457adee4aa281ff6913063e67cb5f2289c7b097526af",
+        "bytes": 4042
+      },
+      "agent_conversation_test.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/multi-agent-scam-conversation/resolve/709db2b6c37f424c3070f29138abb33971e21ab9/agent_conversation_test.csv",
+        "sha256": "93d380c704e47d81028aa55c03a3f28cd6e23498c03cb70aad136a3762c0cc74",
+        "bytes": 986115
+      },
+      "agent_conversation_train.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/multi-agent-scam-conversation/resolve/709db2b6c37f424c3070f29138abb33971e21ab9/agent_conversation_train.csv",
+        "sha256": "e1c89f4e252162f5a37c01d2ebe9e0cdcad3b22b7bcf01ef730877cef04612db",
+        "bytes": 3841211
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "shakeleoatmeal": {
+    "role": "train",
+    "synthetic": true,
+    "license": "MIT",
+    "repo": "shakeleoatmeal/phone-scam-detection-synthetic",
+    "revision": "27a1f6d0cf21dda995130d221383900b060dbcc9",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/shakeleoatmeal/phone-scam-detection-synthetic/resolve/27a1f6d0cf21dda995130d221383900b060dbcc9/README.md",
+        "sha256": "38171953e18bba0a66f5aa7f3bf11039ebbb4e033afbde95d38b46dd2a04d7ac",
+        "bytes": 1061
+      },
+      "test-00000-of-00001.parquet": {
+        "url": "https://huggingface.co/datasets/shakeleoatmeal/phone-scam-detection-synthetic/resolve/27a1f6d0cf21dda995130d221383900b060dbcc9/data/test-00000-of-00001.parquet",
+        "sha256": "91687ddc04bb59b9865ed001782a8a542d9704491d11efe3bacbb7e15da124fb",
+        "bytes": 101114
+      },
+      "train-00000-of-00001.parquet": {
+        "url": "https://huggingface.co/datasets/shakeleoatmeal/phone-scam-detection-synthetic/resolve/27a1f6d0cf21dda995130d221383900b060dbcc9/data/train-00000-of-00001.parquet",
+        "sha256": "628452503397e07261192fa361e1f9a0e02c6ac7eca61a2ea82406f54feb51e2",
+        "bytes": 704685
+      },
+      "validation-00000-of-00001.parquet": {
+        "url": "https://huggingface.co/datasets/shakeleoatmeal/phone-scam-detection-synthetic/resolve/27a1f6d0cf21dda995130d221383900b060dbcc9/data/validation-00000-of-00001.parquet",
+        "sha256": "034237e6f3a907c599d2b784c668f673e60fb9b943ed4d93561dadfaa886292c",
+        "bytes": 203848
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "aixblock_callcenter": {
+    "role": "train",
+    "synthetic": false,
+    "license": "CC-BY-NC-4.0 (research/AI development only; no redistribution)",
+    "repo": "AIxBlock/92k-real-world-call-center-scripts-english",
+    "revision": "9d40ca13f3e173ad815c89bb8fff144be3ae3146",
+    "files": {
+      "_re-uploaded_PII_Redacted_Transcripts_aixblock-automotive-stereo-inbound-104h.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/%28re-uploaded%29PII_Redacted_Transcripts_aixblock-automotive-stereo-inbound-104h.zip",
+        "sha256": "a766d587b20bb26f1abf8c2294fbdf94469ad66166a126ecbe1773b09404d2cf",
+        "bytes": 14159706
+      },
+      "_reupload_PII_redacted_auto_insurance_script.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/%28reupload%29PII_redacted_auto_insurance_script.zip",
+        "sha256": "a81c948c30d829e861298ae60c66860723da69d90afb2ab14f0ebd1e9cd3d887",
+        "bytes": 36578941
+      },
+      "README.md": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/README.md",
+        "sha256": "f4a2cef79eaf721891cb3b85a632b35add80796ec68644e7c4766d67cbaa35d6",
+        "bytes": 3099
+      },
+      "auto_insurance_customer_service_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/auto_insurance_customer_service_inbound.zip",
+        "sha256": "d4892a2018db71290aba190fe4ee47c273b19ae18b185964ba2efc9b41f7e040",
+        "bytes": 36614897
+      },
+      "automotive_and_healthcare_insurance_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/automotive_and_healthcare_insurance_inbound.zip",
+        "sha256": "be202055cc7bc639b1590ea872991e2cce8240fb5b73d8f99a1de3dcfa991e3d",
+        "bytes": 41362986
+      },
+      "automotive_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/automotive_inbound.zip",
+        "sha256": "290906d6b82fe4e343e89f3e0a6a1d4f83ce4fe7d0cad2c57522eb80aa08a387",
+        "bytes": 141566177
+      },
+      "customer_service_general_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/customer_service_general_inbound.zip",
+        "sha256": "43c1eae23ecd1db5afdcee54bcd7d38b15511faaf2775ae89006c48b183edb01",
+        "bytes": 42960035
+      },
+      "home_ervice_inbound_telecom__outbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/home_ervice_inbound%26telecom%20_outbound.zip",
+        "sha256": "e93803a9973464f07303efb321d7c340356aea51bb64a1d3aace14f47b268d1e",
+        "bytes": 59142995
+      },
+      "home_service_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/home_service_inbound.zip",
+        "sha256": "e5ab0954890d413f0fbaf9468b8106a083a0e27ce412e9cceea468adb35e008b",
+        "bytes": 131178742
+      },
+      "insurance_outbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/insurance_outbound.zip",
+        "sha256": "7315446229b8706136cc1f6934192710b391b908fb7ab2a3ebb44806f22641e0",
+        "bytes": 55304406
+      },
+      "medical_equipment_outbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/medical_equipment_outbound.zip",
+        "sha256": "0d5126014fb3a03d467df86b5d3a4b835f840339e4f1800c2ed53f9025aea00a",
+        "bytes": 13536146
+      },
+      "medicare_inbound.zip": {
+        "url": "https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english/resolve/9d40ca13f3e173ad815c89bb8fff144be3ae3146/medicare_inbound.zip",
+        "sha256": "50d8da9f556c48951cca27360771cd0564004fd7eed4e8f640236173b8b295ea",
+        "bytes": 826517526
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "youtube_scam": {
+    "role": "test",
+    "synthetic": false,
+    "license": "Apache-2.0 (dataset card); copyright of the original YouTube videos NOT VERIFIED",
+    "repo": "BothBosu/youtube-scam-conversations",
+    "revision": "d0b94f1e2a9522af4703154c805d02d5c596110d",
+    "files": {
+      "youtube_scam_conversations.csv": {
+        "url": "https://huggingface.co/datasets/BothBosu/youtube-scam-conversations/resolve/d0b94f1e2a9522af4703154c805d02d5c596110d/youtube_scam_conversations.csv",
+        "sha256": "36771a67fecfc9d6b5b331d8c6f154db1c96369a401b351b6927f9e9620dd937",
+        "bytes": 55754
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=test"
+  },
+  "harper_valley": {
+    "role": "train",
+    "synthetic": false,
+    "license": "CC-BY-4.0",
+    "url": "https://github.com/cricketclub/gridspace-stanford-harper-valley",
+    "revision": "0bd721e877c4a85d8c13ff837e68661ea6200a98",
+    "files": {
+      "harper_valley.zip": {
+        "url": "https://codeload.github.com/cricketclub/gridspace-stanford-harper-valley/zip/0bd721e877c4a85d8c13ff837e68661ea6200a98",
+        "sha256": "f6a43e3597b9045f80d672fbd5ce870e8a5baaf11ce21885aedadf6a024a2276",
+        "bytes": 673008906
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "natcs_dstc11": {
+    "role": "train",
+    "synthetic": false,
+    "license": "Apache-2.0",
+    "url": "https://github.com/amazon-science/dstc11-track2-intent-induction",
+    "revision": "969b95a0d7365fbc6cd0e05989f1be6b44e6680c",
+    "files": {
+      "development-dialogues.jsonl": {
+        "url": "https://raw.githubusercontent.com/amazon-science/dstc11-track2-intent-induction/969b95a0d7365fbc6cd0e05989f1be6b44e6680c/dstc11/development/dialogues.jsonl",
+        "sha256": "27b6d5260bc44087c90028e3fa68cc1e9ac08293d8141bbf89eb91719d0bb8bd",
+        "bytes": 11117213
+      },
+      "test-banking-dialogues.jsonl": {
+        "url": "https://raw.githubusercontent.com/amazon-science/dstc11-track2-intent-induction/969b95a0d7365fbc6cd0e05989f1be6b44e6680c/dstc11/test-banking/dialogues.jsonl",
+        "sha256": "e77304db776bc58f460bd8cf3e9e2080b704876baf5f61d99cf6b36349b9d4d3",
+        "bytes": 11097491
+      },
+      "test-finance-dialogues.jsonl": {
+        "url": "https://raw.githubusercontent.com/amazon-science/dstc11-track2-intent-induction/969b95a0d7365fbc6cd0e05989f1be6b44e6680c/dstc11/test-finance/dialogues.jsonl",
+        "sha256": "f62630cdf8f5587536d8d74df536892f161f4a81bb8a37cddcd1a45030121864",
+        "bytes": 23436550
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=train"
+  },
+  "robocall": {
+    "role": "test",
+    "synthetic": false,
+    "license": "CC-BY-ND-4.0 (internal use only; do not redistribute modified versions)",
+    "url": "https://github.com/wspr-ncsu/robocall-audio-dataset",
+    "revision": "5aa6f3bfa8563ce8c1c75ebf8a2271e6ff6b4272",
+    "note": "only metadata.csv (Whisper-medium transcripts); audio not needed for NLP",
+    "files": {
+      "metadata.csv": {
+        "url": "https://raw.githubusercontent.com/wspr-ncsu/robocall-audio-dataset/5aa6f3bfa8563ce8c1c75ebf8a2271e6ff6b4272/metadata.csv",
+        "sha256": "8e253a4a652abfa92ac3766feff8da2bef16f45ab3f0f434f212a7aafc3effe5",
+        "bytes": 695715
+      },
+      "LICENSE.md": {
+        "url": "https://raw.githubusercontent.com/wspr-ncsu/robocall-audio-dataset/5aa6f3bfa8563ce8c1c75ebf8a2271e6ff6b4272/LICENSE.md",
+        "sha256": "8d4d526b30448a13ad7d5badaeae87b9453437f1aac9837e5eb4ba4593222e5e",
+        "bytes": 17824
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=test"
+  },
+  "callhome_talkbank": {
+    "role": "test",
+    "synthetic": false,
+    "license": "CC-BY-NC-SA (TalkBank; non-commercial; cite LDC97S42 and doi:10.21415/T5KP54)",
+    "url": "https://talkbank.org/ca/access/CallHome/eng.html",
+    "manual": "https://talkbank.org/data/ca/CallHome/eng?f=zip",
+    "files": {
+      "eng.zip": {
+        "url": "https://talkbank.org/data/ca/CallHome/eng?f=zip",
+        "sha256": "91dbf43bcfaf1b1590a21b5b837663843d4c16652489eb9eac059daa71d443a7",
+        "bytes": 3558973,
+        "downloadedBy": "user (TalkBank login)"
+      }
+    },
+    "approved": "2026-12-08",
+    "use": "English NLP model (E3+); role=test"
+  },
+  "rivalcults": {
+    "role": "train",
+    "synthetic": false,
+    "license": "CC0: Public Domain (Kaggle)",
+    "url": "https://www.kaggle.com/datasets/rivalcults/youtube-scam-phone-call-transcripts",
+    "revision": "version 2",
+    "transcript": "YouTube auto-captions, manually verified and amended by the dataset author",
+    "note": "243 openings of scam calls from YouTube scam-baiting videos; PII removed by author",
+    "files": {
+      "rivalcults_v2.zip": {
+        "url": "https://www.kaggle.com/api/v1/datasets/download/rivalcults/youtube-scam-phone-call-transcripts?datasetVersionNumber=2",
+        "sha256": "3f67497736e9421c2f6e59efc46c129006419d40fc752cbb981042940384cedd",
+        "bytes": 149701
+      }
+    },
+    "archive_folders": {
+      "rivalcults_v2.zip": []
+    },
+    "extracted_text_sha256": {
+      "FullTranscriptData.csv": "296bd9d533e3606a2cb3b7200d22c7b512f48c35a5cdf84223731a7a68e3a8c1",
+      "FullTranscriptData.xlsx": "44ea112c86ccf1510787cc85846dd541d4920a5b9a5d43518b9bb9d7308b660c"
+    },
+    "approved": "2026-12-09",
+    "use": "English NLP model, two-way real scam calls (PLAN_EN_TWOWAY_DATA T1); role=train"
+  },
+  "sumitkant": {
+    "role": "train",
+    "synthetic": false,
+    "license": "UNKNOWN (no license, no dataset card)",
+    "user_decision": "local-only, non-commercial, no redistribution; user accepted license UNKNOWN on 2026-12-09",
+    "repo": "sumitkant/scam-nonscam-youtube-calls",
+    "revision": "3fc2cfac7b16e3f71fda66c7f0df997dc7af1e40",
+    "transcript": "none (audio only); transcribed in T2 with the service STT",
+    "files": {
+      "NONSCAM.tar.gz": {
+        "url": "https://huggingface.co/datasets/sumitkant/scam-nonscam-youtube-calls/resolve/3fc2cfac7b16e3f71fda66c7f0df997dc7af1e40/NONSCAM.tar.gz",
+        "sha256": "ed90ec96c1e9bf8bd374ee282f909ffd534becefe821bc2a15f666438b42d7d6",
+        "bytes": 324703407
+      },
+      "SCAM.tar.gz": {
+        "url": "https://huggingface.co/datasets/sumitkant/scam-nonscam-youtube-calls/resolve/3fc2cfac7b16e3f71fda66c7f0df997dc7af1e40/SCAM.tar.gz",
+        "sha256": "e3d3bbbd82794a2be5a0e13ba7762d0d788f66702538b5fd7b5d048de328315d",
+        "bytes": 986183714
+      }
+    },
+    "archive_folders": {
+      "NONSCAM.tar.gz": [
+        "my_folder/Angrycustomerthreatenslegalaction(TechSupport)",
+        "my_folder/BadCustomerServiceRep",
+        "my_folder/Banking\u29f8FinancialMockCallScript-LostCard",
+        "my_folder/Comcast's'Embarrasing'CustomerServicePhoneCall",
+        "my_folder/CustomerServiceMeltdown(non-edited)",
+        "my_folder/CustomerServiceSampleCall-ProductRefund",
+        "my_folder/IrateCustomerServicecall",
+        "my_folder/MockCall#19\uff1aHandlinganIrateCustomerwithBillingIssues\uff5cReassuranceandEmpathy(TELCO)",
+        "my_folder/UnexpectedCreditCardFee\uff5cBillingMockCall"
+      ],
+      "SCAM.tar.gz": [
+        "my_folder/#DEASafetyTipDEARecordedScamCall",
+        "my_folder/ActualliveSCAMCALLrecorded!",
+        "my_folder/Britishbankscammersstrikeagain!",
+        "my_folder/ESIPhoneScam",
+        "my_folder/IRSScam-ActualCall",
+        "my_folder/JulietakesonaMicrosoftSupportscammer\uff5cBBBCallsScammers",
+        "my_folder/MicrosoftSupportCallScamAudioRecording",
+        "my_folder/PureRagingScammer!",
+        "my_folder/RealaudioofaBankImpersonationscam",
+        "my_folder/ScamAmazonSuspiciousOrderCall",
+        "my_folder/TechSupportScamCallrecording",
+        "my_folder/TechSupportScammerFollowstheColdCallScript!",
+        "my_folder/downloads_originals"
+      ]
+    },
+    "extracted_text_sha256": {},
+    "approved": "2026-12-09",
+    "use": "English NLP model, two-way real scam calls (PLAN_EN_TWOWAY_DATA T1); role=train"
+  },
+  "uci_beatscams": {
+    "role": "train",
+    "synthetic": false,
+    "license": "UNKNOWN (no license file; README asks to cite Harris, Derakhshan, Carlsson, STAST 2021)",
+    "user_decision": "local-only, non-commercial, no redistribution; user accepted license UNKNOWN on 2026-12-09",
+    "url": "https://gitlab.com/beatscams/study-on-scam-calls",
+    "revision": "d28e016701b5a27305a5fc5a47f1ed0a3b43bd40",
+    "transcript": "human transcripts (docx) by the study team",
+    "note": "UCI study, NSF award #1813858: 27 attack scripts, live attackers calling students who consented to be attacked within 3 months; calls end with a study debrief that must be cut",
+    "files": {
+      "uci_beatscams_d28e0167.zip": {
+        "url": "https://gitlab.com/api/v4/projects/beatscams%2Fstudy-on-scam-calls/repository/archive.zip?sha=d28e016701b5a27305a5fc5a47f1ed0a3b43bd40",
+        "sha256": "32968eb44736b6e346114c1158d7e9d666d4041544ed0c05a5b2de496e8d870a",
+        "bytes": 300700170
+      }
+    },
+    "archive_folders": {
+      "uci_beatscams_d28e0167.zip": [
+        "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Audio Recordings",
+        "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/CallInfo.xlsx",
+        "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/README.md",
+        "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates",
+        "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/ScriptInfo.xlsx",
+        "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts"
+      ]
+    },
+    "extracted_text_sha256": {
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/CallInfo.xlsx": "05efe94e04a3ca11cefaede0a07c4c86d4f1bbe7e8f9ef44b4489be9ca3c3964",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/README.md": "e4b542b5764b6631009ebaf057899e5685cf894a0c5e1a51919de38023c66e3a",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_1.docx": "5a46974766e1aca2797e28bc96d93fe4c8374fad3a8c64d753dc256e1fb857a4",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_10.docx": "85860eb472bec3060914db1fbcf10145947dbc2ad503165bb259263c9f092c53",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_11.docx": "91661873591dc80c62015ae087f73eedf138d6cb07b78aaf604516e62fcd5ca5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_12.docx": "099e396a72b52f0abb898602997bc3be7d95e159fb198f357bf72347164fd55c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_13.docx": "45b8dcca447fe51f56569170c56c7e817f1b4bac86610fabc24151d0d7e6581f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_14.docx": "715325826cc742622d10fd8dbac4df36f9424d3b4c3334dfa20b9d1127ec0b0f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_15.docx": "9c8ae91c8faa82dd0851ad7628dfca2402f4ee7a73289ac99a4caa0acb257a6d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_16.docx": "c89d07c8f7aed4c4627f7d5dd58acb11407608c543a5d0029a37d2ac1e19b44e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_17.docx": "a99b584734fa6865947997b061fd6671159486ab76e634dea65396cb637e18ae",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_18.docx": "f65e09b0091be13df5859c18782a1d11855e009dd9140e4d77e17532098fc766",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_19.docx": "9000b47107f29e8a0ea11b6f3db39a4b2901571d3669659c241bbfaf971278d7",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_2.docx": "566d700f9468b8204619f2518716dce234f7a0474465ffc6cd5821520fe05c72",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_20.docx": "4b516b4e89e5fd4abfacb98aa5e8acbeaaa620cb2b655d0ef50da3712538b294",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_21.docx": "c3da4d573b937125aa14f368dea1e75eb954cb1869c739ce75713272d1255758",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_22.docx": "08454aab9d22976581681600dc3cbd5f7fe5ac8b4b1133ad9f158da1258db81e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_23.docx": "8b37b34394557712ef61f0edd4483be5de7977ecd76205237f2819e7665ac143",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_24.docx": "c12258db50eba056e989e80184eac79da55a3fca46feff07cd2d2592b617f732",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_25.docx": "d8b927f9e2bce6c485dd51cb4f8338c7052fe245d5a71b4ed895eb8cb34f38ea",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_26.docx": "612165f53c41c8656e756b53fe8f4281778d3aea805a1de64bc85a27e4f2ff95",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_27.docx": "43aa9d4949448d1dca2f699d4b859cf0d2032197bff2e17875e4fbb06652385e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_3.docx": "3d8626a103f1758a89b49e260ebbb5fea61596166ec62957f85862d677ecc130",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_4.docx": "51a502e556bc1960c40379466621532ee16afecdb375350d3eb6551d0aaafbbf",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_5.docx": "e39baba15d03113d49e039628b7cfd5699f08e741f26ed708cdbae5ce2ca4c3f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_6.docx": "9fe26a22f5beee7a50a112bf0f5004858dcd2b9063eddc97ff3999a2ea3d783a",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_7.docx": "d332c67f77df9efd7aa7386afee220b94396123aac2be08f0d9b8dafa03bbb99",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_8.docx": "29b6b7506d5338ceb8735952bcd1d408df29257576910e9838d2fe00f4d2e8f3",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Script Templates/Script_9.docx": "e63e2c71fd8a83b8f5e1243e61522ac934866f92065fe98f5ffadbbb804d8149",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/ScriptInfo.xlsx": "5afc2a379eca30db4f54aee6055abb47c514dfc2cbd0bcaf665913c562850b0f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/1.docx": "e511d5cffe8a72a78d36154c7dc05447c94987721ee93e138004c3c7b37f1e42",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/10.docx": "3b81ff4c80588927c8c8da6c2fffe66d570fd5d6486383c7208562b623843f09",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/100.docx": "b949ac6eac106b1b1874709e208245f048aa9b38e2d2f07b56f081fc1ce81789",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/101.docx": "224b5bf531c7b1d60a4591c45a2e6eb344a4654df6da9ef07e3986ad1b0907f1",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/102.docx": "8bbed14682bb4a41911163c3310c1a11eca3696ff77098c676f2b747a59bc3b5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/103.docx": "f898882839dd3ca399ebe540c7bb95a5e2f33077477eb931eb5dafafbca506e1",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/104.docx": "21f86c73e4c2278ec59c255bfcafc5b34e1281a2ea66ec127385913aa7c313d2",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/105.docx": "ffe1f0499232b9218de0987c78012bdc58305d089ca0b4dde0b6c546e7b43af8",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/106.docx": "005e6e27c99b1bd6c99beab59fe21b705984dbc0e9df1294e41e02c8a58ad4d0",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/107.docx": "6761fb3c0f3c71f25f7c907021c11ba88000a5f661172af19c0638b4c4206622",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/108.docx": "1fcdd01cc7d32ebdce18ef7f6e7399b87ff8b9c609b58f0acb51ad4dd4bddaf7",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/109.docx": "b99c216cb0dbc9beab8c9ac3f52c9fd60a1234fdc758ce0e2041a0a5b5671026",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/111.docx": "d36fcc1c632758e34d4510e359dfc2a0016130bb7ba602893def22696efceea0",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/112.docx": "5d0a85bf3066ba4a82e260f3376ffc95f0414600a6ec8a6aa37fb4640769636c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/113.docx": "d587e3575d237d1aeffa8a72ec81c63da5be3a95c0bfbfe27912d0cf7f4ff6e8",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/115.docx": "119c691824c42c7aae856a1a070f608ab2b496a934435e1d74798f6f6573c584",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/116.docx": "af1783c7c36af0af16237714a654dd4c4118073bc29aac4ee22ed55eb8324d05",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/117.docx": "265597080f9549d70dda18dbd6ee1710f08812c6e9a8f9546df073088376e786",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/118.docx": "d4f981cfb97489575276bd1d64f0268cdfa584c67832b2477b30cbb750ae7e8c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/119.docx": "5bbc1342cf7fc8679b7bd2e6f7d21ef0fa569e4bcef19548595d769347edb2e9",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/12.docx": "f6d8c6f030d416a60b569618b81405cfd44e00bfa8bd58ce68e14351b9b4b3a8",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/120.docx": "787df985675659bb5f998adc19dc414202ee94b908ec7efa2e0449f5dbf047b8",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/121.docx": "ff9a16e0928e867791d1d181d32ce0d6640d2604dce0ef51723b2beb71a3546c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/122.docx": "e75ef6beef598099a03b8e284be7788fd801474139d935e9729e3de31c411f8f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/123.docx": "5dfac69d64ce6adc8ce920730dd72741c7f28708041155e0897e9bef588b521a",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/124.docx": "f1874dcedd037ceb6f80b08b6d1be1c79eaa45f302a7f5ce55f26b167d9c1ce2",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/125.docx": "d11216139b3602f16b50ee15e5f3716c38c47fd5ffd38a7622b81cfa9146779a",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/126.docx": "d27590804b64898c7a37ce92ca448d2af640a142b14ffbe870f2b1f6a904931a",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/127.docx": "19708deb2f080d7bacf7ca514a9f7fe92caa88bc55eb594cce7ddd14ff6e7209",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/129.docx": "4869f5c33b3af72086801bf262802caee1e6b5ccbc362bf47c6dcf02a1d7ddfc",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/130.docx": "0697b2acc2f3fd838c0748ec7193786f2e4d65b4d0109476c75b6f9592d7fb36",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/131.docx": "082e6c2700e46c746b9d909b06ebacdbc19226454016c7aa0f990ebdeb51bc24",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/132.docx": "fdb3d0208901c61f6b5bd807d1ef958f51cfb82d916346a975cf3ec694da9cd2",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/133.docx": "099f34b0807114601ed5bf386d1286b07c3f844865a47813277b17f2aecec66f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/134.docx": "1d1b150688e7cb8f4665d944c2fbf566426d85fe0e6ee314ee22ee5d3bc1fafc",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/135.docx": "ffd34728b3c4267cd3afff63421821260b66afd43e0d26fbddb5cd15136dbc03",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/136.docx": "c5ce0d7a8172b4789ee14e7b3cc18963b778c9ffdf0b7188f46a0caa97e441bb",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/137.docx": "39972e4557d69b06355be24ed5200c2a908c9786ffb0f3415c68afead2e1aa05",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/138.docx": "850d459714b4215df4cd72368160bbc61ec30eb700eccd0c5ae9144135f46080",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/14.docx": "da594b841b707d768fcafadb3d3799e1b6d1240731b5867a42e07e1954657aed",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/140.docx": "0a281e4cfba0a92fdf3eea13b445b7cdbda4fee5b8d249b9c7afa709ad99681d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/141.docx": "4546250221c8b961ab7ee7f8dfffb1425782620e3bad256bfdc01f7540a8edd3",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/142.docx": "c43d9dc1b1397b339970d80f3710e7f5f49c5709bb195f2574dabf92ac6144c9",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/143.docx": "fd09017688bd8a808bef373974bc5fdd1a0b0272be4087de22e32caa71bef8b2",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/146.docx": "beceee48ccefba866c11c21d6886c740571a325d837a496b0bc41b026c635d6b",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/147.docx": "e31f72d0cd2437545efed2b8e92745cc784ab856ba6dbd4a353e4ad18463b421",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/148.docx": "a513f08298dd35d315f7a602ec87176544888065bf2ea4e668af72418ad6162e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/15.docx": "043a13e268be08070a2f5034e9dc9296c59503a935c2891eac0938471d51d9a1",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/152.docx": "c98f5d7340ba3832e99a7ae1c1f5ff84abc10ea3c8e9a178b19a7183f9036ce3",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/153.docx": "1a40a89625a422b7fd9bc48c82889480fd90276666637511b986def9b873714e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/154.docx": "5d355b8824c27b6286f4ea036cd614359a1a4837eb4feaf82d72fedbafe0234c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/155.docx": "625f8ef8c2da960c39ee7eec74e7bbdf32aecf5f5643137ee7af14a4f43b7c3d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/157.docx": "328c845635b3c5821769dd37ca8979b9259c0c2e23e01353eea641f5d0b73750",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/158.docx": "de84453a70c40d47265c61b1421c49e6a53f4de2d2fd62ec204ddb7cf7e36a2e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/159.docx": "ff8ded32f3ffef775157e7b74b34828a2086f5e619809ff5dc7d5cf41a37728d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/16.docx": "54406b9849617330b60376bd26bc4b029f2c2023a95c008af7cd878bd2ddc4a8",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/161.docx": "6de4d64be442453e81eaab72eb1160adf5ecd125e240e332f8c7a741678ec0bb",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/162.docx": "f7a1982a7b310a6827a189bc95eed3201938e42cc9ce1ce1110bd8fe2c792af6",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/163.docx": "d9a96a3710216be864f28ea1a689e9f0d43ff8f942b9993d94e3b861e0f125ae",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/164.docx": "96e9129c543548e258f5733d86f0c4fac000ca0033926ef07b66862eacfa1168",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/165.docx": "963fb11559aad9d8b8ba82077ec1e95e94da932cf6a077ec7e0eb5db76ae004e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/167.docx": "29f8f8aa4d2b6acbd65d784b688f2d15708485ce841eb425aaa12e9068979dc2",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/169.docx": "65da847b8cac6f61bf174f848eeae1ce4d098f98a3704dad6d122f441d8b995c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/17.docx": "b042729b177ca3169a41a6e383c2e4c8480fa80119013c4c487a5f166e244ff9",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/170.docx": "40944af03eafd0e047aa13d1da2c361571b1fc697dbc50cf4b6fe6ffef5e71c2",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/171.docx": "7ee3042212b73145b2bdc4c9c63c3f7c8662d751aea24a08380cb6db610d394e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/173.docx": "0ed9eb510f68beb3fe5b3950309a9677798934e3c176d615c762879aa90e7836",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/174.docx": "8755028f691e538e81c7fbb3ff74fca575da27c51ab0bd284c9831ab3a3c7b4e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/175.docx": "39e3fd5153f7d5255d9614bcf4572e34dabb2c75bc141e91301d6dbd50807413",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/177.docx": "a656d7f644517e033d6a5b615dfced7b35affc77eca167807f948a78b10fcf08",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/179.docx": "4c7646c9c122e7f55d61e64a2b7b8d6d8e42582937a82e2f81fa1d82e07f555f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/180.docx": "820a678867fe9548de6eba947f0ea6d616949dff2d59a073480b4ee794d5024c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/181.docx": "f5c33353ff1443ac8f82fa8e5dcbf9dfd51a7f9cd1598fc6e7b84bdfb67a7a12",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/182.docx": "5bfbc34b105720ee3832725f5c9a47c12a6e85146ce10135dad6052b2d0b922e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/183.docx": "2ed32c7130007761c0c20d7d11d496300fb4741bdaac90e0c925c59838781e3d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/184.docx": "35b6b958c94bd1af3d66950ca73d9bf9d88724c9d675f25b5d532d65c49d44c5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/185.docx": "b9ac096c59f089511ef25381b9617884e1b07f393be99b4f616bef565daf602b",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/186.docx": "82e80b073859c9de47844308f966021063620918a99d85b52596d4c30e46057a",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/187.docx": "b55404ae917b714b9fdb14e51f51e0ac877d9086bac0226ea4fad37e417014b3",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/189.docx": "77d6465083146ba83b14f0f38302632b9ac2c02833b1534d75fd8a8ef25d9549",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/19.docx": "e84765819ee03815f15cc61c207d155949efb9befa7948f76259643e0a10f6ba",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/190.docx": "9f3a617a0f967f01b8ac8b28c2bd6a35d79d4b24c4d283eaed8a900561c3d4c5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/191.docx": "10b52e6913514657633e530f85985809f362e4a2699a61677b2234719e010adc",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/192.docx": "5ccd94aca7f8aeae5f0c0ab63af02873fec263cac917d8ac4a3e7e2f38e763cd",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/193.docx": "766d6df0b244b16b8eee34e701141dc76f70b35fdada5b0800e8ebb35ec13e01",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/194.docx": "f6002edf272a8f4435d29d9e9282c4a7bd1b8a2baeb2ec99574f6533c7e7fdbe",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/195.docx": "5a5c5bd0cb3f4dcec7ee0c4d200031f58e07e166cf36111272fa64f54163d232",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/196.docx": "27e031bb031a98b3ca4c3c427801eef39391dd220faa1d7047be919b6a3a32fc",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/197.docx": "70440411a139604d9e77c55d6ddfd105ee0aa44169ce5057f2ea0e44ef3711a3",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/198.docx": "7c11ea9a3456ce3409cee128acb7820a1c61a83ecb9011f375192d83853a0286",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/199.docx": "de2b2acb98b93d559e50dac17c11617188b10cba1320d497efe797e5471c880f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/2.docx": "6acc182c8949300613ace1c0779ca5d44e61558098acfc50ad46e20a68971376",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/20.docx": "d3f5663d95aca38321705c1a394f665231b23ed0bea3846fa8856ae2936d676f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/200.docx": "10029653db9b6e4b3b4402ba48302e1ed776257ffabd03765e2fb74402aabe1d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/201.docx": "193d8b5f3f58205b12940bc02a31a4e2225897a8c340f32c34716ff56cafb5d2",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/202.docx": "9f240767e312e6d6d3775b6674b3fa4bd0fb1116c2b95886f03e17cdd85f2e97",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/203.docx": "bceecd8f74e7bd81f381074bc08c889b0071adef2a56501668ec4ac96234e394",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/204.docx": "dd40bd170cc683450a32194eaf2b28eae63a40379ca6aefb684def1f50b52a6e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/206.docx": "3d47e3f8f0deeeb7bc4f679973091c744caf4fb066d47c1b7c5444baed383d7c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/207.docx": "53179c9d4c769b95b745c6e8a2c2386b1902e2c0d3034bfd570a32b7a35a0620",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/208.docx": "9e8642840f1b8fd4d2913ed1ef4d730a6295a55a9b5b8b55cff9442321f82e2d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/209.docx": "e9178b8c66d752ace40f466271b7d4ddf29025caba67c08769e329ee145fc529",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/21.docx": "e83e316dc3a03b775b3a59bbf2f4566a7fb3cf46f235a35858d373b2f5c10824",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/210.docx": "136019cb0b60328047dc13357a697040b662ad73c5edaee29d97c5acceef5281",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/211.docx": "a8d9e6cfc64d8c2d4b1957075c8885a7db62e0f46eed1c1c6ba2314cbbb7bcb6",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/212.docx": "f016e6aeee90b4f423f006e75025ed8f268cc0141f87f3e5b2c62662701ad901",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/213.docx": "5ae117e5a2989ce72a8f86efdf601f9a542ab8dcb451eea9a695b575cfab9c49",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/214.docx": "41c547a013057e1fe302f9f72b85a9ad359e56c4c8704ac7edfce05c8add43b3",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/215.docx": "eee0bbf50034c0710710b7af45ccef41415594ba6f0cf41448d27b2001c65ba6",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/216.docx": "bd4d4004fa86dfd3f5306fc72442e696f3d71fe007c76180a8100f2d518f031f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/217.docx": "e905b303ef229a92004a241d144883c0c05e87e329fd85da5b4acb339b40fff4",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/219.docx": "eab61f676734f75076f92edf3a044d74a2598c3f4b8837b0faca94f225fad10d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/220.docx": "677265088fef17b1616643adaea15b1905ea559a2ca6661a91e2d5b42331d8b3",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/222.docx": "3c6b23bb24566892bfc78a68cb41afe926773cedc3292e250a60b07523c8e786",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/223.docx": "e603803688b34e5f48a7f5afb7cc3f1650ac5f5988301dccee11f756ef73e3a6",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/224.docx": "c3183144d54ad59b6ffe5e1e981292c2d64ffa236bf8aaf53c965fb9890ade49",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/225.docx": "a19ae4a85f83fdfd4a5efe9b11dadf034c567b84df4b0339ef85a52edc8b397d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/226.docx": "5dadc4deab79b3b1d81642cd8f62ce84fab6dabf77e40c1ff400fd204668e708",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/227.docx": "39ed1a6c1503f0724d96e5658e407f502edde090654d41791af349a001baa712",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/228.docx": "fed5e63918241a571f155125e7e9abf35ca33df1d134478091be79edd2cc6aa0",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/229.docx": "21321db01021879fd5ff9c77c2eee5eee56e87944e31ab83c7cb2b913ed72b0d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/230.docx": "a6e1367f16e5118ca22cb2931196a70871a43348e24b7b0d3139e0be144867e1",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/231.docx": "ae31d92068312eb5a00ca10cb0a4a59beecc02e636c5f0799a5973fa595699e5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/232.docx": "4b80f180ec2a11819a43757eb9c3a426f23420320f326b7d4883501af64bb8ef",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/233.docx": "0bf9de253d63add27ccf89f0fae3a52d4117077a70717840f76fd43385235e93",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/25.docx": "5405370422087ffcec971d0e4d2d1d5c598bc79f414ad697ffd67f8f731dc61b",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/26.docx": "c4a3d960a7acca3625ff9dcc769dec043fcea1d2e9fb5af674398ca99d041841",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/27.docx": "508ff83fa3587f09cfb9bfe63dbf7279c1f7fc5c7592afca74fad0ac6fe6584f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/28.docx": "4c283fae2021ede7fdbdc77cdacce4da9810009a742a33cb9f3d2399305acb9b",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/29.docx": "bfbcb846dd217553d3593963d4ed6cc9f07f08a5b97926863a3dc603912c63f2",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/3.docx": "792910d61035b8e1fa1ac7e5787f8a4e358f3091dbf9bab4d4d10b22c2a56199",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/30.docx": "557575fed3734b3fec78a36d33afc248c5a93249ab59b24519855540a85eb69d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/31.docx": "57f1ca1a00328d9d09588cfd619d21e0592eee2656f2a857e0e3af701ada1cdd",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/36.docx": "647b5fabe01bfdaffd3ff7017feb68c9b8a72d23507cb2eacbbd514bf06b9ae7",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/37.docx": "2c9f072b91e285d3d8a90415e65fe37b5601ab1a13fdb37a8d80a22630b69231",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/38.docx": "82edfda6ad268a6bedfbb9667ff9b088e1c0c65bf11baa87d845fc110b5b9ecc",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/39.docx": "31a9b4828b1da3d629b0f7aee1c996e66cadb893dac988b615fa45f924b3e97b",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/4.docx": "a9ab073e38c46af5301fa35004ad390a5df41306f56068825a8205fd3b3a96bc",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/40.docx": "3097a2a833032b8d7493106041a7e82ab6bc3da0338827f0feac6f06f6fd2502",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/41.docx": "6fd44cd70cd498338fbee4c4e4e044ff6eac9cb381b82190212cf148db3ab6fb",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/44.docx": "a4db30d1fe6730c22a421296c9eb7564d30e68867986b390c676807618e3e1e5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/45.docx": "9fc2d82dfa6290ba9b16155ae03ee353cccf20344d8a2213cbad1f7625a11976",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/49.docx": "76924551253e2a365274d9768a8c2a0e0682568075be01da16fd5a60745fdb80",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/5.docx": "98b1c6fab0d11ffbf230e6f987b29fb3ab413bac0a820fc370068ab1b9d8ff99",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/50.docx": "225b2b4087eb86919b06d8de4fe3e261b6c53075dd339cf5df12b01e6ccd5cf4",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/51.docx": "5d3590bbebb916b4ac804ef0bbff9fe5d02eec006f1a05919e86ae379e03f3e5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/52.docx": "e74ad03f540e0ba6352e42aeee347bb7a42a4c23368f27641cbd72e40c2e0a24",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/53.docx": "7e5b11c20bd05e612a0e1fcd877195f0cb594a1082674f9573682babdd22eee9",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/54.docx": "693abb73cc1384d1dce4033935bdaddd0a99fde5bebd5504eb3ad039874ca9c5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/56.docx": "07dc335bc78a5ab98116202c53cf6ea36ab6ad49564874011edeb88065ae0f8d",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/58.docx": "590f0638e809df92d71c95845fb9dcad2606ae8ca8b73daf2e04f4fb280cd707",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/59.docx": "dd9c322fa4340c4dd816e579b35a5882435468009528cfaafa6ff2f9de11b532",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/6.docx": "9bbe7e96320068adec59742491837649ebd40de735783bc7b3bf6da94694999a",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/60.docx": "7f8b5126686c803da42f946bebc072d46cf59992252bad9c00996ab8034905ca",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/61.docx": "3437e07ed077544f34ee759431b5190b5484058a6c281a036f3788e86a1161ef",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/62.docx": "2bd34c15c8b55aff3a6077711a9f8e0d279658f49333be3070bf9166c44c9980",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/63.docx": "21ea039cae4470a5022a4392ee3d71826f62a5b8e7c6648144e25221c70ff3ac",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/64.docx": "5a87bd6481315d5b8d706da710ee34fba7b4e45641fffe1bfad989b9906f496e",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/66.docx": "797e32d3837cb7aa833dd49657489d019b3cff58bfc5b1a077045ff6bd16829f",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/67.docx": "8aa096be045e0f3c417c06809b304c381ae41a370d626cc82c1112e2b7b56459",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/68.docx": "8636cef06a5caecc005daaa9b8b7feb6b296f0f7d53ba24363e8f09cc27350e8",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/69.docx": "db484908f2dbc34a10a6ee8669a290352cd74fa1d48e177354f9c6d105de878a",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/7.docx": "b4edbbe59e8dfa0091210ccdf7d8e7d0f32d42fccf964df108609dcb571e50eb",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/71.docx": "0bd07019bfa62fd99208b900fb4c73fbbf3eb4e2a7191ad098ea2e66ac5a8cb6",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/73.docx": "2367f755aa53f9fd5dc3f40e40c573287d535b1ccef1b7badd200236bc8341ba",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/77.docx": "5ab5153108443aeaead7d49ac4018945d7e202af69d28a7ba5da671f507174a3",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/8.docx": "da07d9dbbd6d41377b55f446c246bed308d21fd85b95723838b94ff4f27c46f1",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/80.docx": "764b7e9911e5d90dc80e2a5e115c6bb30ac61260feccbe8a443e7c53627f4819",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/82.docx": "44a1089dea0da816bc1b6f05fdc403c19ac3a2c9e6c4657e51d14204c4586beb",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/83.docx": "b249b8429db2b65057e0dbb1d947fb192a22e3f689e623eca285eeaa7b13e812",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/84.docx": "84d9ca29f7b31d87420a6ca1388073ddf5387ed7345d9de27f45ccf5e8a831aa",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/85.docx": "70bf0d4ea61bf5ee6e279bbded140602efd58d377ab6c25b16f32dab8a8b82fa",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/86.docx": "5a3848798e7338c2200f03da6e1978b3fc90c20b0813b1bd42243e578fe00fcc",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/87.docx": "568d7e2449e7e1d371e361f8babdcb393166ece8e2f30f5023d193a9796684a0",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/88.docx": "0b140a0d84b29d72c865e29028e45043bba49109f4e5f18cdfbae6ec887583bb",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/89.docx": "cee7c50872b443841f58b72d5073ceff7f3ae1e1054c5fc02094f062eaf9b839",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/90.docx": "bb5909289cb74835c59e79f5c381772f8dfd4e333f13915adc829f050fda90f7",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/92.docx": "9bcd4cc46818e5ff6ebec7eb2b9d02fe55139d66257a1c2b386631570393d855",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/93.docx": "8595f0b0e3f2013827008cd367ab49c47349e5f1ea487dbb7daa2760b9e8bc80",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/94.docx": "5ff91e7370b47f9768738d223c55fad70d78635e2cd1b51609c75ba948ea7080",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/95.docx": "31e6e7656a00443c3137573bf568d33eb1b5a402f1cc893a9fc8692550c17270",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/96.docx": "1c71fdda7a5f9039c944887d1effff8fac19e4abc2e266990d7bc12c7bb290f5",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/97.docx": "e81c64af5645b042cc5be9f514c196e6ca8c7fc41899680dc79d1033a9919c8b",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/98.docx": "f9c3fdc538978add4d07add86d6c56eab95caffc04f41bf42f47b66f99a2911c",
+      "study-on-scam-calls-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40-d28e016701b5a27305a5fc5a47f1ed0a3b43bd40/Transcripts/99.docx": "7466784637d0f5fed190c0166acbe68ef046509d77815db6643b9c65026ef669"
+    },
+    "approved": "2026-12-09",
+    "use": "English NLP model, two-way real scam calls (PLAN_EN_TWOWAY_DATA T1); role=train"
+  },
+  "swda": {
+    "url": "https://github.com/cgpotts/swda",
+    "revision": "3baa1fe49ebfa0fdb340eb6f69ee770836901cd9",
+    "license": "CC BY-NC-SA 3.0 (data, per dataset card / HF cgpotts/swda); repository code GPL-2.0",
+    "source": "Switchboard-1 Telephone Speech Corpus Release 2 (LDC97S62), Switchboard Dialog Act Corpus (Jurafsky, Shriberg, Biasca 1997; Potts)",
+    "transcript": "human transcripts with disfluency markup",
+    "synthetic": false,
+    "role": "train+validation",
+    "label_mapping": "all conversations NORMAL (consenting volunteers, assigned everyday topics)",
+    "files": {
+      "swda.zip": {
+        "url": "https://github.com/cgpotts/swda/raw/3baa1fe49ebfa0fdb340eb6f69ee770836901cd9/swda.zip",
+        "sha256": "0a08b8dd3992b446c8a920cacf7d246abe1e8a092a1ef7b5a2ed0352de9ccad2",
+        "bytes": 14449197,
+        "members": 2362,
+        "transcripts": 2310
+      }
+    },
+    "approved": "2026-12-10",
+    "use": "English NLP model R3: natural NORMAL phone conversations (PLAN_EN_R3 R1)"
+  },
+  "callfriend_talkbank": {
+    "url": "https://talkbank.org/ca/access/CallFriend/",
+    "license": "TalkBank (Creative Commons; cite doi:10.21415/T5B61M, doi:10.21415/T5S880, LDC96S46, LDC96S47)",
+    "transcript": "human CA-CHAT transcripts",
+    "synthetic": false,
+    "role": "test only (never train)",
+    "label_mapping": "all calls NORMAL (personal calls to family/friends)",
+    "files": {
+      "eng-n.zip": {
+        "url": "https://talkbank.org/data/ca/CallFriend/eng-n?f=zip",
+        "sha256": "a6e95c8bd8c50dedb0d6c53785e586655f3749d68d3e4d2485311d79e3793783",
+        "bytes": 443665,
+        "downloadedBy": "user (TalkBank login)",
+        "members": 32,
+        "transcripts": 31
+      },
+      "eng-s.zip": {
+        "url": "https://talkbank.org/data/ca/CallFriend/eng-s?f=zip",
+        "sha256": "35e6f5353e0e1713b4c198fa28ec1b1d466fddd49f6ef528061b7efe81700d78",
+        "bytes": 135392,
+        "downloadedBy": "user (TalkBank login)",
+        "members": 11,
+        "transcripts": 10
+      }
+    },
+    "approved": "2026-12-10",
+    "use": "English NLP model R3: new frozen test of real personal calls (PLAN_EN_R3 R1)"
+  }
+}

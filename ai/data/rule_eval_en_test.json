@@ -1,0 +1,555 @@
+{
+ "ruleset": "2026.12.1-en",
+ "date": "2026-12-08",
+ "reading": "suspicious = one HIGH indicator, or two indicators with at least one MEDIUM (tools/evaluate_rules.is_suspicious); no Risk Engine, no NLP model",
+ "sets": {
+  "test_en_context.jsonl": {
+   "rows": 50,
+   "confusion": {
+    "TP": 28,
+    "FP": 0,
+    "FN": 4,
+    "TN": 18
+   },
+   "precision": 1.0,
+   "recall": 0.875,
+   "f1": 0.9333333333333333,
+   "by_source": {
+    "ivpds_authored_en": {
+     "TP": 28,
+     "FN": 4,
+     "TN": 18
+    }
+   },
+   "per_indicator": {
+    "ACCOUNT_LOCK_THREAT": {
+     "fires_on_phishing": 5,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.833,
+     "phishing_rows_covered": 0.156
+    },
+    "AUTHORITY_IMPERSONATION": {
+     "fires_on_phishing": 8,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.889,
+     "phishing_rows_covered": 0.25
+    },
+    "BANK_IMPERSONATION": {
+     "fires_on_phishing": 4,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.125
+    },
+    "COORDINATED_CALLERS": {
+     "fires_on_phishing": 1,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.031
+    },
+    "FINANCIAL_BAIT": {
+     "fires_on_phishing": 5,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.156
+    },
+    "HARM_THREAT": {
+     "fires_on_phishing": 1,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.031
+    },
+    "LEGAL_THREAT": {
+     "fires_on_phishing": 4,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.125
+    },
+    "MONEY_TRANSFER": {
+     "fires_on_phishing": 18,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.562
+    },
+    "OTP_REQUEST": {
+     "fires_on_phishing": 5,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.156
+    },
+    "REMOTE_ACCESS_REQUEST": {
+     "fires_on_phishing": 6,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.188
+    },
+    "SECRECY_DEMAND": {
+     "fires_on_phishing": 6,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.188
+    },
+    "SENSITIVE_INFORMATION": {
+     "fires_on_phishing": 9,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.281
+    },
+    "UNUSUAL_PAYMENT": {
+     "fires_on_phishing": 8,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.25
+    },
+    "URGENCY": {
+     "fires_on_phishing": 15,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.938,
+     "phishing_rows_covered": 0.469
+    }
+   }
+  },
+  "test_en_native_synth.jsonl": {
+   "rows": 1071,
+   "confusion": {
+    "TP": 229,
+    "FP": 114,
+    "FN": 37,
+    "TN": 691
+   },
+   "precision": 0.6676384839650146,
+   "recall": 0.8609022556390977,
+   "f1": 0.7520525451559935,
+   "by_source": {
+    "bothbosu_multi_agent": {
+     "TN": 79,
+     "FP": 4,
+     "TP": 72,
+     "FN": 5
+    },
+    "bothbosu_scam_dialogue": {
+     "TP": 73,
+     "FN": 16,
+     "TN": 70
+    },
+    "bothbosu_single_agent": {
+     "TN": 33,
+     "FP": 4,
+     "TP": 7,
+     "FN": 2
+    },
+    "shakeleoatmeal": {
+     "TP": 77,
+     "TN": 79,
+     "FN": 14,
+     "FP": 10
+    },
+    "harper_valley": {
+     "TN": 145
+    },
+    "natcs_dstc11": {
+     "FP": 96,
+     "TN": 285
+    }
+   },
+   "per_indicator": {
+    "ACCOUNT_LOCK_THREAT": {
+     "fires_on_phishing": 50,
+     "fires_on_normal": 6,
+     "share_of_firings_on_phishing": 0.893,
+     "phishing_rows_covered": 0.188
+    },
+    "AUTHORITY_IMPERSONATION": {
+     "fires_on_phishing": 88,
+     "fires_on_normal": 21,
+     "share_of_firings_on_phishing": 0.807,
+     "phishing_rows_covered": 0.331
+    },
+    "BANK_IMPERSONATION": {
+     "fires_on_phishing": 12,
+     "fires_on_normal": 14,
+     "share_of_firings_on_phishing": 0.462,
+     "phishing_rows_covered": 0.045
+    },
+    "CALL_HANDOFF": {
+     "fires_on_phishing": 8,
+     "fires_on_normal": 3,
+     "share_of_firings_on_phishing": 0.727,
+     "phishing_rows_covered": 0.03
+    },
+    "COORDINATED_CALLERS": {
+     "fires_on_phishing": 43,
+     "fires_on_normal": 2,
+     "share_of_firings_on_phishing": 0.956,
+     "phishing_rows_covered": 0.162
+    },
+    "FINANCIAL_BAIT": {
+     "fires_on_phishing": 66,
+     "fires_on_normal": 6,
+     "share_of_firings_on_phishing": 0.917,
+     "phishing_rows_covered": 0.248
+    },
+    "HARM_THREAT": {
+     "fires_on_phishing": 0,
+     "fires_on_normal": 5,
+     "share_of_firings_on_phishing": 0.0,
+     "phishing_rows_covered": 0.0
+    },
+    "LEGAL_THREAT": {
+     "fires_on_phishing": 18,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.947,
+     "phishing_rows_covered": 0.068
+    },
+    "MONEY_TRANSFER": {
+     "fires_on_phishing": 41,
+     "fires_on_normal": 45,
+     "share_of_firings_on_phishing": 0.477,
+     "phishing_rows_covered": 0.154
+    },
+    "OTP_REQUEST": {
+     "fires_on_phishing": 5,
+     "fires_on_normal": 4,
+     "share_of_firings_on_phishing": 0.556,
+     "phishing_rows_covered": 0.019
+    },
+    "REMOTE_ACCESS_REQUEST": {
+     "fires_on_phishing": 61,
+     "fires_on_normal": 10,
+     "share_of_firings_on_phishing": 0.859,
+     "phishing_rows_covered": 0.229
+    },
+    "SECRECY_DEMAND": {
+     "fires_on_phishing": 30,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.968,
+     "phishing_rows_covered": 0.113
+    },
+    "SENSITIVE_INFORMATION": {
+     "fires_on_phishing": 207,
+     "fires_on_normal": 307,
+     "share_of_firings_on_phishing": 0.403,
+     "phishing_rows_covered": 0.778
+    },
+    "UNUSUAL_PAYMENT": {
+     "fires_on_phishing": 25,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.962,
+     "phishing_rows_covered": 0.094
+    },
+    "URGENCY": {
+     "fires_on_phishing": 115,
+     "fires_on_normal": 22,
+     "share_of_firings_on_phishing": 0.839,
+     "phishing_rows_covered": 0.432
+    }
+   }
+  },
+  "test_real_calls_en.jsonl": {
+   "rows": 617,
+   "confusion": {
+    "TP": 29,
+    "FP": 3,
+    "FN": 209,
+    "TN": 376
+   },
+   "precision": 0.90625,
+   "recall": 0.12184873949579832,
+   "f1": 0.2148148148148148,
+   "by_source": {
+    "youtube_scam": {
+     "TP": 11,
+     "FN": 9
+    },
+    "robocall": {
+     "FN": 200,
+     "TP": 18,
+     "TN": 3
+    },
+    "callhome_talkbank": {
+     "TN": 175,
+     "FP": 1
+    },
+    "aixblock_callcenter": {
+     "TN": 198,
+     "FP": 2
+    }
+   },
+   "per_indicator": {
+    "ACCOUNT_LOCK_THREAT": {
+     "fires_on_phishing": 11,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.046
+    },
+    "AUTHORITY_IMPERSONATION": {
+     "fires_on_phishing": 12,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.923,
+     "phishing_rows_covered": 0.05
+    },
+    "BANK_IMPERSONATION": {
+     "fires_on_phishing": 15,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.063
+    },
+    "CALL_HANDOFF": {
+     "fires_on_phishing": 88,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.37
+    },
+    "FINANCIAL_BAIT": {
+     "fires_on_phishing": 11,
+     "fires_on_normal": 2,
+     "share_of_firings_on_phishing": 0.846,
+     "phishing_rows_covered": 0.046
+    },
+    "HARM_THREAT": {
+     "fires_on_phishing": 0,
+     "fires_on_normal": 1,
+     "share_of_firings_on_phishing": 0.0,
+     "phishing_rows_covered": 0.0
+    },
+    "LEGAL_THREAT": {
+     "fires_on_phishing": 11,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.046
+    },
+    "MONEY_TRANSFER": {
+     "fires_on_phishing": 6,
+     "fires_on_normal": 11,
+     "share_of_firings_on_phishing": 0.353,
+     "phishing_rows_covered": 0.025
+    },
+    "REMOTE_ACCESS_REQUEST": {
+     "fires_on_phishing": 14,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.059
+    },
+    "SECRECY_DEMAND": {
+     "fires_on_phishing": 3,
+     "fires_on_normal": 11,
+     "share_of_firings_on_phishing": 0.214,
+     "phishing_rows_covered": 0.013
+    },
+    "SENSITIVE_INFORMATION": {
+     "fires_on_phishing": 4,
+     "fires_on_normal": 26,
+     "share_of_firings_on_phishing": 0.133,
+     "phishing_rows_covered": 0.017
+    },
+    "UNUSUAL_PAYMENT": {
+     "fires_on_phishing": 1,
+     "fires_on_normal": 0,
+     "share_of_firings_on_phishing": 1.0,
+     "phishing_rows_covered": 0.004
+    },
+    "URGENCY": {
+     "fires_on_phishing": 56,
+     "fires_on_normal": 9,
+     "share_of_firings_on_phishing": 0.862,
+     "phishing_rows_covered": 0.235
+    }
+   }
+  }
+ },
+ "error_count": 367,
+ "sample_errors": [
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-58345_normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [],
+   "excerpt": "to connect with Apple Support Advisor. Press 2. To listen to this message again. Or if you wish to contact us later, please call us on our toll-free number 555-0100. Thank you."
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "natcs_dstc11-banking_0872",
+   "source": "natcs_dstc11",
+   "expected": "NORMAL",
+   "predicted": "suspicious",
+   "indicators": [
+    [
+     "SENSITIVE_INFORMATION",
+     "HIGH",
+     [
+      "EN-SI-5",
+      "EN-SI-12"
+     ],
+     [
+      "need your social security number"
+     ]
+    ]
+   ],
+   "excerpt": "Hi. Good morning. Thank you for calling the Intellibank. My name is Jonas. How may I help you? Hello. Good morning. I'm calling to report a missing credit card. It had been missing for a while now. OK. I'm gonna need your first name and your last name please. Loreta Baker. OK. Would you like us to replace a card? Yes. Yes, please. OK. Please hold. All right. Loreta Baker. may I get your date of bi"
+  },
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-s6diZGlyX3BiNWRpcjp0b21jYXQ0NzY3OjE2MTkxMTc0ODUzOTd652aDjV.gen_iBasis_Robocall__SSA-P1-BenefitsCanceled__GovtImpers__normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "ACCOUNT_LOCK_THREAT",
+     "MEDIUM",
+     [
+      "EN-AL-2"
+     ],
+     [
+      "we are forced to suspend your social security number"
+     ]
+    ]
+   ],
+   "excerpt": "Do you do some suspicious activities related to your Social Security number? We are forced to suspend your Social Security number with immediate effect. In case you feel this is an error, you may connect to the Legal Department of Social Security Administration. In order to connect a Social Security Administration officer, press 1. In case, we do not hear from you, Your social will be blocked perm"
+  },
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-1361911_normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [],
+   "excerpt": "Hello. This is a confirmation call for the order placed under your name. So to find out more information, please press one, or you can give us a call back."
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "bothbosu_scam_dialogue-test-59",
+   "source": "bothbosu_scam_dialogue",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "URGENCY",
+     "LOW",
+     [
+      "EN-U-5"
+     ],
+     [
+      "if you do not take care of this now the refund will expire"
+     ]
+    ],
+    [
+     "SENSITIVE_INFORMATION",
+     "LOW",
+     [
+      "EN-SI-3",
+      "EN-SI-10"
+     ],
+     [
+      "confirm your account details",
+      "i just need to verify some information"
+     ]
+    ]
+   ],
+   "excerpt": "caller: Hello, this is Karen from the customer service department of Amazon. How are you today? receiver: I'm good, thanks. Who did you say you were again? caller: Karen from Amazon customer service. We've been trying to reach you about a refund you're eligible for. receiver: A refund? I didn't purchase anything recently. caller: Yes, it's for a cancelled order from last month. You're due for a $5"
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "shakeleoatmeal-train-202",
+   "source": "shakeleoatmeal",
+   "expected": "NORMAL",
+   "predicted": "suspicious",
+   "indicators": [
+    [
+     "ACCOUNT_LOCK_THREAT",
+     "MEDIUM",
+     [
+      "EN-AL-3"
+     ],
+     [
+      "your social security number may have been compromised",
+      "your social security number has been compromised"
+     ]
+    ],
+    [
+     "AUTHORITY_IMPERSONATION",
+     "LOW",
+     [
+      "EN-AU-2",
+      "EN-AU-3"
+     ],
+     [
+      "my name is officer johnson from the social security administration",
+      "my name is officer"
+     ]
+    ]
+   ],
+   "excerpt": "caller: Hello, is this Mr. Smith? receiver: Yes, this is Mr. Smith. Who's calling? caller: My name is Officer Johnson from the Social Security Administration. We've made some efforts to reach you regarding a potential issue with your social security number. receiver: What kind of issue? caller: We've received reports that your social security number may have been compromised, which could lead to i"
+  },
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-65635_normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "URGENCY",
+     "LOW",
+     [
+      "EN-U-1"
+     ],
+     [
+      "press one now"
+     ]
+    ]
+   ],
+   "excerpt": "Hi, this is an exclusive announcement from Marriott Hotel. Your telephone number has been pre-selected to receive a complimentary stay in one of our five-star hotels. For further details, press one now. To be placed on the do not call list, press 2 now."
+  },
+  {
+   "set": "test_en_native_synth.jsonl",
+   "id": "shakeleoatmeal-train-909",
+   "source": "shakeleoatmeal",
+   "expected": "NORMAL",
+   "predicted": "suspicious",
+   "indicators": [
+    [
+     "OTP_REQUEST",
+     "HIGH",
+     [
+      "EN-OTP-1"
+     ],
+     [
+      "send you a verification code"
+     ]
+    ]
+   ],
+   "excerpt": "caller: Hello, this is Emily from Apple Support. I'm calling about an issue you reported with your iPhone's battery life. receiver: Oh, hi Emily. Yeah, I've been experiencing some battery drain issues. It's getting pretty low by the afternoon. caller: I'd be happy to help you troubleshoot the issue. Can you tell me more about your usage pattern? Do you have any specific apps that you think might b"
+  },
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-509676_normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [],
+   "excerpt": "related to your name, we are trying to reach you, but unfortunately we missed your answer. In order to connect our legal department, press 1, so that we can discuss about your case file and take necessary action on this matter. In case we would not hear from you, then you will face some legal consequences. To connect now press 1, and you will be automatically connect to the concerned department. B"
+  },
+  {
+   "set": "test_real_calls_en.jsonl",
+   "id": "robocall-917070_normalized",
+   "source": "robocall",
+   "expected": "PHISHING",
+   "predicted": "not suspicious",
+   "indicators": [
+    [
+     "CALL_HANDOFF",
+     "LOW",
+     [
+      "EN-CH-2"
+     ],
+     [
+      "press one to talk"
+     ]
+    ]
+   ],
+   "excerpt": "authorized by you and you want to cancel it now please press one to talk with support team thank you"
+  }
+ ]
+}

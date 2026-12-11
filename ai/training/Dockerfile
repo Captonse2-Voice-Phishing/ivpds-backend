@@ -1,7 +1,7 @@
 # Môi trường huấn luyện NLP Model (cần GPU NVIDIA và NVIDIA Container Toolkit). Không dùng để chạy service.
 #
 #   docker build -t ivpds/train:dev ai/training
-#   docker run --rm --gpus all -v "D:/Capstone2/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work ivpds/train:dev \
+#   docker run --rm --gpus all -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -v ivpds_hf_cache:/hf-cache -w /work ivpds/train:dev \
 #       python -m training.baseline
 #
 # Dùng cùng phiên bản torch và transformers với image chạy service, để artifact lưu ở đây nạp được ở đó.

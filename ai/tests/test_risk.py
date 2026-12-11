@@ -249,7 +249,9 @@ def test_response_follows_the_readme_contract_in_camel_case(auth):
     assert "OTP_REQUEST" in body["indicators"] and "BANK_IMPERSONATION" in body["indicators"]
     assert [detail["code"] for detail in body["indicatorDetails"]] == body["indicators"]
     assert set(body["components"]) == {"modelProbability", "modelPoints", "ruleScore", "highestSeverity",
-                                       "severityPoints", "shortTextCapped"}
+                                       "severityPoints", "shortTextCapped", "longTextCleared"}
+    # Added in step E9 for English; the Vietnamese parameters have no long-call guard, so it is always false here.
+    assert body["components"]["longTextCleared"] is False
     assert body["components"]["shortTextCapped"] is False
     assert body["components"]["modelProbability"] == 0.98
     assert body["modelVersion"] == "test-version"

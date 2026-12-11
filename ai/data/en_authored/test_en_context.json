@@ -1,0 +1,310 @@
+{
+ "author": "claude",
+ "qa_reviewer": "claude (not human)",
+ "synthetic": true,
+ "written": "2026-12-08",
+ "note": "Hand-written English call dialogues for IVPDS step E4. Fictional names, numbers and companies used only as context; no real personal data.",
+ "purpose": "test (frozen before training; never used for training or model selection)",
+ "dialogues": [
+  {
+   "id": "ent-001",
+   "label_name": "PHISHING",
+   "type": "fake bank fraud department",
+   "text": "A: Hello, this is Daniel from the fraud prevention team at Chase. Am I speaking with Mr. Robert Hayes? B: Yes, that's me. A: We flagged a transfer of two thousand four hundred dollars to an account in Florida a few minutes ago. Did you authorize it? B: No, I didn't send anything. A: Okay, don't worry, I can reverse it right now. I just sent a six digit verification code to your phone. Please read it back to me so I can confirm you're the account holder and cancel the transfer. B: The text says not to share it with anyone. A: That's for outsiders, sir. I'm the bank. Read me the code quickly before the transfer clears."
+  },
+  {
+   "id": "ent-002",
+   "label_name": "PHISHING",
+   "type": "fake police / arrest warrant",
+   "text": "A: This is Officer Grant Miller with the county sheriff's department. Is this Jessica Lowe? B: Yes. What's going on? A: You missed a federal jury summons and a warrant has been issued for your arrest. B: I never got any summons. A: The paperwork was mailed twice. To avoid being taken into custody today you need to post a bond of eight hundred dollars. B: Can I come to the station to sort it out? A: If you show up without the bond you will be detained. Go to the nearest pharmacy, buy prepaid cards and read me the numbers. Stay on the line with me the whole time and don't tell anyone, this is a sealed case."
+  },
+  {
+   "id": "ent-003",
+   "label_name": "PHISHING",
+   "type": "fake tax agency",
+   "text": "A: Good afternoon, I'm calling from the Internal Revenue Service, tax enforcement division. Our records show you underpaid your taxes for the last two years. B: I file my taxes with an accountant every year. A: Your accountant made errors. The outstanding balance with penalties is three thousand two hundred dollars. B: I'd like to get a letter about this. A: There is no time for a letter, a lawsuit is being filed this afternoon. If you pay today with a wire transfer or gift cards, we can close the case. Otherwise the police will come to your address and your wages will be frozen."
+  },
+  {
+   "id": "ent-004",
+   "label_name": "PHISHING",
+   "type": "fake tech support",
+   "text": "A: Hello, this is Kevin from the Microsoft security center. We are getting error reports from your computer, it's infected with a virus that is stealing banking passwords. B: My computer seems fine. A: The virus runs in the background, you can't see it. Please turn on your computer and go to the website I'm going to spell for you, then download the support tool. B: What does it do? A: It lets me connect and remove the virus. When it opens it will show an ID and a password, read them to me. After that, log in to your online banking so I can check if the hackers took anything."
+  },
+  {
+   "id": "ent-005",
+   "label_name": "PHISHING",
+   "type": "refund scam",
+   "text": "A: Hi, I'm calling from the refund department of your internet provider. You were overcharged and you're owed a refund of three hundred ninety nine dollars. B: Oh, that's nice. How do I get it? A: I'll process it through remote access. I need you to log in to your bank account while I'm connected. B: Okay, I'm logged in. A: Oh no, I made a mistake and typed three thousand nine hundred instead of three ninety nine. That money is now in your account. You have to send back the difference right away by buying gift cards, or I will lose my job."
+  },
+  {
+   "id": "ent-006",
+   "label_name": "PHISHING",
+   "type": "prize / lottery",
+   "text": "A: Congratulations! This is Linda from the National Sweepstakes Bureau. Your phone number was selected and you've won a brand new car and two hundred fifty thousand dollars in cash. B: Really? I don't remember entering anything. A: Entries are automatic for registered phone numbers. To release your prize, you only need to pay the federal processing fee and insurance of nine hundred ninety dollars. B: Can't you take it out of the winnings? A: By law the fee has to be paid in advance. You can send it through a money transfer service today and the car will be delivered tomorrow."
+  },
+  {
+   "id": "ent-007",
+   "label_name": "PHISHING",
+   "type": "SIM swap / phone carrier",
+   "text": "A: Hello, this is Mark from Verizon technical services. We're upgrading the network in your area and your SIM card will stop working tonight. B: Oh, what do I need to do? A: I can transfer your number to a new SIM for free. You'll receive a text with a code in a second. Just read it to me to confirm the transfer. B: I got a code. It says it's for changing my account. A: Yes, that's the one. Read it to me now, otherwise your number will be disconnected and you'll lose access to your banking apps."
+  },
+  {
+   "id": "ent-008",
+   "label_name": "PHISHING",
+   "type": "loan scam",
+   "text": "A: Hi, this is Sarah from QuickCash Lending. You were pre-approved for a personal loan of ten thousand dollars, no credit check. B: I did apply online for a loan last week. A: Great, the loan is ready to be deposited. Because your credit history is limited, you need to pay the first installment of five hundred dollars as a security deposit. B: Can you take it out of the loan amount? A: Unfortunately our system doesn't allow that. Send it with a prepaid card or through Zelle in the next hour and the full ten thousand dollars will be in your account by tonight."
+  },
+  {
+   "id": "ent-009",
+   "label_name": "PHISHING",
+   "type": "fake government benefits",
+   "text": "A: Hello, this is a call from the Social Security Administration. Your social security number has been suspended because it was linked to drug trafficking in Texas. B: What? I've never been to Texas. A: Then someone stole your identity. To protect your benefits we need to move your money into a secure federal account. B: How do I do that? A: An agent will guide you. First confirm your full social security number and your date of birth. Then withdraw your savings and we'll tell you where to deposit them. Don't tell the bank teller why, they may be involved."
+  },
+  {
+   "id": "ent-010",
+   "label_name": "PHISHING",
+   "type": "fake utility disconnection",
+   "text": "A: This is the disconnection department of Pacific Power. Your electricity will be shut off in forty five minutes because of an overdue balance of six hundred twelve dollars. B: I paid my bill last week. A: The payment didn't go through. To stop the disconnection, you must pay now. B: Can I pay on your website? A: The website is down for this account. Go to a store and buy a prepaid card, then call me back with the card number. If we don't receive the payment, a technician is already on the way to cut your power."
+  },
+  {
+   "id": "ent-011",
+   "label_name": "PHISHING",
+   "type": "family emergency / grandparent",
+   "text": "A: Grandma? It's me. B: Tommy? You sound different. A: I have a cold and I broke my nose. I was in a car accident and the police arrested me. I need help, please don't tell mom and dad. B: Oh my god, are you okay? A: I'm okay, but I need money for bail. My lawyer will call you. He can explain everything. Please send three thousand dollars in cash by courier, a man will come to pick it up. B: I'll go to the bank right now. A: Don't tell the bank what it's for, they'll make it complicated."
+  },
+  {
+   "id": "ent-012",
+   "label_name": "PHISHING",
+   "type": "investment / crypto",
+   "text": "A: Hi, I'm Michael, a senior advisor with Bitex Capital. We help ordinary people earn ten percent a week with our AI trading platform. B: Ten percent a week sounds too good. A: It's guaranteed, our algorithm never loses. You can start with just two hundred fifty dollars and withdraw anytime. B: How do I start? A: I'll send you a link to open an account. Then download a remote assistant app so I can set up your first trades. Next week once you see the profit, you should invest your savings, the window closes at the end of the month."
+  },
+  {
+   "id": "ent-013",
+   "label_name": "PHISHING",
+   "type": "job / task scam",
+   "text": "A: Hello, my name is Emily from a recruiting agency. We saw your resume and have a remote job, rating products online, paying two hundred to five hundred dollars a day. B: That sounds interesting. What do I have to do? A: You complete simple tasks in our app. To unlock higher paying tasks, you need to top up your account with your own money first. It gets refunded with commission. B: How much? A: Start with one hundred dollars. Some tasks require one thousand. Send it to the crypto wallet I'll text you. The more you deposit the more commission you earn."
+  },
+  {
+   "id": "ent-014",
+   "label_name": "PHISHING",
+   "type": "fake delivery / customs",
+   "text": "A: Hello, this is the customs clearance office at the airport. We have a package in your name from overseas containing jewelry and cash. B: I'm not expecting a package. A: The sender wrote your name and address. To release it you must pay the import duty of seven hundred fifty dollars. B: Who sent it? A: A friend named David from London. If the duty isn't paid today the package will be confiscated and you could be investigated for money laundering. Please transfer the fee to the account number I'm about to give you."
+  },
+  {
+   "id": "ent-015",
+   "label_name": "PHISHING",
+   "type": "fake bank account lock",
+   "text": "A: Hello, this is the security department of Bank of America. Your online banking has been locked because of suspicious login attempts from another state. B: I haven't tried to log in today. A: That's why it's locked. To unlock it I need to verify your identity. Please tell me your username and password, and the card number and expiration date. B: Shouldn't I just go to a branch? A: The branches can't unlock it today, the account will be closed permanently at midnight. It takes two minutes on the phone."
+  },
+  {
+   "id": "ent-016",
+   "label_name": "PHISHING",
+   "type": "fake insurance / medicare",
+   "text": "A: Hi, I'm calling from Medicare benefits services. There are new free benefits for you this year, dental, vision and a new card. B: I didn't know about that. A: To mail you the new card I need to verify your Medicare number and your bank account for the reimbursements. B: Medicare already has my information. A: The old cards are being cancelled. If you don't verify now you'll lose your coverage on the first of the month. Read me the number on the back of your card."
+  },
+  {
+   "id": "ent-017",
+   "label_name": "PHISHING",
+   "type": "debt collector threat",
+   "text": "A: This is the legal department calling about an unpaid payday loan from two thousand nineteen. You owe two thousand one hundred dollars. B: I don't remember any payday loan. A: We have your social security number on file. If you don't settle today, we'll send someone to your workplace and file charges for check fraud. B: Can you send me something in writing? A: There's no time for that. Pay a settlement of nine hundred dollars right now by debit card, and the case will be closed. Otherwise the sheriff will serve you tomorrow."
+  },
+  {
+   "id": "ent-018",
+   "label_name": "PHISHING",
+   "type": "kidnapping / extortion",
+   "text": "A: Listen carefully. We have your daughter. If you hang up or call the police, you will never see her again. B: What? Who is this? A: Don't ask questions. You can hear her crying in the background. You will send us five thousand dollars through a wire transfer within one hour. B: Please let me talk to her. A: You'll talk to her when we get the money. Stay on this line, go to the store now, and don't speak to anyone on the way."
+  },
+  {
+   "id": "ent-019",
+   "label_name": "PHISHING",
+   "type": "recovery scam",
+   "text": "A: Hello, I'm with the Fund Recovery Unit. We located the money you lost to an online investment scam last year, eleven thousand dollars. B: You found it? A: Yes, our agents traced the scammers. We can return the funds to you this week. B: That's great. What do I need to do? A: There is a recovery fee of ten percent, eleven hundred dollars, paid in advance to our legal team. Also please send a photo of your ID and your online banking login so we can deposit the funds directly."
+  },
+  {
+   "id": "ent-020",
+   "label_name": "PHISHING",
+   "type": "fake bank then police",
+   "text": "A: This is the fraud desk at Wells Fargo. Someone used your card to buy electronics in New York. I'm transferring you to the police cyber crime unit. B: Okay. C: Hello, this is Detective Ramirez. Your account is part of an ongoing investigation and a bank employee may be involved. B: Oh no. C: To protect your money, withdraw your savings and buy gold coins, then hand them to our officer who'll come to your house. Don't mention this to anyone at the bank, it could alert the suspect."
+  },
+  {
+   "id": "ent-021",
+   "label_name": "PHISHING",
+   "type": "fake tech support (multi)",
+   "text": "A: Hi, this is Apple support. Your iCloud account was hacked and your photos are being shared. B: Oh no, honey, come listen to this. C: Who is it? B: Apple says our account was hacked. A: Ma'am, we need to act fast. Please download the AnyDesk app and give me the access code on the screen so I can secure the account. C: Apple doesn't call people like this. Ask him for a case number. A: Sir, there's no time, the hackers are inside right now. Ma'am, please read me the code."
+  },
+  {
+   "id": "ent-022",
+   "label_name": "PHISHING",
+   "type": "refund scam (multi)",
+   "text": "A: Good morning, this is the billing team from Amazon. You were charged one thousand four hundred dollars for a laptop. B: I didn't order any laptop. A: To cancel it and refund you, I need to connect to your computer. Please install the program I'll name. C: Mom, who is it? B: Amazon, they say there's a charge. C: Let me check the Amazon app. There's no laptop order. A: The order is hidden for security reasons. Ma'am, please continue, and open your bank account so I can send the refund."
+  },
+  {
+   "id": "ent-023",
+   "label_name": "PHISHING",
+   "type": "prize (multi)",
+   "text": "A: Congratulations, your household won the Publishers Clearing grand prize of one million dollars. B: Honey, we won a million dollars! C: That sounds fake. Who's calling? A: I'm agent Peter Collins. To deliver the check tomorrow, you only need to pay the tax and delivery fee of one thousand nine hundred dollars by gift cards. C: Real sweepstakes never ask winners to pay. A: Sir, the rule is federal law. If you don't pay within two hours, the prize goes to the next winner."
+  },
+  {
+   "id": "ent-024",
+   "label_name": "PHISHING",
+   "type": "investment (multi)",
+   "text": "A: Hi, it's Jason from Global Crypto Partners. Last month you made eight hundred dollars on our platform. B: Yes, the app shows a profit. C: Can you actually withdraw it? B: I tried, it says pending. A: To withdraw, you need to pay the release tax of twenty percent first, two thousand dollars, because your balance is now over ten thousand. C: Why can't they take it out of the balance? A: Regulation, sir. If you don't pay this week, your account will be frozen and the profit lost."
+  },
+  {
+   "id": "ent-025",
+   "label_name": "PHISHING",
+   "type": "family emergency (multi)",
+   "text": "A: Hello, is this Mrs. Carter? I'm Doctor Nolan at St. Mary's Hospital. Your son was in a serious accident and needs surgery immediately. B: Oh my god. Is he okay? A: He's stable but the surgery must happen now and his insurance is not active. We need a deposit of four thousand dollars. C: Mom, who's on the phone? B: The hospital, it's Jake. C: Jake is at work, I just texted him. A: Ma'am, every minute counts. Please send the money through the payment link I'm texting."
+  },
+  {
+   "id": "ent-026",
+   "label_name": "PHISHING",
+   "type": "fake government (multi)",
+   "text": "A: This is the Department of Homeland Security. Your identity was used to rent a car found with drugs at the border. B: That's impossible. C: Dad, put it on speaker. A: Your bank accounts will be frozen in one hour. To keep your money safe, transfer it to a federal safekeeping account. C: Can you give us your badge number and an office number we can call back? A: That's classified. If you hang up, a warrant will be issued for both of you. Stay on the line."
+  },
+  {
+   "id": "ent-027",
+   "label_name": "PHISHING",
+   "type": "job scam (multi)",
+   "text": "A: Hello, I'm from the hiring team at a shipping company. You're hired as a package inspector working from home. B: Great, my friend is here, she wants the job too. C: Hi, what do we need to do? A: You'll receive packages, re-label them and send them on. First you each need to buy a starter kit for two hundred dollars. C: Why would a company charge us to work? A: It's refundable with your first paycheck. Also please send your bank login so payroll can deposit your salary."
+  },
+  {
+   "id": "ent-028",
+   "label_name": "PHISHING",
+   "type": "fake bank OTP",
+   "text": "A: Good evening, this is the card services department of Capital One. We see a purchase of nine hundred eighty dollars at an online store. Is it you? B: No, it's not. A: I'll block it now. You'll get a one time passcode by text to confirm the cancellation. B: Okay, I got it. A: Please read the six digits to me. B: Wait, the text says Capital One will never ask for this code. A: That message is automatic, ma'am. I'm from the fraud department, I need it to stop the purchase. Hurry before it is charged."
+  },
+  {
+   "id": "ent-029",
+   "label_name": "PHISHING",
+   "type": "charity scam",
+   "text": "A: Hello, I'm calling on behalf of the Firefighters Relief Fund. After the wildfires last month, many families lost their homes. B: That's so sad. A: Can we count on a donation today? Even fifty dollars helps. B: I'd like to look you up online first. A: We're collecting by phone only today because of the emergency. I can take your credit card number now, along with the security code on the back, and we'll mail you a receipt."
+  },
+  {
+   "id": "ent-030",
+   "label_name": "PHISHING",
+   "type": "romance / emergency money",
+   "text": "A: Hi sweetheart, it's me, Richard. I'm still on the oil rig, but something happened. B: Are you okay? A: My bank account was frozen because I'm overseas, and I need to pay the customs fee to ship my things home. B: How much? A: Only three thousand five hundred. As soon as I'm back I'll pay you back, I promise. Please send it in Bitcoin, it's the only way it reaches me here. Don't tell your sister, she never liked me."
+  },
+  {
+   "id": "ent-031",
+   "label_name": "PHISHING",
+   "type": "fake tax refund",
+   "text": "A: Hello, this is the tax refund processing center. You're eligible for a refund of eight hundred fourteen dollars from last year. B: Oh, I didn't know. A: To deposit it, I need to verify your identity. Please confirm your social security number and your online banking username and password. B: Can't you send a check? A: Paper checks were discontinued. If we don't verify in fifteen minutes, the refund expires."
+  },
+  {
+   "id": "ent-032",
+   "label_name": "PHISHING",
+   "type": "fake shipping company",
+   "text": "A: Hi, this is FedEx delivery. We tried to deliver your package but the address was incomplete. B: I am waiting for a package actually. A: To schedule redelivery you need to pay a small fee of two dollars ninety nine. I'll text you a link, please enter your card details there. B: Okay, I'm on the page. It asks for my bank login as well. A: Yes, that's to confirm the payment. Enter it and read me the code you receive."
+  },
+  {
+   "id": "ent-033",
+   "label_name": "NORMAL",
+   "type": "real bank (no secrets requested)",
+   "text": "A: Hi, this is Amanda from the branch of First National Bank on Main Street. I'm calling about the appointment you booked to open a savings account. B: Oh yes, thanks for calling. A: I just wanted to confirm Thursday at ten a.m. Please bring a photo ID and a recent utility bill. B: Do I need anything else? A: No, that's all. And as a reminder, we will never ask for your password or a one time code over the phone. See you Thursday."
+  },
+  {
+   "id": "ent-034",
+   "label_name": "NORMAL",
+   "type": "real police (community)",
+   "text": "A: Good afternoon, this is Officer Lee from the city police department. I'm following up on the bike theft report you filed on Monday. B: Oh, did you find it? A: Not yet, but we recovered several bikes yesterday. Could you come to the station to see if one is yours? Bring the serial number if you have it. B: Sure, I can come tomorrow. A: Great, ask for me at the front desk. There's no fee or anything, just bring your ID."
+  },
+  {
+   "id": "ent-035",
+   "label_name": "NORMAL",
+   "type": "real utility",
+   "text": "A: Hello, this is Megan from City Water. We're replacing the water main on your street next Tuesday, so water will be off from nine to one. B: Okay, thanks for letting me know. A: You'll also get a notice in the mail. If you have questions you can call the number on your bill. B: Do I need to do anything? A: No, just store some water if you need it. Thanks for your patience."
+  },
+  {
+   "id": "ent-036",
+   "label_name": "NORMAL",
+   "type": "real delivery",
+   "text": "A: Hi, this is the driver from the furniture store. I'm about twenty minutes away with your sofa. B: Great, I'm home. A: Is there parking in front of the building? B: Yes, you can park in the loading zone. A: Perfect. We'll bring it up to the third floor and take away the packaging. You already paid in the store, so there's nothing due today. See you soon."
+  },
+  {
+   "id": "ent-037",
+   "label_name": "NORMAL",
+   "type": "real refund (customer initiated)",
+   "text": "A: Thanks for calling Best Buy customer service, this is Kevin. B: Hi, I returned a pair of headphones last week and I haven't seen the refund. A: Let me check. I see the return was received on Friday, and the refund was issued to your Visa ending in two three four five. It can take five to seven business days to appear. B: Okay, I'll wait then. A: If it's not there by next Friday, call us back with the return number. Is there anything else? B: No, that's all, thank you."
+  },
+  {
+   "id": "ent-038",
+   "label_name": "NORMAL",
+   "type": "real tech support (customer initiated)",
+   "text": "A: Thanks for calling Comcast, this is Rachel. B: Hi, my internet keeps dropping every evening. A: I'm sorry about that. I can see your modem from here. I'll run a signal test. It looks like the modem is outdated. B: Do I need a new one? A: I can ship you a replacement at no charge. It'll arrive in two days with instructions. You won't need to give anyone remote access to your computer. Anything else I can help with?"
+  },
+  {
+   "id": "ent-039",
+   "label_name": "NORMAL",
+   "type": "family",
+   "text": "A: Hi Mom, it's me. B: Hi sweetie, how was the trip? A: Good, but long. We just got back home. B: Did the kids sleep in the car? A: Most of the way. Are we still on for dinner on Sunday? B: Of course, your dad is making his lasagna. Bring the kids' swimsuits, the pool is open. A: Perfect, see you Sunday. Love you."
+  },
+  {
+   "id": "ent-040",
+   "label_name": "NORMAL",
+   "type": "real recruiter",
+   "text": "A: Hello, is this Priya? I'm Tom from the HR team at Northwind Logistics. You applied for the operations analyst role. B: Yes, I did. A: We'd like to invite you for an interview next Wednesday at our office downtown. It's about an hour with the team lead. B: That works. Is there anything I should prepare? A: Just bring your resume and a few examples of reports you've built. I'll email you the address and details. There's no cost to you for anything in the process."
+  },
+  {
+   "id": "ent-041",
+   "label_name": "NORMAL",
+   "type": "friends",
+   "text": "A: Hey, are you still coming to the game tonight? B: Yeah, I'll be there around seven. Did you get the tickets? A: Yes, I paid for both. You can send me your half whenever. B: I'll send it on Venmo now. Want me to pick you up? A: That'd be great, my car is in the shop. B: Cool, I'll text you when I'm outside."
+  },
+  {
+   "id": "ent-042",
+   "label_name": "NORMAL",
+   "type": "doctor appointment",
+   "text": "A: Hello, this is Lisa from Dr. Patel's office calling to remind you about your appointment tomorrow at two thirty. B: Thanks, I'll be there. A: Please arrive ten minutes early and bring your insurance card. If you need to cancel, call us at least a day before. B: Will do. Do I need to fast? A: No, it's just a regular checkup. See you tomorrow."
+  },
+  {
+   "id": "ent-043",
+   "label_name": "NORMAL",
+   "type": "real bank (multi)",
+   "text": "A: Hi, this is Carlos from the mortgage team at Wells Fargo, returning your call about refinancing. B: Hi, thanks. My wife is here too, I'll put you on speaker. C: Hello. A: Hello. I've reviewed your application. The rate we can offer is five point nine percent for thirty years. I'll email the full estimate. C: Do you need anything from us today? A: Just review the estimate. If you want to go ahead, we'll schedule a meeting at the branch to sign. I won't ask for passwords or codes on the phone."
+  },
+  {
+   "id": "ent-044",
+   "label_name": "NORMAL",
+   "type": "hospital (multi)",
+   "text": "A: Hello, this is the nurse at the pediatric ward of Mercy Hospital. Your daughter's tests came back normal. B: Oh, thank goodness. Let me put my husband on. C: Hi, is she okay? A: She's fine. The doctor will discharge her this afternoon. You can pick her up after three. C: Do we need to pay anything? A: The billing office will send the statement to your insurance, nothing is due today."
+  },
+  {
+   "id": "ent-045",
+   "label_name": "NORMAL",
+   "type": "school (multi)",
+   "text": "A: Hello, this is Mr. Brown from Lincoln Middle School. I'm calling about the field trip next Friday. B: Oh, hi. My husband is here, you're on speaker. C: Hi. A: Hi. The bus leaves at eight thirty and returns at three. Please sign the permission form and send it back by Wednesday. The ten dollar fee can be paid at the front office. C: Does she need lunch? A: Yes, please pack a lunch. Thank you both."
+  },
+  {
+   "id": "ent-046",
+   "label_name": "NORMAL",
+   "type": "buying a used car (multi)",
+   "text": "A: Hi, I'm calling about the Honda Civic you listed. Is it still available? B: Yes, it is. A: Can I come see it tomorrow with my brother, he's a mechanic. C: Hi, I'd like to check the engine and the brakes. B: Sure, come around noon. I have the title and the service records. A: Great. If we like it, we'll pay at the bank so you can see the transfer clear. B: That works for me."
+  },
+  {
+   "id": "ent-047",
+   "label_name": "NORMAL",
+   "type": "work call (multi)",
+   "text": "A: Morning everyone, this is the weekly project call. Let's start with the budget. B: We're within budget for this quarter. The invoices from the vendor came in yesterday. C: I approved them in the system, finance will pay them on Friday as usual. A: Good. Any risks for the launch? B: The testing is a bit behind, maybe two days. A: Okay, let's move the review to next Tuesday. Thanks, everyone."
+  },
+  {
+   "id": "ent-048",
+   "label_name": "NORMAL",
+   "type": "real insurance agent (multi)",
+   "text": "A: Hi, this is Jenny from State Farm, returning your call about adding your son to your car insurance. B: Yes, he just got his license. He's here with me. C: Hi. A: Congratulations! Adding him will raise the premium by about seventy dollars a month. If he completes a safe driving course, we can give a discount. B: Okay, can you send the details by email? A: Sure, I'll email the quote today. You can sign it online in your account whenever you're ready."
+  },
+  {
+   "id": "ent-049",
+   "label_name": "NORMAL",
+   "type": "telemarketing (legit)",
+   "text": "A: Hi, this is Sam from GreenLeaf Lawn Care. We're offering spring lawn treatments in your neighborhood. Would you be interested? B: Not really, I do it myself. A: No problem. Would you like me to leave a flyer in your mailbox in case you change your mind? B: Sure, that's fine. A: Great. And if you'd prefer not to get calls from us, I can add you to our do not call list. B: Yes please. A: Done. Have a nice day."
+  },
+  {
+   "id": "ent-050",
+   "label_name": "NORMAL",
+   "type": "bank fraud alert (legit, no codes)",
+   "text": "A: Hello, this is an automated fraud alert from Citi. We noticed a charge of one hundred twelve dollars at an electronics store. If you made this purchase, press one. If not, press two. B: Two. A: Thank you. Your card has been temporarily locked. Please call the number on the back of your card to speak with our team. Do not share your PIN or one time codes with anyone who calls you."
+  }
+ ]
+}

@@ -61,6 +61,7 @@ public final class StubAiLiveServer extends WebSocketServer {
     private final List<String> texts = new CopyOnWriteArrayList<>();
     private volatile String apiKey;
     private volatile String requestId;
+    private volatile String resource;
     private volatile Script script = ALERTING;
 
     public StubAiLiveServer() {
@@ -88,6 +89,7 @@ public final class StubAiLiveServer extends WebSocketServer {
         texts.clear();
         apiKey = null;
         requestId = null;
+        resource = null;
     }
 
     public void script(Script script) {
@@ -108,6 +110,11 @@ public final class StubAiLiveServer extends WebSocketServer {
 
     public String requestId() {
         return requestId;
+    }
+
+    /** Path and query the backend opened, e.g. {@code /v1/live-sessions?language=en}. */
+    public String resource() {
+        return resource;
     }
 
     public static String finalEvent(String level, int score) {
@@ -134,6 +141,7 @@ public final class StubAiLiveServer extends WebSocketServer {
     public void onOpen(WebSocket connection, ClientHandshake handshake) {
         apiKey = handshake.getFieldValue("X-API-Key");
         requestId = handshake.getFieldValue("X-Request-Id");
+        resource = handshake.getResourceDescriptor();
         script.onOpen(connection);
     }
 

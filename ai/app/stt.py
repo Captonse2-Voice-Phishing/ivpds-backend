@@ -1,4 +1,4 @@
-"""Tầng speech-to-text: chuyển audio tiếng Việt thành văn bản bằng Whisper."""
+"""Tầng speech-to-text: chuyển audio tiếng Việt (PhoWhisper) hoặc tiếng Anh (Whisper gốc) thành văn bản."""
 
 import re
 from dataclasses import dataclass
@@ -43,6 +43,13 @@ class Transcriber(Protocol):
 
 _DOT_RUN = re.compile(r"(?:\s*\.){3,}")
 
+# Chế độ trực tiếp chặn số token Whisper được sinh ra theo độ dài câu nói (xem ``transcribe_samples``).
+# Tiếng Việt nói nhanh cần khoảng 10 token mỗi giây, nên chặn ở 16. Tiếng Anh tốn ít token hơn cho cùng thời lượng
+# (khoảng 3-4 từ mỗi giây, trung bình 1,3 token mỗi từ, tức chừng 5 token mỗi giây), nên chặn ở 10: vẫn dư gấp đôi
+# cho người nói nhanh, mà khi model bị lặp thì dừng sớm hơn.
+LIVE_TOKENS_PER_SECOND = {"vi": 16, "en": 10}
+_LIVE_TOKEN_BASE = 32
+
 
 def _tidy(text: str) -> str:
     """Bỏ khoảng trắng thừa và các chuỗi dấu chấm dài mà model đôi khi sinh ra khi bị lặp."""
@@ -67,6 +74,7 @@ class WhisperTranscriber:
         language: str,
         beam_size: int,
         cpu_threads: int,
+        live_tokens_per_second: int | None = None,
     ) -> None:
         """Nạp model vào bộ nhớ.
 
@@ -77,6 +85,7 @@ class WhisperTranscriber:
         self._model = WhisperModel(model, device="cpu", compute_type=compute_type, cpu_threads=cpu_threads)
         self._language = language
         self._beam_size = beam_size
+        self._live_tokens_per_second = live_tokens_per_second or LIVE_TOKENS_PER_SECOND.get(language, 16)
         self.name = f"faster-whisper/{model_label(model)} ({compute_type}, cpu)"
 
     def transcribe(self, wav_path: Path) -> Transcript:
@@ -94,12 +103,16 @@ class WhisperTranscriber:
 
         * Chỉ giải mã một lần (``temperature=0``). Mặc định Whisper thử lại tới sáu lần khi kết quả đáng ngờ; với
           một câu ngắn khiến model lặp vô tận, việc đó từng mất 65 giây cho 2 giây âm thanh.
-        * Số token sinh ra bị chặn theo độ dài câu nói (tiếng Việt nói nhanh cần khoảng 10 token mỗi giây).
+        * Số token sinh ra bị chặn theo độ dài câu nói và theo ngôn ngữ (``LIVE_TOKENS_PER_SECOND``).
         * Tìm kiếm tham lam (``beam_size=1``): nhanh hơn khoảng 30%, đổi lại sai thêm vài từ.
         """
         seconds = len(samples) / 16_000
-        return self._run(samples, beam_size=1, temperature=0.0, max_new_tokens=32 + int(seconds * 16),
+        return self._run(samples, beam_size=1, temperature=0.0, max_new_tokens=self.live_token_limit(seconds),
                          without_timestamps=True)
+
+    def live_token_limit(self, seconds: float) -> int:
+        """Số token tối đa cho một câu nói dài ``seconds`` giây ở chế độ trực tiếp."""
+        return _LIVE_TOKEN_BASE + int(seconds * self._live_tokens_per_second)
 
     def _run(self, audio: str | np.ndarray, **overrides) -> Transcript:
         """Chạy model; ``overrides`` thay các tùy chọn giải mã mặc định (dùng cho chế độ trực tiếp)."""

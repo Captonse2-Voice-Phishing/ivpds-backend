@@ -36,6 +36,10 @@ public class CallRecord {
     @Column(nullable = false, length = 20)
     private CallSource source;
 
+    /** Ngôn ngữ người dùng chọn: vi, en hoặc auto (xem {@link CallLanguages}). */
+    @Column(nullable = false, length = 8, updatable = false)
+    private String language;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -45,10 +49,16 @@ public class CallRecord {
 
     /** Tạo bản ghi cuộc gọi mới; số người gọi phải được chuẩn hóa trước khi truyền vào. */
     public CallRecord(UUID userId, String callerNumber, Instant calledAt, CallSource source) {
+        this(userId, callerNumber, calledAt, source, CallLanguages.DEFAULT);
+    }
+
+    /** Như trên, kèm ngôn ngữ đã kiểm tra bằng {@link CallLanguages#requireValid}. */
+    public CallRecord(UUID userId, String callerNumber, Instant calledAt, CallSource source, String language) {
         this.userId = userId;
         this.callerNumber = callerNumber;
         this.calledAt = calledAt;
         this.source = source;
+        this.language = language;
         this.createdAt = Instant.now();
     }
 
@@ -70,6 +80,10 @@ public class CallRecord {
 
     public CallSource getSource() {
         return source;
+    }
+
+    public String getLanguage() {
+        return language;
     }
 
     public Instant getCreatedAt() {

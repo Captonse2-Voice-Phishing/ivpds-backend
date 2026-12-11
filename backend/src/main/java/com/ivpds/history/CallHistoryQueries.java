@@ -39,13 +39,14 @@ public class CallHistoryQueries {
               left join transcripts t on t.analysis_id = a.id
             """;
     private static final String COLUMNS = """
-            select c.id as call_id, c.caller_number, c.called_at, c.source, c.created_at,
+            select c.id as call_id, c.caller_number, c.called_at, c.source, c.language, c.created_at,
                    u.id as user_id, u.email as user_email, u.full_name as user_full_name,
                    f.duration_seconds,
                    a.id as analysis_id, a.status, a.error_code, a.error_message, a.completed_at,
                    r.risk_score, r.risk_level, r.confidence, r.model_probability,
                    r.nlp_model_version, r.ruleset_version, r.risk_engine_version,
-                   t.content as transcript, t.stt_model,
+                   t.content as transcript, t.stt_model, t.language as analysed_language,
+                   t.language_confirmation_required,
                    (select coalesce(array_agg(i.indicator_code order by i.indicator_code), '{}')
                       from risk_indicators i where i.risk_result_id = r.id) as indicators,
                    exists(select 1 from blacklist_numbers b
@@ -67,9 +68,16 @@ public class CallHistoryQueries {
      * @param from         cuộc gọi được gửi lên từ thời điểm này
      * @param to           cuộc gọi được gửi lên trước thời điểm này
      * @param callerDigits chuỗi chữ số có trong số người gọi
+     * @param language     vi hoặc en: ngôn ngữ đã dùng để phân tích lần mới nhất, hoặc ngôn ngữ người dùng chọn khi
+     *                     chưa có transcript; auto: cuộc gọi chọn auto mà chưa có transcript
      */
     public record Filter(UUID userId, RiskResult.Level riskLevel, Analysis.Status status, Instant from, Instant to,
-            String callerDigits) {
+            String callerDigits, String language) {
+
+        public Filter(UUID userId, RiskResult.Level riskLevel, Analysis.Status status, Instant from, Instant to,
+                String callerDigits) {
+            this(userId, riskLevel, status, from, to, callerDigits, null);
+        }
     }
 
     /** Một trang cuộc gọi khớp điều kiện lọc, mới nhất trước. */
@@ -120,18 +128,23 @@ public class CallHistoryQueries {
             conditions.add("c.caller_number like :caller");
             params.addValue("caller", "%" + filter.callerDigits() + "%");
         }
+        if (filter.language() != null) {
+            conditions.add("coalesce(t.language, c.language) = :language");
+            params.addValue("language", filter.language());
+        }
         return conditions.isEmpty() ? "" : " where " + String.join(" and ", conditions);
     }
 
     /** Một cuộc gọi kèm lần phân tích mới nhất; {@code analysisId} null nghĩa là cuộc gọi chưa được phân tích. */
     public record Row(
             UUID callId, String callerNumber, boolean callerBlacklisted, Instant calledAt, CallSource source,
-            Instant createdAt, BigDecimal durationSeconds,
+            String language, Instant createdAt, BigDecimal durationSeconds,
             UUID userId, String userEmail, String userFullName,
             UUID analysisId, Analysis.Status status, String errorCode, String errorMessage, Instant completedAt,
             Integer riskScore, RiskResult.Level riskLevel, BigDecimal confidence, List<String> indicators,
             String transcript, String sttModel, BigDecimal modelProbability, String nlpModelVersion,
-            String rulesetVersion, String riskEngineVersion) {
+            String rulesetVersion, String riskEngineVersion, String analysedLanguage,
+            boolean languageConfirmationRequired) {
     }
 
     /** Đọc một dòng kết quả; transcript chỉ được lấy khi xem chi tiết để danh sách không phải tải văn bản dài. */
@@ -142,7 +155,7 @@ public class CallHistoryQueries {
         return new Row(
                 rs.getObject("call_id", UUID.class), rs.getString("caller_number"),
                 rs.getBoolean("caller_blacklisted"), instant(rs, "called_at"),
-                CallSource.valueOf(rs.getString("source")), instant(rs, "created_at"),
+                CallSource.valueOf(rs.getString("source")), rs.getString("language"), instant(rs, "created_at"),
                 rs.getBigDecimal("duration_seconds"),
                 rs.getObject("user_id", UUID.class), rs.getString("user_email"), rs.getString("user_full_name"),
                 rs.getObject("analysis_id", UUID.class),
@@ -153,7 +166,8 @@ public class CallHistoryQueries {
                 riskLevel == null ? null : Arrays.asList((String[]) indicators.getArray()),
                 withTranscript ? rs.getString("transcript") : null, rs.getString("stt_model"),
                 rs.getBigDecimal("model_probability"), rs.getString("nlp_model_version"),
-                rs.getString("ruleset_version"), rs.getString("risk_engine_version"));
+                rs.getString("ruleset_version"), rs.getString("risk_engine_version"),
+                rs.getString("analysed_language"), rs.getBoolean("language_confirmation_required"));
     }
 
     private static Instant instant(ResultSet rs, String column) throws SQLException {

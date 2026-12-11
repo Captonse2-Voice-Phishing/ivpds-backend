@@ -72,8 +72,18 @@ services:
       # Fine-tuned NLP model. The artifact is not in the image or in git (it is large): it is read from
       # ai/models/<name> on this machine. Without it the service still runs and reports the model as UNAVAILABLE.
       AI_NLP_MODEL_DIR: /opt/models/nlp/${AI_NLP_MODEL_NAME:-phobert-base-r6}
+      # English NLP model, from the same ai/models folder. Its nlp_config.json must say "language": "en", otherwise it
+      # is not loaded and English risk assessment answers 503. Default: distilroberta-en-all-r3 (docs/PLAN_EN_R3.md,
+      # user chose it in R5 on 2026-12-10). The E8 model stays in ai/models: AI_NLP_MODEL_NAME_EN=distilroberta-en-all.
+      AI_NLP_MODEL_DIR_EN: /opt/models/nlp/${AI_NLP_MODEL_NAME_EN:-distilroberta-en-all-r3}
+      # Call languages (vi always on). Set to vi to switch English off and save memory.
+      AI_STT_LANGUAGES: ${AI_STT_LANGUAGES:-vi,en}
+      AI_STT_LAZY_LOAD_EN: ${AI_STT_LAZY_LOAD_EN:-false}
     volumes:
       - ./ai/models:/opt/models/nlp:ro
+      # English call support: English Whisper + language detection models, fetched with ai/tools/stt_models_fetch.py.
+      # Missing folder: Vietnamese works as before; English and language=auto report UNAVAILABLE / fall back to vi.
+      - ./ai/models/stt:/opt/models/stt:ro
     ports:
       - "127.0.0.1:${AI_PORT:-8000}:8000"
     healthcheck:

@@ -2,7 +2,7 @@
 
 Cách dùng (chạy từ thư mục ``ai`` trong image huấn luyện, có GPU thì nhanh hơn):
 
-    docker run --rm --gpus all -e PYTHONPATH=/work -v "D:/Capstone2/ai:/work" -w /work \
+    docker run --rm --gpus all -e PYTHONPATH=/work -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work \
         ivpds/train:dev python -m tools.accuracy_big_run phobert-base-r6
 
 Đọc ``data/extra_tests/accuracy_big.jsonl`` (dựng bằng ``tools.accuracy_big_build``). Với mỗi dòng, chạy đúng những gì

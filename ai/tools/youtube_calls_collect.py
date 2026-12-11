@@ -5,7 +5,7 @@ Cách dùng (cần mạng và một image có thêm ``yt-dlp``; chạy từ thư
     docker build -t ivpds/collect:tmp - <<< "FROM ivpds/ai:test
     USER root
     RUN pip install --no-cache-dir yt-dlp"
-    docker run --rm -v "D:/Capstone2/ai:/work" -w /work ivpds/collect:tmp python -m tools.youtube_calls_collect
+    docker run --rm -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work ivpds/collect:tmp python -m tools.youtube_calls_collect
 
 Đọc danh sách mã video ở ``data/raw/youtube_calls/selected.txt`` (mỗi dòng một mã, phần sau dấu ``#`` là ghi
 chú). Với mỗi video, ghi ``data/raw/youtube_calls/transcripts/<mã>.json`` gồm đường dẫn, kênh, tiêu đề, thời

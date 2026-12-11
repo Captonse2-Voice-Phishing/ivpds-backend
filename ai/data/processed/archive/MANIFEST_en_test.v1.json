@@ -1,0 +1,174 @@
+{
+ "created": "2026-12-08",
+ "seed": 20261208,
+ "frozen": true,
+ "rule": "Read-only. Every later step must check these SHA-256 values and stop on mismatch.",
+ "files": {
+  "test_real_calls_en.jsonl": {
+   "sha256": "0317a17805c74f7666b004cc6615a605e0e233b017a06c0a85a2ed3b7ed4b773",
+   "samples": 617,
+   "labels": {
+    "PHISHING": 238,
+    "NORMAL": 379
+   },
+   "synthetic": 0,
+   "real": 617,
+   "by_source": {
+    "aixblock_callcenter": {
+     "NORMAL": 200
+    },
+    "callhome_talkbank": {
+     "NORMAL": 176
+    },
+    "robocall": {
+     "PHISHING": 218,
+     "NORMAL": 3
+    },
+    "youtube_scam": {
+     "PHISHING": 20
+    }
+   },
+   "mean_words": 192.2,
+   "phones_masked": 45
+  },
+  "validation_en_context.jsonl": {
+   "sha256": "3d8df73e1be5991456598c9c2178f5b6c180fb4be126a363c8d4a373550bb240",
+   "samples": 100,
+   "labels": {
+    "PHISHING": 62,
+    "NORMAL": 38
+   },
+   "synthetic": 100,
+   "real": 0,
+   "by_source": {
+    "ivpds_authored_en": {
+     "PHISHING": 62,
+     "NORMAL": 38
+    }
+   },
+   "mean_words": 42.6,
+   "phones_masked": 0
+  },
+  "test_en_context.jsonl": {
+   "sha256": "2293a33ea18b9e8593935c040cf750245488adcedf9f6c08a5ca79949467dc24",
+   "samples": 50,
+   "labels": {
+    "PHISHING": 32,
+    "NORMAL": 18
+   },
+   "synthetic": 50,
+   "real": 0,
+   "by_source": {
+    "ivpds_authored_en": {
+     "PHISHING": 32,
+     "NORMAL": 18
+    }
+   },
+   "mean_words": 83.5,
+   "phones_masked": 0
+  },
+  "test_en_native_synth.jsonl": {
+   "sha256": "92154273cd1710954c28b800ff45638ecdf87ab3e38a18080a172c1e8546e6be",
+   "samples": 1071,
+   "labels": {
+    "NORMAL": 805,
+    "PHISHING": 266
+   },
+   "synthetic": 545,
+   "real": 526,
+   "by_source": {
+    "bothbosu_multi_agent": {
+     "NORMAL": 83,
+     "PHISHING": 77
+    },
+    "bothbosu_scam_dialogue": {
+     "PHISHING": 89,
+     "NORMAL": 70
+    },
+    "bothbosu_single_agent": {
+     "NORMAL": 37,
+     "PHISHING": 9
+    },
+    "harper_valley": {
+     "NORMAL": 145
+    },
+    "natcs_dstc11": {
+     "NORMAL": 381
+    },
+    "shakeleoatmeal": {
+     "PHISHING": 91,
+     "NORMAL": 89
+    }
+   },
+   "mean_words": 256.6,
+   "phones_masked": 0
+  }
+ },
+ "leakage": {
+  "threshold": 0.8,
+  "method": "MinHash LSH + exact Jaccard on word 5-grams (text_plain)",
+  "train_pool_size": 101037,
+  "dropped_within_file_duplicates": [
+   [
+    "test_real_calls_en.jsonl",
+    "robocall-658455_normalized"
+   ],
+   [
+    "test_real_calls_en.jsonl",
+    "robocall-723513_normalized"
+   ],
+   [
+    "test_real_calls_en.jsonl",
+    "robocall-795479_normalized"
+   ],
+   [
+    "test_real_calls_en.jsonl",
+    "robocall-64023_normalized"
+   ]
+  ],
+  "within_test_pairs": [],
+  "test_vs_train_pairs": [
+   [
+    "test_real_calls_en.jsonl",
+    "aix-989c05d005b5",
+    "aixblock/automotive_and_healthcare_insurance_inbound.zip/automotive_and_healthcare_insurance_inbound/2021-08-16-19-24-47_61178521-89f2-4be8-8668-c3fe561d60fc_v2Y8DDcitAcW_h_5-T3xMaFkhnH4M59W37QJyPdcMHWET-wEscvpqptQ_-_Copy_transcript.json",
+    1.0
+   ],
+   [
+    "test_real_calls_en.jsonl",
+    "aix-5702a78a42e0",
+    "aixblock/automotive_and_healthcare_insurance_inbound.zip/automotive_and_healthcare_insurance_inbound/2021-08-16-18-30-03_48bbb1f0-70b7-443b-af70-e47cd2df0bc7_v2tBY4FX6zoBIN-6T0QM_jBzWncM6yezUJam0KWOjXZrL736RXWb6bdA_-_Copy_transcript.json",
+    1.0
+   ],
+   [
+    "test_real_calls_en.jsonl",
+    "aix-d0ded02c39e4",
+    "aixblock/automotive_inbound.zip/automotive_inbound/4a65ec248c024519864588d0354ad50f_transcript 2.json",
+    0.958
+   ],
+   [
+    "test_real_calls_en.jsonl",
+    "aix-5d0925705922",
+    "aixblock/automotive_and_healthcare_insurance_inbound.zip/automotive_and_healthcare_insurance_inbound/0c8c715c442248c090f748ff34bb80d8_transcript.json",
+    0.857
+   ],
+   [
+    "test_real_calls_en.jsonl",
+    "aix-4f21292d0012",
+    "aixblock/automotive_and_healthcare_insurance_inbound.zip/automotive_and_healthcare_insurance_inbound/2021-08-24-21-12-35_89513e9f-be77-4404-8d57-fe7a8f251cb9_v2UmI3H7ecns4O9Ki3-Yg8_Jl1rPcvYugIcanNaNMjzVdcihlMZbqGTw_-_Copy_transcript.json",
+    1.0
+   ],
+   [
+    "test_real_calls_en.jsonl",
+    "aix-95eb12afd0f5",
+    "aixblock/automotive_and_healthcare_insurance_inbound.zip/automotive_and_healthcare_insurance_inbound/2021-08-27-15-02-02_099e0e97-0dc2-49f7-ad99-986c1358d3a3_RGBD76D18C86A00B2EF7BFD6037EAB92BF029B3DBC7QGCGC01_transcript.json",
+    1.0
+   ]
+  ]
+ },
+ "reserved": {
+  "file": "en_test_reserved.json",
+  "sha256": "2d901a3ad71ebf40d941035ae1658dd4c13c7c2eead2e7747cb958318dfd0682",
+  "source_ids": 1827
+ }
+}

@@ -3,7 +3,9 @@ package com.ivpds.analysis;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ivpds.analysis.AiClient.RiskAssessment;
+import com.ivpds.analysis.LiveCallRecorder.SessionLanguage;
 import com.ivpds.analysis.LiveCallTickets.Ticket;
+import com.ivpds.call.CallLanguages;
 import com.ivpds.phishingpattern.ActivePhishingPatterns;
 import java.io.BufferedOutputStream;
 import java.io.IOException;
@@ -116,9 +118,10 @@ public class LiveCallSocketHandler extends AbstractWebSocketHandler {
     }
 
     /** Địa chỉ WebSocket của AI service, suy ra từ địa chỉ HTTP đã cấu hình. */
-    private URI upstreamUri() {
+    private URI upstreamUri(String language) {
         String base = ai.baseUrl().toString().replaceFirst("^http", "ws").replaceAll("/+$", "");
-        return URI.create(base + "/v1/live-sessions");
+        // language đã được kiểm tra khi mở cuộc gọi (vi, en hoặc auto), nên không cần mã hóa URL.
+        return URI.create(base + "/v1/live-sessions?language=" + language);
     }
 
     /** Một cuộc gọi đang chuyển tiếp: kết nối với ứng dụng, kết nối với AI service và bản ghi âm đang ghi. */
@@ -137,10 +140,15 @@ public class LiveCallSocketHandler extends AbstractWebSocketHandler {
         private final long[] channelBytes = new long[2];
         private final List<String> spoken = new ArrayList<>();
         private volatile String sttModel;
+        // Ngôn ngữ phân tích của phiên. Chọn vi/en: biết ngay. Chọn auto: chỉ biết khi AI service gửi sự kiện
+        // "language" (sau ~10 giây lời nói); lỗi trước đó thì transcript được ghi là tiếng Việt, không có căn cứ.
+        private volatile SessionLanguage language;
 
         Relay(Ticket ticket, WebSocketSession client) {
             this.ticket = ticket;
             this.client = client;
+            this.language = "auto".equals(ticket.language()) ? SessionLanguage.UNKNOWN
+                    : new SessionLanguage(ticket.language(), "USER", false);
         }
 
         /** Mở kết nối tới AI service; mã theo dõi là id của lần phân tích để nối log của hai bên. */
@@ -150,7 +158,7 @@ public class LiveCallSocketHandler extends AbstractWebSocketHandler {
                     .header(AiClient.API_KEY_HEADER, ai.apiKey())
                     .header(AiClient.REQUEST_ID_HEADER, ticket.analysisId().toString())
                     .connectTimeout(ai.connectTimeout())
-                    .buildAsync(upstreamUri(), this);
+                    .buildAsync(upstreamUri(ticket.language()), this);
             synchronized (sendLock) {
                 upstream = connecting;
             }
@@ -290,8 +298,14 @@ public class LiveCallSocketHandler extends AbstractWebSocketHandler {
             }
             switch (node.path("type").asText()) {
                 case "ready" -> sttModel = node.path("sttModel").asText(null);
+                case "language" -> {
+                    // language=auto: AI service đã khóa ngôn ngữ và chuyển sang model của ngôn ngữ đó.
+                    readLanguage(node);
+                    sttModel = node.path("sttModel").asText(sttModel);
+                }
                 case "transcript" -> spoken.add(node.path("text").asText(""));
                 case "final" -> {
+                    readLanguage(node);
                     complete(node, event);
                     return;
                 }
@@ -305,6 +319,15 @@ public class LiveCallSocketHandler extends AbstractWebSocketHandler {
             sendToClient(event);
         }
 
+        /** Đọc ngôn ngữ phiên từ sự kiện của AI service; giá trị không phải vi/en thì bỏ qua. */
+        private void readLanguage(JsonNode node) {
+            String value = node.path("language").asText(null);
+            if (value != null && CallLanguages.ANALYSABLE.contains(value)) {
+                language = new SessionLanguage(value, node.path("languageSource").asText(null),
+                        node.path("languageConfirmationRequired").asBoolean(false));
+            }
+        }
+
         // ---------------------------------------------------------- kết thúc
 
         /** AI service đã gửi kết quả cuối: kiểm tra, lưu, rồi mới báo cho ứng dụng. */
@@ -315,15 +338,16 @@ public class LiveCallSocketHandler extends AbstractWebSocketHandler {
             String transcript = result.path("transcript").asText("").strip();
             storeRecording();
             if (result.path("riskLevel").isNull() || transcript.isEmpty()) {
-                recorder.fail(ticket.analysisId(), AnalysisProcessor.NO_SPEECH_DETECTED, null, sttModel);
+                recorder.fail(ticket.analysisId(), AnalysisProcessor.NO_SPEECH_DETECTED, null, sttModel, language);
             } else {
                 try {
                     RiskAssessment risk = readRisk(result);
                     AiClient.validate(risk);
-                    recorder.complete(ticket.analysisId(), transcript, sttModel, risk);
+                    recorder.complete(ticket.analysisId(), transcript, sttModel, language, risk);
                 } catch (AiServiceException | IllegalArgumentException e) {
                     log.warn("Live call {}: unusable final result from the AI service", ticket.callId());
-                    recorder.fail(ticket.analysisId(), AiServiceException.INVALID_RESPONSE, transcript, sttModel);
+                    recorder.fail(ticket.analysisId(), AiServiceException.INVALID_RESPONSE, transcript, sttModel,
+                            language);
                     sendToClient(errorEvent(AiServiceException.INVALID_RESPONSE,
                             AnalysisProcessor.messageFor(AiServiceException.INVALID_RESPONSE)));
                     close();
@@ -355,7 +379,7 @@ public class LiveCallSocketHandler extends AbstractWebSocketHandler {
                 return;
             }
             storeRecording();
-            recorder.fail(ticket.analysisId(), code, String.join(" ", spoken), sttModel);
+            recorder.fail(ticket.analysisId(), code, String.join(" ", spoken), sttModel, language);
             sendToClient(errorEvent(code, AnalysisProcessor.messageFor(code)));
             close();
         }

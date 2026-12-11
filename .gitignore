@@ -20,6 +20,14 @@ __pycache__/
 # Dataset: raw downloads and processed splits are rebuilt with ai/tools/dataset_*.py
 ai/data/raw/*/
 ai/data/processed/*.jsonl
+# Old frozen-test copies: real-call transcripts (YouTube, CallHome) that must not be redistributed
+ai/data/processed/archive/*.jsonl
+# Translation QA sample: 4 rows quote YouTube call transcripts (counts are in en_translation_qa_result.json)
+ai/data/synthetic/en_translation_qa_sample.csv
+# Temporary audio made for manual checks
+ai/data/*.raw
+ai/data/*.mp3
+ai/data/*.m4a
 ai/data/synthetic/*.jsonl
 ai/data/raw/youtube_calls/
 ai/data/youtube_calls*.jsonl
@@ -31,3 +39,7 @@ ai/data/extra_tests/
 ai/training/reports/extra/*.errors.jsonl
 # Recorded Risk Engine inputs (rebuilt by tools/risk_signals_dump.py)
 ai/data/risk/
+
+# English STT evaluation (step E2): audio cut from public datasets, rebuilt by ai/tools/stt_en_eval_build.py
+ai/data/stt_en/
+ai/training/reports/stt-en/*.samples.jsonl

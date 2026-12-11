@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -37,8 +37,33 @@ class Settings(BaseSettings):
     whisper_model: str = "/opt/models/phowhisper-medium-int8"
     # Kiểu số khi tính toán; int8 nhanh và ít tốn RAM nhất trên CPU.
     whisper_compute_type: str = "int8"
-    # Ngôn ngữ của audio. Đặt cố định là tiếng Việt thay vì để model tự đoán.
+    # Ngôn ngữ mà model ở trên nhận dạng: luôn là tiếng Việt (PhoWhisper chỉ được huấn luyện cho tiếng Việt).
     whisper_language: str = "vi"
+
+    # --- Hỗ trợ nhiều ngôn ngữ (docs/PLAN_ENGLISH_SUPPORT.md, bước E1) ---
+    # Các ngôn ngữ cuộc gọi được bật, cách nhau bằng dấu phẩy. Tiếng Việt luôn phải có (yêu cầu gốc của README);
+    # đặt "vi" để tắt hẳn tiếng Anh (không nạp model tiếng Anh, tiết kiệm RAM).
+    stt_languages: str = "vi,en"
+    # Model nhận dạng tiếng Anh: Whisper gốc (không phải PhoWhisper). Mặc định là distil-large-v3 (MIT) ở định
+    # dạng CTranslate2, tải bằng tools/stt_models_fetch.py và gắn vào /opt/models/stt (không đóng trong image, xem lý do
+    # trong script đó). Lựa chọn tạm thời, sẽ chốt bằng số đo ở bước E2.
+    # Có thể đặt tên model Whisper gốc (small.en, medium.en, large-v3-turbo...) để tải từ Hugging Face khi khởi động.
+    whisper_model_en: str = "/opt/models/stt/faster-distil-whisper-large-v3"
+    whisper_compute_type_en: str = "int8"
+    # true: chỉ nạp model tiếng Anh khi có yêu cầu tiếng Anh đầu tiên (khởi động nhanh hơn, ít RAM hơn khi chỉ
+    # dùng tiếng Việt; đổi lại yêu cầu tiếng Anh đầu tiên phải chờ nạp model).
+    stt_lazy_load_en: bool = False
+
+    # --- Tự phát hiện ngôn ngữ (quyết định D1) ---
+    # Model Whisper đa ngôn ngữ nhỏ chỉ dùng để đoán ngôn ngữ, không dùng để nhận dạng. Không dùng PhoWhisper hay
+    # distil-large-v3 cho việc này: một model chỉ học tiếng Việt, model kia chỉ học tiếng Anh.
+    language_detector_model: str = "/opt/models/stt/faster-whisper-base"
+    # Xác suất trung bình dưới ngưỡng này, hoặc các đoạn ra ngôn ngữ khác nhau, thì kết quả là không chắc chắn:
+    # dùng tiếng Việt và yêu cầu người dùng xác nhận. Ngưỡng tạm thời, chốt bằng số đo thật ở bước E2.
+    language_detection_threshold: float = Field(default=0.8, gt=0, le=1)
+    # Số đoạn lời nói được lấy rải đều trong cuộc gọi để bỏ phiếu, và độ dài mỗi đoạn (Whisper xét tối đa 30 s).
+    language_detection_windows: int = Field(default=3, ge=1, le=10)
+    language_detection_window_seconds: float = Field(default=30, ge=2, le=30)
     whisper_beam_size: int = Field(default=5, ge=1, le=10)
     # Số luồng CPU cho model; 0 nghĩa là để thư viện tự chọn.
     whisper_cpu_threads: int = Field(default=0, ge=0)
@@ -51,6 +76,10 @@ class Settings(BaseSettings):
     # Không có artifact thì service vẫn chạy, /v1/info báo NLP Model là UNAVAILABLE và API phân loại trả 503.
     nlp_model_dir: str = "/opt/models/nlp"
     nlp_device: Literal["cpu", "cuda"] = "cpu"
+    # NLP Model tiếng Anh (bước E9). Model mặc định trong docker-compose: distilroberta-en-all-r3 (PLAN_EN_R3, 2026-12-10;
+    # trước đó là distilroberta-en-all của E8). Chỉ nạp khi "en" có trong stt_languages.
+    # nlp_config.json của artifact phải ghi "language": "en"; lệch ngôn ngữ thì không nạp (tiếng Anh UNAVAILABLE).
+    nlp_model_dir_en: str = "/opt/models/nlp-en"
 
     # --- Phân tích cuộc gọi trực tiếp (WebSocket /v1/live-sessions) ---
     # Số cuộc gọi được phân tích cùng lúc. Mỗi cuộc cần nhận dạng liên tục nên trên CPU chỉ nên để nhỏ.
@@ -67,6 +96,26 @@ class Settings(BaseSettings):
     live_end_silence_ms: int = Field(default=700, ge=100)
     # Một câu nói liên tục dài tới mức này thì bị cắt để nhận dạng, không chờ người nói nghỉ.
     live_max_utterance_seconds: float = Field(default=15, gt=1)
+    # Phiên trực tiếp với language=auto: gom chừng này giây lời nói đầu tiên để phát hiện ngôn ngữ, rồi khóa ngôn ngữ
+    # cho cả phiên.
+    live_language_detection_seconds: float = Field(default=10, ge=1, le=60)
+
+    @field_validator("stt_languages")
+    @classmethod
+    def _known_languages(cls, value: str) -> str:
+        """Chỉ nhận vi và en; tiếng Việt bắt buộc phải bật."""
+        languages = [item.strip() for item in value.split(",") if item.strip()]
+        unknown = sorted(set(languages) - {"vi", "en"})
+        if unknown:
+            raise ValueError(f"unsupported language(s): {', '.join(unknown)}; allowed: vi, en")
+        if "vi" not in languages:
+            raise ValueError("vi must always be enabled")
+        return ",".join(dict.fromkeys(languages))
+
+    @property
+    def enabled_languages(self) -> tuple[str, ...]:
+        """Các ngôn ngữ cuộc gọi được bật, theo thứ tự cấu hình."""
+        return tuple(self.stt_languages.split(","))
 
 
 @lru_cache

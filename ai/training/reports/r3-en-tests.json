@@ -1,0 +1,1036 @@
+{
+  "plan": "docs/PLAN_EN_R3.md R5",
+  "ruleset_version": "2026.12.3-en",
+  "evaluated_on": "cuda",
+  "note": "user had NOT fixed the A/B choice before this run; test results may influence selection",
+  "results": {
+    "distilroberta-en-all": {
+      "test_en_context": {
+        "nlp": {
+          "all": {
+            "samples": 50,
+            "accuracy": 0.94,
+            "phishing": {
+              "precision": 0.9394,
+              "recall": 0.9688,
+              "f1": 0.9538
+            },
+            "normal": {
+              "precision": 0.9412,
+              "recall": 0.8889,
+              "f1": 0.9143
+            },
+            "macro_f1": 0.9341,
+            "confusion_matrix": {
+              "true_normal_pred_normal": 16,
+              "true_normal_pred_phishing": 2,
+              "true_phishing_pred_normal": 1,
+              "true_phishing_pred_phishing": 31
+            },
+            "false_positives": 2,
+            "false_negatives": 1
+          },
+          "by_source": {
+            "ivpds_authored_en": {
+              "samples": 50,
+              "accuracy": 0.94,
+              "phishing": {
+                "precision": 0.9394,
+                "recall": 0.9688,
+                "f1": 0.9538
+              },
+              "normal": {
+                "precision": 0.9412,
+                "recall": 0.8889,
+                "f1": 0.9143
+              },
+              "macro_f1": 0.9341,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 16,
+                "true_normal_pred_phishing": 2,
+                "true_phishing_pred_normal": 1,
+                "true_phishing_pred_phishing": 31
+              },
+              "false_positives": 2,
+              "false_negatives": 1
+            }
+          }
+        },
+        "risk": {
+          "all": {
+            "scam_total": 32,
+            "scam_detected": 31,
+            "normal_total": 18,
+            "normal_flagged": 2
+          },
+          "by_source": {
+            "ivpds_authored_en": {
+              "scam_total": 32,
+              "scam_detected": 31,
+              "normal_total": 18,
+              "normal_flagged": 2
+            }
+          },
+          "risk_engine_version": "2026.12.1-en"
+        }
+      },
+      "test_en_native_synth": {
+        "nlp": {
+          "all": {
+            "samples": 1071,
+            "accuracy": 0.9907,
+            "phishing": {
+              "precision": 0.9672,
+              "recall": 0.9962,
+              "f1": 0.9815
+            },
+            "normal": {
+              "precision": 0.9987,
+              "recall": 0.9888,
+              "f1": 0.9938
+            },
+            "macro_f1": 0.9877,
+            "confusion_matrix": {
+              "true_normal_pred_normal": 796,
+              "true_normal_pred_phishing": 9,
+              "true_phishing_pred_normal": 1,
+              "true_phishing_pred_phishing": 265
+            },
+            "false_positives": 9,
+            "false_negatives": 1
+          },
+          "by_source": {
+            "bothbosu_multi_agent": {
+              "samples": 160,
+              "accuracy": 0.9938,
+              "phishing": {
+                "precision": 0.9872,
+                "recall": 1.0,
+                "f1": 0.9935
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.988,
+                "f1": 0.9939
+              },
+              "macro_f1": 0.9937,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 82,
+                "true_normal_pred_phishing": 1,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 77
+              },
+              "false_positives": 1,
+              "false_negatives": 0
+            },
+            "bothbosu_scam_dialogue": {
+              "samples": 159,
+              "accuracy": 1.0,
+              "phishing": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "macro_f1": 1.0,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 70,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 89
+              },
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "bothbosu_single_agent": {
+              "samples": 46,
+              "accuracy": 0.9565,
+              "phishing": {
+                "precision": 0.8182,
+                "recall": 1.0,
+                "f1": 0.9
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.9459,
+                "f1": 0.9722
+              },
+              "macro_f1": 0.9361,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 35,
+                "true_normal_pred_phishing": 2,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 9
+              },
+              "false_positives": 2,
+              "false_negatives": 0
+            },
+            "harper_valley": {
+              "samples": 145,
+              "accuracy": 0.9931,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.9931,
+                "f1": 0.9965
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 144,
+                "true_normal_pred_phishing": 1,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 1,
+              "false_negatives": 0
+            },
+            "natcs_dstc11": {
+              "samples": 381,
+              "accuracy": 1.0,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 381,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "shakeleoatmeal": {
+              "samples": 180,
+              "accuracy": 0.9667,
+              "phishing": {
+                "precision": 0.9474,
+                "recall": 0.989,
+                "f1": 0.9677
+              },
+              "normal": {
+                "precision": 0.9882,
+                "recall": 0.9438,
+                "f1": 0.9655
+              },
+              "macro_f1": 0.9666,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 84,
+                "true_normal_pred_phishing": 5,
+                "true_phishing_pred_normal": 1,
+                "true_phishing_pred_phishing": 90
+              },
+              "false_positives": 5,
+              "false_negatives": 1
+            }
+          }
+        },
+        "risk": {
+          "all": {
+            "scam_total": 266,
+            "scam_detected": 266,
+            "normal_total": 805,
+            "normal_flagged": 41
+          },
+          "by_source": {
+            "bothbosu_multi_agent": {
+              "scam_total": 77,
+              "scam_detected": 77,
+              "normal_total": 83,
+              "normal_flagged": 3
+            },
+            "bothbosu_scam_dialogue": {
+              "scam_total": 89,
+              "scam_detected": 89,
+              "normal_total": 70,
+              "normal_flagged": 0
+            },
+            "bothbosu_single_agent": {
+              "scam_total": 9,
+              "scam_detected": 9,
+              "normal_total": 37,
+              "normal_flagged": 7
+            },
+            "harper_valley": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 145,
+              "normal_flagged": 1
+            },
+            "natcs_dstc11": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 381,
+              "normal_flagged": 11
+            },
+            "shakeleoatmeal": {
+              "scam_total": 91,
+              "scam_detected": 91,
+              "normal_total": 89,
+              "normal_flagged": 19
+            }
+          },
+          "risk_engine_version": "2026.12.1-en"
+        }
+      },
+      "test_real_calls_en": {
+        "nlp": {
+          "all": {
+            "samples": 505,
+            "accuracy": 0.9307,
+            "phishing": {
+              "precision": 0.9794,
+              "recall": 0.7422,
+              "f1": 0.8444
+            },
+            "normal": {
+              "precision": 0.9191,
+              "recall": 0.9947,
+              "f1": 0.9554
+            },
+            "macro_f1": 0.8999,
+            "confusion_matrix": {
+              "true_normal_pred_normal": 375,
+              "true_normal_pred_phishing": 2,
+              "true_phishing_pred_normal": 33,
+              "true_phishing_pred_phishing": 95
+            },
+            "false_positives": 2,
+            "false_negatives": 33
+          },
+          "by_source": {
+            "aixblock_callcenter": {
+              "samples": 200,
+              "accuracy": 1.0,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 200,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "callhome_talkbank": {
+              "samples": 176,
+              "accuracy": 0.9886,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.9886,
+                "f1": 0.9943
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 174,
+                "true_normal_pred_phishing": 2,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 2,
+              "false_negatives": 0
+            },
+            "robocall": {
+              "samples": 109,
+              "accuracy": 0.8073,
+              "phishing": {
+                "precision": 1.0,
+                "recall": 0.8056,
+                "f1": 0.8923
+              },
+              "normal": {
+                "precision": 0.0455,
+                "recall": 1.0,
+                "f1": 0.087
+              },
+              "macro_f1": 0.4896,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 1,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 21,
+                "true_phishing_pred_phishing": 87
+              },
+              "false_positives": 0,
+              "false_negatives": 21
+            },
+            "youtube_scam": {
+              "samples": 20,
+              "accuracy": 0.4,
+              "phishing": {
+                "precision": 1.0,
+                "recall": 0.4,
+                "f1": 0.5714
+              },
+              "normal": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 0,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 12,
+                "true_phishing_pred_phishing": 8
+              },
+              "false_positives": 0,
+              "false_negatives": 12
+            }
+          }
+        },
+        "risk": {
+          "all": {
+            "scam_total": 128,
+            "scam_detected": 104,
+            "normal_total": 377,
+            "normal_flagged": 7
+          },
+          "by_source": {
+            "aixblock_callcenter": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 200,
+              "normal_flagged": 1
+            },
+            "callhome_talkbank": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 176,
+              "normal_flagged": 6
+            },
+            "robocall": {
+              "scam_total": 108,
+              "scam_detected": 92,
+              "normal_total": 1,
+              "normal_flagged": 0
+            },
+            "youtube_scam": {
+              "scam_total": 20,
+              "scam_detected": 12,
+              "normal_total": 0,
+              "normal_flagged": 0
+            }
+          },
+          "risk_engine_version": "2026.12.1-en"
+        }
+      },
+      "test_en_callfriend": {
+        "nlp": {
+          "all": {
+            "samples": 459,
+            "accuracy": 0.9978,
+            "phishing": {
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "normal": {
+              "precision": 1.0,
+              "recall": 0.9978,
+              "f1": 0.9989
+            },
+            "macro_f1": null,
+            "confusion_matrix": {
+              "true_normal_pred_normal": 458,
+              "true_normal_pred_phishing": 1,
+              "true_phishing_pred_normal": 0,
+              "true_phishing_pred_phishing": 0
+            },
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "by_source": {
+            "callfriend_talkbank": {
+              "samples": 459,
+              "accuracy": 0.9978,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.9978,
+                "f1": 0.9989
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 458,
+                "true_normal_pred_phishing": 1,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 1,
+              "false_negatives": 0
+            }
+          }
+        },
+        "risk": {
+          "all": {
+            "scam_total": 0,
+            "scam_detected": 0,
+            "normal_total": 459,
+            "normal_flagged": 4
+          },
+          "by_source": {
+            "callfriend_talkbank": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 459,
+              "normal_flagged": 4
+            }
+          },
+          "risk_engine_version": "2026.12.1-en"
+        },
+        "nlp_calls_with_false_positive": {
+          "calls": 40,
+          "flagged": 1
+        }
+      }
+    },
+    "distilroberta-en-all-r3": {
+      "test_en_context": {
+        "nlp": {
+          "all": {
+            "samples": 50,
+            "accuracy": 0.96,
+            "phishing": {
+              "precision": 0.9688,
+              "recall": 0.9688,
+              "f1": 0.9688
+            },
+            "normal": {
+              "precision": 0.9444,
+              "recall": 0.9444,
+              "f1": 0.9444
+            },
+            "macro_f1": 0.9566,
+            "confusion_matrix": {
+              "true_normal_pred_normal": 17,
+              "true_normal_pred_phishing": 1,
+              "true_phishing_pred_normal": 1,
+              "true_phishing_pred_phishing": 31
+            },
+            "false_positives": 1,
+            "false_negatives": 1
+          },
+          "by_source": {
+            "ivpds_authored_en": {
+              "samples": 50,
+              "accuracy": 0.96,
+              "phishing": {
+                "precision": 0.9688,
+                "recall": 0.9688,
+                "f1": 0.9688
+              },
+              "normal": {
+                "precision": 0.9444,
+                "recall": 0.9444,
+                "f1": 0.9444
+              },
+              "macro_f1": 0.9566,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 17,
+                "true_normal_pred_phishing": 1,
+                "true_phishing_pred_normal": 1,
+                "true_phishing_pred_phishing": 31
+              },
+              "false_positives": 1,
+              "false_negatives": 1
+            }
+          }
+        },
+        "risk": {
+          "all": {
+            "scam_total": 32,
+            "scam_detected": 31,
+            "normal_total": 18,
+            "normal_flagged": 1
+          },
+          "by_source": {
+            "ivpds_authored_en": {
+              "scam_total": 32,
+              "scam_detected": 31,
+              "normal_total": 18,
+              "normal_flagged": 1
+            }
+          },
+          "risk_engine_version": "2026.12.1-en"
+        }
+      },
+      "test_en_native_synth": {
+        "nlp": {
+          "all": {
+            "samples": 1071,
+            "accuracy": 0.9981,
+            "phishing": {
+              "precision": 0.9925,
+              "recall": 1.0,
+              "f1": 0.9963
+            },
+            "normal": {
+              "precision": 1.0,
+              "recall": 0.9975,
+              "f1": 0.9988
+            },
+            "macro_f1": 0.9975,
+            "confusion_matrix": {
+              "true_normal_pred_normal": 803,
+              "true_normal_pred_phishing": 2,
+              "true_phishing_pred_normal": 0,
+              "true_phishing_pred_phishing": 266
+            },
+            "false_positives": 2,
+            "false_negatives": 0
+          },
+          "by_source": {
+            "bothbosu_multi_agent": {
+              "samples": 160,
+              "accuracy": 1.0,
+              "phishing": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "macro_f1": 1.0,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 83,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 77
+              },
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "bothbosu_scam_dialogue": {
+              "samples": 159,
+              "accuracy": 0.9937,
+              "phishing": {
+                "precision": 0.9889,
+                "recall": 1.0,
+                "f1": 0.9944
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.9857,
+                "f1": 0.9928
+              },
+              "macro_f1": 0.9936,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 69,
+                "true_normal_pred_phishing": 1,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 89
+              },
+              "false_positives": 1,
+              "false_negatives": 0
+            },
+            "bothbosu_single_agent": {
+              "samples": 46,
+              "accuracy": 1.0,
+              "phishing": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "macro_f1": 1.0,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 37,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 9
+              },
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "harper_valley": {
+              "samples": 145,
+              "accuracy": 1.0,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 145,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "natcs_dstc11": {
+              "samples": 381,
+              "accuracy": 1.0,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 381,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "shakeleoatmeal": {
+              "samples": 180,
+              "accuracy": 0.9944,
+              "phishing": {
+                "precision": 0.9891,
+                "recall": 1.0,
+                "f1": 0.9945
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.9888,
+                "f1": 0.9944
+              },
+              "macro_f1": 0.9945,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 88,
+                "true_normal_pred_phishing": 1,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 91
+              },
+              "false_positives": 1,
+              "false_negatives": 0
+            }
+          }
+        },
+        "risk": {
+          "all": {
+            "scam_total": 266,
+            "scam_detected": 266,
+            "normal_total": 805,
+            "normal_flagged": 37
+          },
+          "by_source": {
+            "bothbosu_multi_agent": {
+              "scam_total": 77,
+              "scam_detected": 77,
+              "normal_total": 83,
+              "normal_flagged": 1
+            },
+            "bothbosu_scam_dialogue": {
+              "scam_total": 89,
+              "scam_detected": 89,
+              "normal_total": 70,
+              "normal_flagged": 2
+            },
+            "bothbosu_single_agent": {
+              "scam_total": 9,
+              "scam_detected": 9,
+              "normal_total": 37,
+              "normal_flagged": 6
+            },
+            "harper_valley": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 145,
+              "normal_flagged": 0
+            },
+            "natcs_dstc11": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 381,
+              "normal_flagged": 14
+            },
+            "shakeleoatmeal": {
+              "scam_total": 91,
+              "scam_detected": 91,
+              "normal_total": 89,
+              "normal_flagged": 14
+            }
+          },
+          "risk_engine_version": "2026.12.1-en"
+        }
+      },
+      "test_real_calls_en": {
+        "nlp": {
+          "all": {
+            "samples": 505,
+            "accuracy": 0.9465,
+            "phishing": {
+              "precision": 0.981,
+              "recall": 0.8047,
+              "f1": 0.8841
+            },
+            "normal": {
+              "precision": 0.9375,
+              "recall": 0.9947,
+              "f1": 0.9653
+            },
+            "macro_f1": 0.9247,
+            "confusion_matrix": {
+              "true_normal_pred_normal": 375,
+              "true_normal_pred_phishing": 2,
+              "true_phishing_pred_normal": 25,
+              "true_phishing_pred_phishing": 103
+            },
+            "false_positives": 2,
+            "false_negatives": 25
+          },
+          "by_source": {
+            "aixblock_callcenter": {
+              "samples": 200,
+              "accuracy": 1.0,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 200,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "callhome_talkbank": {
+              "samples": 176,
+              "accuracy": 0.9886,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.9886,
+                "f1": 0.9943
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 174,
+                "true_normal_pred_phishing": 2,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 2,
+              "false_negatives": 0
+            },
+            "robocall": {
+              "samples": 109,
+              "accuracy": 0.7982,
+              "phishing": {
+                "precision": 1.0,
+                "recall": 0.7963,
+                "f1": 0.8866
+              },
+              "normal": {
+                "precision": 0.0435,
+                "recall": 1.0,
+                "f1": 0.0833
+              },
+              "macro_f1": 0.485,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 1,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 22,
+                "true_phishing_pred_phishing": 86
+              },
+              "false_positives": 0,
+              "false_negatives": 22
+            },
+            "youtube_scam": {
+              "samples": 20,
+              "accuracy": 0.85,
+              "phishing": {
+                "precision": 1.0,
+                "recall": 0.85,
+                "f1": 0.9189
+              },
+              "normal": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 0,
+                "true_normal_pred_phishing": 0,
+                "true_phishing_pred_normal": 3,
+                "true_phishing_pred_phishing": 17
+              },
+              "false_positives": 0,
+              "false_negatives": 3
+            }
+          }
+        },
+        "risk": {
+          "all": {
+            "scam_total": 128,
+            "scam_detected": 108,
+            "normal_total": 377,
+            "normal_flagged": 7
+          },
+          "by_source": {
+            "aixblock_callcenter": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 200,
+              "normal_flagged": 2
+            },
+            "callhome_talkbank": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 176,
+              "normal_flagged": 5
+            },
+            "robocall": {
+              "scam_total": 108,
+              "scam_detected": 89,
+              "normal_total": 1,
+              "normal_flagged": 0
+            },
+            "youtube_scam": {
+              "scam_total": 20,
+              "scam_detected": 19,
+              "normal_total": 0,
+              "normal_flagged": 0
+            }
+          },
+          "risk_engine_version": "2026.12.1-en"
+        }
+      },
+      "test_en_callfriend": {
+        "nlp": {
+          "all": {
+            "samples": 459,
+            "accuracy": 0.9869,
+            "phishing": {
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "normal": {
+              "precision": 1.0,
+              "recall": 0.9869,
+              "f1": 0.9934
+            },
+            "macro_f1": null,
+            "confusion_matrix": {
+              "true_normal_pred_normal": 453,
+              "true_normal_pred_phishing": 6,
+              "true_phishing_pred_normal": 0,
+              "true_phishing_pred_phishing": 0
+            },
+            "false_positives": 6,
+            "false_negatives": 0
+          },
+          "by_source": {
+            "callfriend_talkbank": {
+              "samples": 459,
+              "accuracy": 0.9869,
+              "phishing": {
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.9869,
+                "f1": 0.9934
+              },
+              "macro_f1": null,
+              "confusion_matrix": {
+                "true_normal_pred_normal": 453,
+                "true_normal_pred_phishing": 6,
+                "true_phishing_pred_normal": 0,
+                "true_phishing_pred_phishing": 0
+              },
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "risk": {
+          "all": {
+            "scam_total": 0,
+            "scam_detected": 0,
+            "normal_total": 459,
+            "normal_flagged": 14
+          },
+          "by_source": {
+            "callfriend_talkbank": {
+              "scam_total": 0,
+              "scam_detected": 0,
+              "normal_total": 459,
+              "normal_flagged": 14
+            }
+          },
+          "risk_engine_version": "2026.12.1-en"
+        },
+        "nlp_calls_with_false_positive": {
+          "calls": 40,
+          "flagged": 5
+        }
+      }
+    }
+  }
+}

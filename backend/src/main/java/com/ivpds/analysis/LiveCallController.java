@@ -2,7 +2,9 @@ package com.ivpds.analysis;
 
 import com.ivpds.common.PhoneNumbers;
 import com.ivpds.common.error.ApiException;
+import com.ivpds.call.CallLanguages;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.Map;
 import java.util.UUID;
@@ -41,8 +43,11 @@ public class LiveCallController {
      * Thông tin mở cuộc gọi trực tiếp.
      *
      * @param callerNumber số của người gọi đến, nếu biết
+     * @param language     ngôn ngữ cuộc gọi: vi (mặc định), en, hoặc auto (AI service phát hiện từ ~10 giây lời nói
+     *                     đầu tiên rồi khóa cho cả cuộc gọi)
      */
-    public record OpenRequest(String callerNumber) {
+    public record OpenRequest(String callerNumber,
+            @Schema(allowableValues = {"vi", "en", "auto"}, defaultValue = "vi") String language) {
     }
 
     /**
@@ -81,12 +86,13 @@ public class LiveCallController {
             throw new ApiException(HttpStatus.BAD_REQUEST, "INVALID_PHONE_NUMBER",
                     "callerNumber must contain 6 to 15 digits, optionally starting with +.");
         }
+        String language = CallLanguages.requireValid(request == null ? null : request.language());
         // Dọn các cuộc gọi đã mở nhưng không bao giờ truyền âm thanh, để chúng không nằm mãi ở PROCESSING.
         tickets.removeExpired().forEach(expired ->
-                recorder.fail(expired.analysisId(), "LIVE_CALL_NOT_STARTED", null, null));
+                recorder.fail(expired.analysisId(), "LIVE_CALL_NOT_STARTED", null, null, null));
 
-        LiveCallRecorder.Opened opened = recorder.open(userId, caller);
-        String ticket = tickets.issue(opened.callId(), opened.analysisId(), userId);
+        LiveCallRecorder.Opened opened = recorder.open(userId, caller, language);
+        String ticket = tickets.issue(opened.callId(), opened.analysisId(), userId, language);
         return new OpenResponse(opened.callId(), opened.analysisId(), STREAM_PATH, ticket,
                 tickets.ttl().toSeconds(), AudioFormat.PCM_16K_MONO);
     }

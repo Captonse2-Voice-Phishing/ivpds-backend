@@ -1,0 +1,220 @@
+{
+ "created": "2026-12-08",
+ "seed": 20261208,
+ "tool": "tools/dataset_prepare_en.py",
+ "frozen_test_sha256_checked": true,
+ "files": {
+  "train_en.jsonl": "f06dadd52d99b8c044ade2014d8fda7b074a4304d92fd70accef9c7b5ffdbc04",
+  "validation_en.jsonl": "7c2d6214ea4acd84416dc62a4957d859efedea1c4b784299fac8e2024dbb7f12",
+  "validation_en_robocall.jsonl": "9c3bb03960d9957e07451ae25d64cc5eceed00ab571cf23cc17bb8c95fd24840"
+ },
+ "inputs": {
+  "loaded_candidates": 23232,
+  "by_source": {
+   "aixblock_callcenter": 2500,
+   "bothbosu_multi_agent": 1440,
+   "bothbosu_scam_dialogue": 1440,
+   "bothbosu_single_agent": 1440,
+   "harper_valley": 1301,
+   "ivpds_authored_long_en": 384,
+   "natcs_dstc11": 3553,
+   "shakeleoatmeal": 1620,
+   "translated_from_vi:ivpds_generated_vi": 9140,
+   "translated_from_vi:ivpds_handwritten_vi": 414
+  },
+  "aixblock_calls_per_zip": 250,
+  "max_words_aix_harper_natcs": 1500,
+  "translated_sources_excluded": [
+   "translated_from_vi:youtube_calls"
+  ],
+  "not_used_test_only": [
+   "youtube_scam",
+   "robocall",
+   "callhome_talkbank"
+  ]
+ },
+ "removed": {
+  "reserved_for_test": 1406,
+  "aixblock_not_sampled": 87737,
+  "translated_excluded_source": 4,
+  "too_short": 142,
+  "exact_duplicate": 1556,
+  "near_duplicate_of_frozen_test": 0,
+  "translated_validation_in_mixed_cluster": 0
+ },
+ "removed_examples": {
+  "too_short": [
+   "en-tr-gen-1678-s0",
+   "en-tr-gen-1682-s0",
+   "en-tr-gen-1687-s0",
+   "en-tr-gen-1689-s0",
+   "en-tr-gen-1693-s0",
+   "en-tr-gen-1702-s0",
+   "en-tr-gen-1728-s0",
+   "en-tr-gen-1731-s0",
+   "en-tr-gen-1752-s0",
+   "en-tr-gen-1770-s0",
+   "en-tr-gen-1886-s0",
+   "en-tr-gen-1963-s0",
+   "en-tr-gen-1997-s0",
+   "en-tr-gen-2018-s0",
+   "en-tr-gen-2029-s0",
+   "en-tr-gen-2063-s0",
+   "en-tr-gen-2075-s0",
+   "en-tr-gen-2113-s0",
+   "en-tr-gen-2178-s0",
+   "en-tr-gen-2215-s0"
+  ]
+ },
+ "checks": {
+  "missing_fields": 0,
+  "empty_text": 0,
+  "duplicate_ids": 0,
+  "exact_duplicate_texts_left": 0,
+  "near_duplicate_pairs_kept_same_cluster": 910,
+  "near_duplicate_pairs_with_different_labels": 0,
+  "near_duplicate_label_conflict_examples": [],
+  "pii_left_after_masking": {
+   "phone_like": 0,
+   "email_like": 0
+  },
+  "clusters_in_both_splits": 0,
+  "translated_rows_outside_original_split": 0,
+  "near_duplicate_method": "MinHash LSH (128 perm, 16x8) + exact Jaccard >= 0.8 on word 5-grams of text_plain",
+  "phishing_share": {
+   "train": 0.365,
+   "validation": 0.366
+  }
+ },
+ "splits": {
+  "train": {
+   "total": 18344,
+   "real": 6162,
+   "synthetic": 12182,
+   "synthetic_percent": 66.4,
+   "real_of_which_roleplay": 4037,
+   "real_not_roleplay": 2125,
+   "labels": {
+    "NORMAL": 11640,
+    "PHISHING": 6704
+   },
+   "by_source_label": {
+    "aixblock_callcenter/NORMAL": 2125,
+    "bothbosu_multi_agent/NORMAL": 609,
+    "bothbosu_multi_agent/PHISHING": 614,
+    "bothbosu_scam_dialogue/NORMAL": 619,
+    "bothbosu_scam_dialogue/PHISHING": 603,
+    "bothbosu_single_agent/NORMAL": 310,
+    "bothbosu_single_agent/PHISHING": 52,
+    "harper_valley/NORMAL": 1105,
+    "ivpds_authored_long_en/NORMAL": 163,
+    "ivpds_authored_long_en/PHISHING": 163,
+    "natcs_dstc11/NORMAL": 2932,
+    "shakeleoatmeal/NORMAL": 689,
+    "shakeleoatmeal/PHISHING": 687,
+    "translated_from_vi:ivpds_generated_vi/NORMAL": 2899,
+    "translated_from_vi:ivpds_generated_vi/PHISHING": 4360,
+    "translated_from_vi:ivpds_handwritten_vi/NORMAL": 189,
+    "translated_from_vi:ivpds_handwritten_vi/PHISHING": 225
+   },
+   "by_label_kind": {
+    "NORMAL/real": 6162,
+    "NORMAL/synthetic": 5478,
+    "PHISHING/synthetic": 6704
+   },
+   "words": {
+    "min": 5,
+    "median": 114.0,
+    "p95": 1166,
+    "max": 2199
+   },
+   "clusters": 11187,
+   "phones_or_emails_masked": 993
+  },
+  "validation": {
+   "total": 3190,
+   "real": 1089,
+   "synthetic": 2101,
+   "synthetic_percent": 65.9,
+   "real_of_which_roleplay": 714,
+   "real_not_roleplay": 375,
+   "labels": {
+    "NORMAL": 2023,
+    "PHISHING": 1167
+   },
+   "by_source_label": {
+    "aixblock_callcenter/NORMAL": 375,
+    "bothbosu_multi_agent/NORMAL": 108,
+    "bothbosu_multi_agent/PHISHING": 109,
+    "bothbosu_scam_dialogue/NORMAL": 110,
+    "bothbosu_scam_dialogue/PHISHING": 107,
+    "bothbosu_single_agent/NORMAL": 55,
+    "bothbosu_single_agent/PHISHING": 9,
+    "harper_valley/NORMAL": 196,
+    "ivpds_authored_long_en/NORMAL": 29,
+    "ivpds_authored_long_en/PHISHING": 29,
+    "natcs_dstc11/NORMAL": 518,
+    "shakeleoatmeal/NORMAL": 122,
+    "shakeleoatmeal/PHISHING": 122,
+    "translated_from_vi:ivpds_generated_vi/NORMAL": 510,
+    "translated_from_vi:ivpds_generated_vi/PHISHING": 791
+   },
+   "by_label_kind": {
+    "NORMAL/real": 1089,
+    "NORMAL/synthetic": 934,
+    "PHISHING/synthetic": 1167
+   },
+   "words": {
+    "min": 5,
+    "median": 117.0,
+    "p95": 1179,
+    "max": 1724
+   },
+   "clusters": 1912,
+   "phones_or_emails_masked": 154
+  }
+ },
+ "robocall_validation": {
+  "file": "validation_en_robocall.jsonl",
+  "sha256": "9c3bb03960d9957e07451ae25d64cc5eceed00ab571cf23cc17bb8c95fd24840",
+  "removed": {
+   "near_duplicate_of_test_or_train": 0
+  },
+  "summary": {
+   "total": 200,
+   "real": 0,
+   "synthetic": 200,
+   "synthetic_percent": 100.0,
+   "real_of_which_roleplay": 0,
+   "real_not_roleplay": 0,
+   "labels": {
+    "NORMAL": 80,
+    "PHISHING": 120
+   },
+   "by_source_label": {
+    "ivpds_authored_robocall_en/NORMAL": 80,
+    "ivpds_authored_robocall_en/PHISHING": 120
+   },
+   "by_label_kind": {
+    "NORMAL/synthetic": 80,
+    "PHISHING/synthetic": 120
+   },
+   "words": {
+    "min": 25,
+    "median": 41.0,
+    "p95": 56,
+    "max": 71
+   },
+   "clusters": 200,
+   "phones_or_emails_masked": 0
+  },
+  "use": "rule tuning and model selection only; never training"
+ },
+ "limitations": [
+  "PHISHING is 100% synthetic (LLM-generated English dialogues + machine translation of Vietnamese synthetic dialogues); no real English scam call is in train.",
+  "Real NORMAL data is call-center ASR (AIxBlock) and role-play (Harper Valley, NatCS); there are no real personal calls in train (CallHome is test-only).",
+  "Source and label are correlated (all real/role-play rows are NORMAL), so a model can learn 'synthetic style = scam'; E8 must report errors by source.",
+  "Translated rows (E5) read as machine translation; QA (Claude, not human) found 7% broken, mainly reversed requests caused by Vietnamese pronouns.",
+  "Labels of the synthetic sources come from their generation scripts; nobody reviewed them by hand."
+ ]
+}

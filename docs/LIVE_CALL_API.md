@@ -32,8 +32,10 @@ Tài liệu cho người làm ứng dụng mobile. API này cho phép ứng dụ
 Body (tùy chọn):
 
 ```json
-{ "callerNumber": "0901234567" }
+{ "callerNumber": "0901234567", "language": "vi" }
 ```
+
+`language`: `vi` (mặc định), `en`, hoặc `auto`. Backend chuyển tiếp sang AI service (`/v1/live-sessions?language=...`). Với `auto`, ứng dụng nhận thêm sự kiện `language` khi AI service đã khóa ngôn ngữ.
 
 Trả về `201`:
 

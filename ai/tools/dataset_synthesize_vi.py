@@ -2,7 +2,7 @@
 
 Cách dùng (chạy từ thư mục ``ai``):
 
-    docker run --rm --network none -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test \
+    docker run --rm --network none -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test \
         python -m tools.dataset_synthesize_vi
 
 Ghi ``data/synthetic/vi_generated.jsonl``. Chạy lại luôn ra đúng cùng một file (hạt giống cố định).

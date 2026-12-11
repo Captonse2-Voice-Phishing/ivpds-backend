@@ -2,7 +2,7 @@
 
 Cách dùng (chạy từ thư mục ``ai``, sau ``tools.youtube_calls_collect``):
 
-    docker run --rm --network none -v "D:/Capstone2/ai:/work" -w /work --user root ivpds/ai:test \
+    docker run --rm --network none -v "E:/Captonse2/Voice-Phishing/ivpds-backend/ai:/work" -w /work --user root ivpds/ai:test \
         python -m tools.youtube_calls_build
 
 Đọc ``data/youtube_calls_selection.json`` (được đưa vào git): với mỗi video, danh sách đoạn ``[bắt đầu, kết
