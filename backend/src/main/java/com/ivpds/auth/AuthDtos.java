@@ -61,6 +61,20 @@ public final class AuthDtos {
             UserSummary user) {
     }
 
+    /**
+     * Kết quả đăng ký khi tài khoản phải chờ quản trị viên duyệt (cấu hình {@code ivpds.registration.require-approval}):
+     * tài khoản đã được tạo nhưng đang bị khóa, nên không có token.
+     *
+     * @param code luôn là {@code ACCOUNT_PENDING_APPROVAL}
+     */
+    public record RegistrationPendingResponse(String code, String message, UserSummary user) {
+
+        static RegistrationPendingResponse of(User user) {
+            return new RegistrationPendingResponse("ACCOUNT_PENDING_APPROVAL",
+                    "Account created. It can sign in after an administrator approves it.", UserSummary.from(user));
+        }
+    }
+
     /** Thông tin tóm tắt của người dùng trả về kèm token. */
     public record UserSummary(UUID id, String email, String fullName, List<String> roles) {
 

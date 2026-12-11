@@ -65,6 +65,9 @@ ivpds:
       code-ttl: 15m
       max-attempts: 5
       resend-interval: 60s
+  registration:
+    # true: new accounts are LOCKED and get no tokens until an administrator unlocks them (closed beta).
+    require-approval: ${REGISTRATION_REQUIRE_APPROVAL:false}
   storage:
     # Any S3-compatible endpoint: MinIO in development, Amazon S3 later.
     endpoint: ${STORAGE_ENDPOINT:http://localhost:9000}

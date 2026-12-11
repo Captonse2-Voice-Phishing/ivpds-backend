@@ -145,7 +145,10 @@ Mỗi response có header `X-Request-Id`. Khi báo lỗi cho người làm backe
 
 ### POST `/api/v1/auth/register` — Đăng ký (Công khai)
 
-Tạo tài khoản `USER` và đăng nhập luôn.
+Tạo tài khoản `USER`. Mặc định đăng nhập luôn (`201`). Khi bật `REGISTRATION_REQUIRE_APPROVAL=true`
+(bản closed beta trên AWS), tài khoản được tạo ở trạng thái `LOCKED`, không có token (`202`), và chỉ đăng nhập được sau
+khi quản trị viên mở khóa (`PATCH /api/v1/admin/users/{id}/status`). Trước đó, đăng nhập đúng mật khẩu trả
+`403 ACCOUNT_LOCKED`.
 
 | Trường | Bắt buộc | Quy tắc |
 |---|---|---|
@@ -166,6 +169,16 @@ Trả `201`:
   "refreshToken": "b7Jk2...",
   "tokenType": "Bearer",
   "expiresIn": 900,
+  "user": { "id": "0b9f...", "email": "an@example.com", "fullName": "Nguyễn Văn An", "roles": ["USER"] }
+}
+```
+
+Trả `202` khi tài khoản phải chờ duyệt:
+
+```json
+{
+  "code": "ACCOUNT_PENDING_APPROVAL",
+  "message": "Account created. It can sign in after an administrator approves it.",
   "user": { "id": "0b9f...", "email": "an@example.com", "fullName": "Nguyễn Văn An", "roles": ["USER"] }
 }
 ```
