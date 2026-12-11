@@ -9,6 +9,7 @@ import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -52,6 +53,13 @@ public class BlacklistReportController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         return reportService.mine(userId(jwt), page, size);
+    }
+
+    @DeleteMapping("/api/v1/blacklist/reports/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Withdraw one of the signed-in user's reports while it is still pending review")
+    public void withdraw(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        reportService.withdraw(userId(jwt), id);
     }
 
     @GetMapping("/api/v1/admin/blacklist/reports")

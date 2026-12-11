@@ -33,11 +33,14 @@ public class BlacklistService {
     private final BlacklistRepository blacklist;
     private final UserRepository users;
     private final NotificationService notifications;
+    private final BlacklistReportRepository reports;
 
-    public BlacklistService(BlacklistRepository blacklist, UserRepository users, NotificationService notifications) {
+    public BlacklistService(BlacklistRepository blacklist, UserRepository users, NotificationService notifications,
+            BlacklistReportRepository reports) {
         this.blacklist = blacklist;
         this.users = users;
         this.notifications = notifications;
+        this.reports = reports;
     }
 
     /**
@@ -99,7 +102,10 @@ public class BlacklistService {
                 PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), MAX_PAGE_SIZE))), BlacklistResponse::from);
     }
 
-    /** Thêm một số vào danh sách đen. Số đã có trong danh sách (kể cả đã gỡ) thì báo trùng. */
+    /**
+     * Thêm một số vào danh sách đen. Số đã có trong danh sách (kể cả đã gỡ) thì báo trùng. Các báo cáo đang chờ về
+     * số này được coi là đã duyệt, vì quản trị viên đã quyết định chặn nó.
+     */
     @Transactional
     public BlacklistResponse add(UUID adminId, String rawPhoneNumber, String reason) {
         String number = normalize(rawPhoneNumber);
@@ -109,25 +115,41 @@ public class BlacklistService {
         if (blacklist.findByPhoneNumber(number).isPresent()) {
             throw alreadyListed();
         }
+        BlacklistNumber saved;
         try {
-            return BlacklistResponse.from(blacklist.saveAndFlush(new BlacklistNumber(number, clean(reason), adminId)));
+            saved = blacklist.saveAndFlush(new BlacklistNumber(number, clean(reason), adminId));
         } catch (DataIntegrityViolationException e) {
             // Hai quản trị viên thêm cùng một số cùng lúc.
             throw alreadyListed();
         }
+        approvePendingReports(number, adminId);
+        return BlacklistResponse.from(saved);
     }
 
-    /** Sửa lý do hoặc bật, tắt việc chặn một số; trường nào null thì giữ nguyên. */
+    /**
+     * Sửa lý do hoặc bật, tắt việc chặn một số; trường nào null thì giữ nguyên. Bật lại việc chặn thì các báo cáo
+     * đang chờ về số này được coi là đã duyệt, như khi thêm số.
+     */
     @Transactional
-    public BlacklistResponse update(UUID id, String reason, Boolean active) {
+    public BlacklistResponse update(UUID adminId, UUID id, String reason, Boolean active) {
         BlacklistNumber entry = find(id);
         if (reason != null) {
             entry.changeReason(clean(reason));
         }
         if (active != null) {
             entry.setActive(active);
+            if (active) {
+                approvePendingReports(entry.getPhoneNumber(), adminId);
+            }
         }
         return BlacklistResponse.from(entry);
+    }
+
+    /** Đánh dấu đã duyệt mọi báo cáo đang chờ về một số vừa bị chặn. */
+    private void approvePendingReports(String number, UUID adminId) {
+        Instant now = Instant.now();
+        reports.findByPhoneNumberAndStatus(number, BlacklistReport.Status.PENDING)
+                .forEach(waiting -> waiting.review(BlacklistReport.Status.APPROVED, adminId, now));
     }
 
     /** Xóa hẳn một số khỏi danh sách. */

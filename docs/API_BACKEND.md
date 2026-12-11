@@ -320,7 +320,7 @@ Lỗi: `404 CALL_NOT_FOUND`.
 
 ### GET `/api/v1/calls/{id}/audio` — Tải file audio
 
-Trả nội dung file với `Content-Type` của file và `Content-Disposition: attachment`. Chỉ chủ cuộc gọi tải được; quản trị viên cũng không tải được ghi âm của người dùng. Lỗi: `404 CALL_NOT_FOUND`, `404 AUDIO_OBJECT_MISSING`, `503 STORAGE_UNAVAILABLE`.
+Trả nội dung file với `Content-Type` của file và `Content-Disposition: attachment`. Chỉ chủ cuộc gọi tải được qua API này; quản trị viên nghe ghi âm qua API riêng ở mục 11.2, và chỉ với cuộc gọi đã được gắn vào báo cáo. Lỗi: `404 CALL_NOT_FOUND`, `404 AUDIO_OBJECT_MISSING`, `503 STORAGE_UNAVAILABLE`.
 
 ### DELETE `/api/v1/calls/{id}` — Xóa cuộc gọi
 
@@ -476,6 +476,9 @@ Ví dụ: `GET /api/v1/history?riskLevel=HIGH&callerNumber=0901&size=10`
       "callId": "5d0c...",
       "callerNumber": "+84901234567",
       "callerBlacklisted": true,
+      "callerBlacklistReason": "Giả danh công an",
+      "callerReportStatus": "PENDING",
+      "inPendingReport": true,
       "calledAt": null,
       "source": "UPLOADED",
       "createdAt": "2026-10-10T06:15:30Z",
@@ -501,7 +504,9 @@ Ví dụ: `GET /api/v1/history?riskLevel=HIGH&callerNumber=0901&size=10`
 ```
 
 - `analysis` là `null` nếu cuộc gọi chưa được phân tích lần nào.
-- `callerBlacklisted`: số người gọi **hiện** có đang nằm trong danh sách đen không.
+- `callerBlacklisted`: số người gọi **hiện** có đang nằm trong danh sách đen không. `callerBlacklistReason` là lý do chặn (`null` nếu số không bị chặn hoặc không có lý do). Ứng dụng luôn cảnh báo số bị chặn, bất kể kết quả phân tích audio.
+- `callerReportStatus`: trạng thái báo cáo của **chính người dùng** về số người gọi (`PENDING`/`APPROVED`/`REJECTED`), `null` nếu chưa báo cáo. Có giá trị thì ứng dụng hiện trạng thái thay cho nút "Báo cáo số này".
+- `inPendingReport`: cuộc gọi này đang là bằng chứng của một báo cáo `PENDING`. Ứng dụng cảnh báo thêm khi xóa (xóa đi thì quản trị viên không còn nghe được ghi âm).
 - Trong danh sách, `transcript` và `details` luôn là `null` (để danh sách nhẹ). Lấy chúng ở API chi tiết.
 - `owner` chỉ có giá trị trong API quản trị.
 
@@ -566,7 +571,13 @@ Lỗi khác: `400 INVALID_PHONE_NUMBER` (thiếu số, sai dạng, hoặc cuộc
 
 ### GET `/api/v1/blacklist/reports` — Các báo cáo của tôi
 
-Phân trang, mới nhất trước. `status` là `PENDING`, `APPROVED` (số đã bị chặn) hoặc `REJECTED`.
+Phân trang, mới nhất trước. `status` là `PENDING`, `APPROVED` (đã được duyệt) hoặc `REJECTED`. Mỗi báo cáo có thêm `numberBlacklisted`: số đó **hiện** có đang bị chặn không (báo cáo đã duyệt nhưng quản trị viên gỡ chặn sau đó thì là `false`). API gửi báo cáo luôn trả `false` ở trường này.
+
+### DELETE `/api/v1/blacklist/reports/{id}` — Rút lại báo cáo
+
+Chỉ người gửi rút được, và chỉ khi báo cáo còn `PENDING`. Trả `204`. Báo cáo bị xóa khỏi hàng chờ của quản trị viên; quản trị viên không còn nghe được ghi âm của cuộc gọi đính kèm. Cuộc gọi và kết quả phân tích vẫn giữ; người dùng có thể báo cáo lại số đó. Báo cáo đã duyệt hoặc từ chối không rút được: muốn gỡ một số đã bị chặn thì liên hệ quản trị viên. Lỗi: `404 BLACKLIST_REPORT_NOT_FOUND` (không có, hoặc là báo cáo của người khác), `409 REPORT_ALREADY_REVIEWED`.
+
+Nếu người dùng rút lại đúng lúc quản trị viên đang duyệt báo cáo đó, quản trị viên nhận `409 REPORT_REVIEW_CONFLICT` và tải lại danh sách.
 
 ---
 
@@ -703,7 +714,8 @@ Khóa một tài khoản: mọi phiên của tài khoản đó bị đăng xuấ
 | API | Mô tả |
 |---|---|
 | `GET /api/v1/admin/calls` | Như `/api/v1/history` nhưng của mọi người dùng. Thêm tham số `userId`. Dùng `riskLevel=HIGH` để theo dõi cuộc gọi rủi ro cao |
-| `GET /api/v1/admin/calls/{callId}` | Chi tiết kèm transcript |
+| `GET /api/v1/admin/calls/{callId}` | Chi tiết kèm transcript và `audioReviewable` |
+| `GET /api/v1/admin/calls/{callId}/audio` | Nghe ghi âm của cuộc gọi **đã được gắn vào báo cáo** |
 
 Kết quả có dạng của mục 8, với `owner` có giá trị:
 
@@ -711,7 +723,11 @@ Kết quả có dạng của mục 8, với `owner` có giá trị:
 "owner": { "id": "0b9f...", "email": "an@example.com", "fullName": "Nguyễn Văn An" }
 ```
 
-Quản trị viên đọc được kết quả và transcript nhưng **không tải được ghi âm** của người dùng.
+Riêng API chi tiết có thêm `"audioReviewable": true|false` (API danh sách và API của người dùng không có trường này).
+
+**Ghi âm.** Quản trị viên đọc được kết quả và transcript của mọi cuộc gọi, nhưng **chỉ nghe được ghi âm của cuộc gọi mà người dùng đã gắn vào một báo cáo số lừa đảo** (`POST /api/v1/blacklist/reports` có `callId`), ở bất kỳ trạng thái báo cáo nào (chờ duyệt, đã duyệt, từ chối). Gắn cuộc gọi vào báo cáo là đồng ý cho quản trị viên nghe để xác minh; ứng dụng mobile báo trước điều này trên màn hình báo cáo. Người dùng rút lại báo cáo khi còn chờ duyệt, hoặc xóa cuộc gọi, thì quản trị viên không nghe được nữa.
+
+`GET /api/v1/admin/calls/{callId}/audio` trả file như API tải audio của người dùng (mục 5). Mỗi lần mở được ghi log (id quản trị viên, id cuộc gọi). Lỗi: `404 CALL_NOT_FOUND`, `403 AUDIO_NOT_REPORTED` (cuộc gọi chưa được gắn vào báo cáo nào), `404 AUDIO_OBJECT_MISSING`, `503 STORAGE_UNAVAILABLE`. API tải audio của người dùng (`/api/v1/calls/{id}/audio`) vẫn chỉ dành cho chủ cuộc gọi.
 
 ### 11.3 Danh sách đen
 
@@ -730,6 +746,8 @@ Một dòng:
 ```
 
 `reason` là nội dung người dùng thấy khi tra cứu, tối đa 1000 ký tự. Số đã tắt (`active: false`) không còn bị cảnh báo nhưng vẫn được giữ lại.
+
+Thêm một số, hoặc bật lại một số đã tắt (`PATCH` với `"active": true`), thì **mọi báo cáo đang chờ về số đó được duyệt theo**, giống như khi duyệt một báo cáo (mục 11.4). Người báo cáo không còn thấy báo cáo treo ở "Chờ duyệt" cho một số đã bị chặn.
 
 ### 11.4 Duyệt báo cáo số lừa đảo
 
@@ -887,6 +905,7 @@ Lỗi: `400 VALIDATION_FAILED`, `400 UNKNOWN_INDICATOR_CODE`, `400 PATTERN_TOO_S
 | 404 | `BLACKLIST_REPORT_NOT_FOUND` | Duyệt báo cáo |
 | 409 | `REPORT_ALREADY_REVIEWED` | Duyệt báo cáo |
 | 409 | `REPORT_REVIEW_CONFLICT` | Duyệt báo cáo |
+| 403 | `AUDIO_NOT_REPORTED` | Quản trị nghe audio: cuộc gọi chưa được gắn vào báo cáo nào |
 | 404 | `PHISHING_PATTERN_NOT_FOUND` | Quản trị mẫu |
 | 400 | `UNKNOWN_INDICATOR_CODE` | Quản trị mẫu |
 | 400 | `PATTERN_TOO_SHORT` | Quản trị mẫu |
@@ -982,5 +1001,5 @@ Nếu nhiều request cùng nhận 401, chỉ gọi `refresh` **một lần** r�
 - **Kết quả AI có thể sai.** Mức rủi ro là đánh giá tự động; `suspectedNumbers` và các cảnh báo là gợi ý, không phải kết luận. Số liệu đánh giá model nằm ở [TONG_HOP_CONG_VIEC.md](TONG_HOP_CONG_VIEC.md).
 - **Phân tích chạy trên CPU.** Mặc định 2 cuộc gọi được phân tích cùng lúc, 50 cuộc gọi chờ trong hàng; cuộc gọi trực tiếp tối đa 2 phiên cùng lúc, mỗi phiên tối đa 30 phút.
 - **Không có giới hạn tần suất gọi API** (rate limit) ngoài giới hạn số báo cáo đang chờ và số thiết bị.
-- **Quản trị viên không tải được ghi âm** của người dùng; đây là chủ ý.
+- **Quản trị viên chỉ nghe được ghi âm của cuộc gọi đã được gắn vào báo cáo** (quyết định của chủ dự án, 2026-12-11; trước đó quản trị viên không nghe được ghi âm nào). Ghi âm của các cuộc gọi khác vẫn chỉ chủ cuộc gọi nghe được.
 - Ứng dụng mobile và trang quản trị chưa được viết (Phase 13, 14), nên các API này mới được kiểm thử bằng test tự động và script, chưa qua giao diện thật.

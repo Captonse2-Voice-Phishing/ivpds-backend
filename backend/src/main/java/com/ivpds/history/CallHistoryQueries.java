@@ -50,7 +50,13 @@ public class CallHistoryQueries {
                    (select coalesce(array_agg(i.indicator_code order by i.indicator_code), '{}')
                       from risk_indicators i where i.risk_result_id = r.id) as indicators,
                    exists(select 1 from blacklist_numbers b
-                           where b.phone_number = c.caller_number and b.active) as caller_blacklisted
+                           where b.phone_number = c.caller_number and b.active) as caller_blacklisted,
+                   (select b.reason from blacklist_numbers b
+                     where b.phone_number = c.caller_number and b.active) as caller_blacklist_reason,
+                   (select br.status from blacklist_reports br
+                     where br.reporter_id = c.user_id and br.phone_number = c.caller_number) as caller_report_status,
+                   exists(select 1 from blacklist_reports br
+                           where br.call_record_id = c.id and br.status = 'PENDING') as in_pending_report
             """;
 
     private final NamedParameterJdbcTemplate jdbc;
@@ -144,7 +150,8 @@ public class CallHistoryQueries {
             Integer riskScore, RiskResult.Level riskLevel, BigDecimal confidence, List<String> indicators,
             String transcript, String sttModel, BigDecimal modelProbability, String nlpModelVersion,
             String rulesetVersion, String riskEngineVersion, String analysedLanguage,
-            boolean languageConfirmationRequired) {
+            boolean languageConfirmationRequired, String callerBlacklistReason, String callerReportStatus,
+            boolean inPendingReport) {
     }
 
     /** Đọc một dòng kết quả; transcript chỉ được lấy khi xem chi tiết để danh sách không phải tải văn bản dài. */
@@ -167,7 +174,9 @@ public class CallHistoryQueries {
                 withTranscript ? rs.getString("transcript") : null, rs.getString("stt_model"),
                 rs.getBigDecimal("model_probability"), rs.getString("nlp_model_version"),
                 rs.getString("ruleset_version"), rs.getString("risk_engine_version"),
-                rs.getString("analysed_language"), rs.getBoolean("language_confirmation_required"));
+                rs.getString("analysed_language"), rs.getBoolean("language_confirmation_required"),
+                rs.getString("caller_blacklist_reason"), rs.getString("caller_report_status"),
+                rs.getBoolean("in_pending_report"));
     }
 
     private static Instant instant(ResultSet rs, String column) throws SQLException {
