@@ -62,6 +62,18 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED).body(result.tokens());
     }
 
+    /**
+     * Đăng ký tài khoản ADMIN (trang quản trị). Luôn trả {@code 202} không có token: tài khoản bị khóa cho tới khi một
+     * quản trị viên đang hoạt động duyệt.
+     */
+    @PostMapping("/register-admin")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @SecurityRequirements
+    @Operation(summary = "Request an ADMIN account: always locked until an active administrator approves it")
+    public RegistrationPendingResponse registerAdmin(@Valid @RequestBody RegisterRequest request) {
+        return authService.registerAdmin(request);
+    }
+
     /** Đăng nhập bằng email và mật khẩu. */
     @PostMapping("/login")
     @SecurityRequirements

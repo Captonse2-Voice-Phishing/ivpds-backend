@@ -137,7 +137,7 @@ Mỗi response có header `X-Request-Id`. Khi báo lỗi cho người làm backe
 
 ### 2.8 API công khai (không cần token)
 
-`/api/v1/auth/register`, `login`, `refresh`, `logout`, `forgot-password`, `reset-password`; `/actuator/health`; Swagger và `/v3/api-docs`.
+`/api/v1/auth/register`, `register-admin`, `login`, `refresh`, `logout`, `forgot-password`, `reset-password`; `/actuator/health`; Swagger và `/v3/api-docs`.
 
 ---
 
@@ -146,7 +146,7 @@ Mỗi response có header `X-Request-Id`. Khi báo lỗi cho người làm backe
 ### POST `/api/v1/auth/register` — Đăng ký (Công khai)
 
 Tạo tài khoản `USER`. Mặc định đăng nhập luôn (`201`). Khi bật `REGISTRATION_REQUIRE_APPROVAL=true`
-(bản closed beta trên AWS), tài khoản được tạo ở trạng thái `LOCKED`, không có token (`202`), và chỉ đăng nhập được sau
+(hiện không bật ở đâu), tài khoản được tạo ở trạng thái `LOCKED`, không có token (`202`), và chỉ đăng nhập được sau
 khi quản trị viên mở khóa (`PATCH /api/v1/admin/users/{id}/status`). Trước đó, đăng nhập đúng mật khẩu trả
 `403 ACCOUNT_LOCKED`.
 
@@ -184,6 +184,14 @@ Trả `202` khi tài khoản phải chờ duyệt:
 ```
 
 Lỗi: `400 VALIDATION_FAILED`, `409 EMAIL_ALREADY_REGISTERED`.
+
+### POST `/api/v1/auth/register-admin` — Đăng ký tài khoản quản trị (Công khai)
+
+Tạo tài khoản `ADMIN`, dùng cho trang Đăng ký của admin web. Dữ liệu gửi lên giống `register`. Luôn trả `202`
+`ACCOUNT_PENDING_APPROVAL`, không có token, không phụ thuộc `REGISTRATION_REQUIRE_APPROVAL`: tài khoản ở trạng thái
+`LOCKED` cho tới khi một quản trị viên đang hoạt động mở khóa (`PATCH /api/v1/admin/users/{id}/status`).
+
+Lỗi: `400 VALIDATION_FAILED`, `409 EMAIL_ALREADY_REGISTERED` (không nâng quyền được một tài khoản sẵn có).
 
 ### POST `/api/v1/auth/login` — Đăng nhập (Công khai)
 
