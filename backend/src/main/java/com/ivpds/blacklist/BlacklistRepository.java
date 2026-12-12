@@ -19,6 +19,9 @@ public interface BlacklistRepository extends JpaRepository<BlacklistNumber, UUID
     /** Tìm một số đã chuẩn hóa, chỉ khi nó đang bị chặn. */
     Optional<BlacklistNumber> findByPhoneNumberAndActiveTrue(String phoneNumber);
 
+    /** Mọi số đang bị chặn, theo thứ tự số, để cùng dữ liệu luôn cho cùng kết quả. */
+    List<BlacklistNumber> findByActiveTrueOrderByPhoneNumber();
+
     /** Trong các số đã cho, những số đang bị chặn. */
     List<BlacklistNumber> findByPhoneNumberInAndActiveTrue(Collection<String> phoneNumbers);
 
