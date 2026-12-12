@@ -50,33 +50,44 @@ public class AuthService {
 
     /**
      * Đăng ký tài khoản mới với vai trò USER.
-     * Client không thể tự chọn vai trò; tài khoản ADMIN chỉ được tạo bởi {@link AdminBootstrap}.
+     * Client không thể tự chọn vai trò; tài khoản ADMIN đi qua {@link #registerAdmin} hoặc {@link AdminBootstrap}.
      * Khi bật {@code ivpds.registration.require-approval}, tài khoản được tạo ở trạng thái LOCKED và không có token;
      * quản trị viên mở khóa thì mới đăng nhập được. Nếu không, đăng ký xong đăng nhập luôn.
      */
     @Transactional
     public RegistrationResult register(RegisterRequest request) {
+        boolean pending = registration.requireApproval();
+        User user = createAccount(request, Role.USER, pending ? UserStatus.LOCKED : UserStatus.ACTIVE);
+        return pending ? new RegistrationResult(null, RegistrationPendingResponse.of(user))
+                : new RegistrationResult(tokensFor(user), null);
+    }
+
+    /**
+     * Đăng ký tài khoản ADMIN. Tài khoản luôn được tạo ở trạng thái LOCKED và không có token, không phụ thuộc cấu
+     * hình nào: chỉ dùng được sau khi một quản trị viên đang hoạt động duyệt (mở khóa). Email đã có tài khoản thì bị
+     * từ chối, nên không thể dùng API này để nâng quyền một tài khoản sẵn có.
+     */
+    @Transactional
+    public RegistrationPendingResponse registerAdmin(RegisterRequest request) {
+        return RegistrationPendingResponse.of(createAccount(request, Role.ADMIN, UserStatus.LOCKED));
+    }
+
+    private User createAccount(RegisterRequest request, String roleName, UserStatus status) {
         String email = Emails.normalize(request.email());
         if (users.findByNormalizedEmail(email).isPresent()) {
             throw AuthErrors.emailAlreadyRegistered();
         }
         User user = new User(email, passwordEncoder.encode(request.password()), request.fullName().trim(),
                 PhoneNumbers.normalize(request.phoneNumber()));
-        user.addRole(roles.findByName(Role.USER)
-                .orElseThrow(() -> new IllegalStateException("Role USER is missing from the database")));
-        if (registration.requireApproval()) {
-            user.changeStatus(UserStatus.LOCKED);
-        }
+        user.addRole(roles.findByName(roleName)
+                .orElseThrow(() -> new IllegalStateException("Role " + roleName + " is missing from the database")));
+        user.changeStatus(status);
         try {
-            users.saveAndFlush(user);
+            return users.saveAndFlush(user);
         } catch (DataIntegrityViolationException e) {
             // Hai request đăng ký cùng email chạy đồng thời: ràng buộc unique của database quyết định.
             throw AuthErrors.emailAlreadyRegistered();
         }
-        if (registration.requireApproval()) {
-            return new RegistrationResult(null, RegistrationPendingResponse.of(user));
-        }
-        return new RegistrationResult(tokensFor(user), null);
     }
 
     /**

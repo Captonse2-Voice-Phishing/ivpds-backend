@@ -39,6 +39,7 @@ public class SecurityConfig {
     /** Các API xác thực không cần đăng nhập. */
     private static final String[] PUBLIC_AUTH_ENDPOINTS = {
             "/api/v1/auth/register",
+            "/api/v1/auth/register-admin",
             "/api/v1/auth/login",
             "/api/v1/auth/refresh",
             "/api/v1/auth/logout",
