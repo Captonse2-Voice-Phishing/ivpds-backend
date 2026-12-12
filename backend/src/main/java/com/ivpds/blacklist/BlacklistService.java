@@ -8,7 +8,12 @@ import com.ivpds.notification.Notification;
 import com.ivpds.notification.NotificationService;
 import com.ivpds.user.User;
 import com.ivpds.user.UserRepository;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
+import java.util.HexFormat;
+import java.util.List;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,13 +39,15 @@ public class BlacklistService {
     private final UserRepository users;
     private final NotificationService notifications;
     private final BlacklistReportRepository reports;
+    private final BlacklistShareService shares;
 
     public BlacklistService(BlacklistRepository blacklist, UserRepository users, NotificationService notifications,
-            BlacklistReportRepository reports) {
+            BlacklistReportRepository reports, BlacklistShareService shares) {
         this.blacklist = blacklist;
         this.users = users;
         this.notifications = notifications;
         this.reports = reports;
+        this.shares = shares;
     }
 
     /**
@@ -50,20 +57,58 @@ public class BlacklistService {
      * @param blacklisted số này có đang bị chặn không
      * @param reason      lý do bị chặn; null nếu không bị chặn
      * @param since       thời điểm số được đưa vào danh sách; null nếu không bị chặn
+     * @param community   những người dùng khác nói gì về số này, chưa được kiểm chứng; null nếu số đã bị chặn hoặc
+     *                    không ai khác chia sẻ
      */
-    public record Lookup(String phoneNumber, boolean blacklisted, String reason, Instant since) {
+    public record Lookup(String phoneNumber, boolean blacklisted, String reason, Instant since,
+            BlacklistShareService.Community community) {
     }
 
     /** Tra cứu một số bất kỳ. Số đã gỡ khỏi danh sách được báo là không bị chặn. */
     @Transactional(readOnly = true)
-    public Lookup lookup(String rawPhoneNumber) {
+    public Lookup lookup(UUID userId, String rawPhoneNumber) {
         String number = normalize(rawPhoneNumber);
         if (number == null) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "INVALID_PHONE_NUMBER", "phoneNumber is required.");
         }
         return blacklist.findByPhoneNumberAndActiveTrue(number)
-                .map(entry -> new Lookup(number, true, entry.getReason(), entry.getCreatedAt()))
-                .orElseGet(() -> new Lookup(number, false, null, null));
+                .map(entry -> new Lookup(number, true, entry.getReason(), entry.getCreatedAt(), null))
+                .orElseGet(() -> new Lookup(number, false, null, null, shares.community(number, userId)));
+    }
+
+    /** Một số đang bị chặn, như ứng dụng lưu trên máy để so với số gọi tới. */
+    public record ActiveNumber(String phoneNumber, String reason) {
+    }
+
+    /**
+     * Toàn bộ số đang bị chặn.
+     *
+     * @param version đổi khi và chỉ khi nội dung danh sách đổi (thêm, gỡ, sửa lý do)
+     */
+    public record ActiveNumbers(String version, List<ActiveNumber> numbers) {
+    }
+
+    /** Danh sách để ứng dụng tải về máy và tự cảnh báo khi có cuộc gọi tới, không cần hỏi máy chủ từng số. */
+    @Transactional(readOnly = true)
+    public ActiveNumbers activeNumbers() {
+        List<ActiveNumber> numbers = blacklist.findByActiveTrueOrderByPhoneNumber().stream()
+                .map(entry -> new ActiveNumber(entry.getPhoneNumber(), entry.getReason()))
+                .toList();
+        return new ActiveNumbers(versionOf(numbers), numbers);
+    }
+
+    private static String versionOf(List<ActiveNumber> numbers) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            for (ActiveNumber number : numbers) {
+                // Độ dài đứng trước lý do để hai danh sách khác nhau không ghép thành cùng một chuỗi.
+                String reason = number.reason() == null ? "-" : number.reason().length() + ":" + number.reason();
+                digest.update((number.phoneNumber() + "|" + reason + "\n").getBytes(StandardCharsets.UTF_8));
+            }
+            return HexFormat.of().formatHex(digest.digest(), 0, 16);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 is not available", e);
+        }
     }
 
     /**

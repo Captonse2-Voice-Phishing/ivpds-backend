@@ -40,6 +40,8 @@ Danh sách endpoint trong tài liệu này được đối chiếu với OpenAPI
 | Phân tích cuộc gọi đang diễn ra, cảnh báo ngay trong cuộc gọi | `POST /api/v1/live-calls` + WebSocket | Người dùng |
 | Lịch sử cuộc gọi kèm kết quả, có lọc | `/api/v1/history` | Người dùng |
 | Tra một số có trong danh sách đen không | `/api/v1/blacklist/lookup` | Người dùng |
+| Tải mọi số đang bị chặn, để ứng dụng cảnh báo ngay trên máy | `/api/v1/blacklist/numbers` | Người dùng |
+| Chia sẻ ẩn danh danh sách đen riêng để người khác tham khảo khi tra cứu | `/api/v1/blacklist/shared` | Người dùng |
 | Báo cáo một số lừa đảo để quản trị viên duyệt | `/api/v1/blacklist/reports` | Người dùng |
 | Thông báo trong ứng dụng, đăng ký thiết bị nhận thông báo đẩy | `/api/v1/notifications` | Người dùng |
 | Quản lý tài khoản, danh sách đen, báo cáo, mẫu lừa đảo; xem cuộc gọi của mọi người; thống kê | `/api/v1/admin/*` | Quản trị viên |
@@ -546,10 +548,42 @@ Cùng dạng, nhưng `analysis.transcript` và `analysis.details` có đầy đ�
 Nhận số ở mọi dạng.
 
 ```json
-{ "phoneNumber": "+84901234567", "blacklisted": true, "reason": "Giả danh công an", "since": "2026-10-09T02:00:00Z" }
+{ "phoneNumber": "+84901234567", "blacklisted": true, "reason": "Giả danh công an", "since": "2026-10-09T02:00:00Z", "community": null }
 ```
 
-Số không bị chặn: `blacklisted` là `false`, `reason` và `since` là `null`. Lỗi: `400 INVALID_PHONE_NUMBER`.
+Số không bị chặn: `blacklisted` là `false`, `reason` và `since` là `null`. Nếu có người dùng khác đã chia sẻ số này từ danh sách đen riêng của họ, `community` cho biết bao nhiêu người và họ xếp số vào danh mục nào:
+
+```json
+{ "phoneNumber": "+84901234567", "blacklisted": false, "reason": null, "since": null,
+  "community": { "userCount": 3, "categories": [ { "category": "SCAM", "userCount": 2 }, { "category": "SPAM", "userCount": 1 } ] } }
+```
+
+Đây là ý kiến của người dùng, **chưa được kiểm chứng**: ứng dụng phải ghi rõ điều đó. Không có thông tin nào cho biết ai đã chia sẻ. Không tính chia sẻ của chính người đang tra và của tài khoản bị khóa. Số đã bị chặn thì `community` luôn là `null`. Lỗi: `400 INVALID_PHONE_NUMBER`.
+
+### PUT `/api/v1/blacklist/shared` — Chia sẻ danh sách đen riêng
+
+Thay toàn bộ phần chia sẻ của tài khoản. Danh sách rỗng là thôi chia sẻ và xóa dữ liệu đã chia sẻ.
+
+```json
+{ "numbers": [ { "phoneNumber": "0901234567", "categories": ["SCAM", "SPAM"] } ] }
+```
+
+`categories` có thể rỗng; các giá trị: `SPAM`, `TELEMARKETING`, `SCAM`, `DEBT_COLLECTION`, `ROBOCALL`, `SURVEY`. Trả `{ "count": 1 }`. Số được chia sẻ không bị chặn và không gây cảnh báo cuộc gọi; muốn quản trị viên duyệt thì gửi báo cáo. Lỗi: `400 INVALID_PHONE_NUMBER`, `400 VALIDATION_FAILED`, `400 TOO_MANY_SHARED_NUMBERS` (quá 200 số), `409 SHARE_CONFLICT` (hai máy gửi cùng lúc, gửi lại là được).
+
+### GET `/api/v1/blacklist/shared` — Tài khoản đang chia sẻ bao nhiêu số
+
+Trả `{ "count": 12 }`.
+
+### GET `/api/v1/blacklist/numbers` — Tải danh sách số đang bị chặn
+
+Ứng dụng lưu danh sách này trên máy để cảnh báo khi có cuộc gọi tới, nên số gọi tới không phải gửi lên máy chủ.
+
+```json
+{ "version": "9f2c...", "numbers": [ { "phoneNumber": "+84901234567", "reason": "Giả danh công an" } ] }
+```
+
+Chỉ gồm số đang bị chặn, số ở dạng đã chuẩn hóa, `reason` có thể là `null`. Trả header `ETag`; gửi lại giá trị đó trong
+`If-None-Match` thì nhận `304` không có nội dung nếu danh sách chưa đổi.
 
 ### POST `/api/v1/blacklist/reports` — Báo cáo một số lừa đảo
 

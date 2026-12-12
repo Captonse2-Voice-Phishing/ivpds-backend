@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -45,8 +46,19 @@ public class BlacklistController {
     /** Tra cứu một số điện thoại có đang nằm trong danh sách đen không. */
     @GetMapping("/api/v1/blacklist/lookup")
     @Operation(summary = "Check whether a phone number is blacklisted")
-    public BlacklistService.Lookup lookup(@RequestParam String phoneNumber) {
-        return blacklistService.lookup(phoneNumber);
+    public BlacklistService.Lookup lookup(@AuthenticationPrincipal Jwt jwt, @RequestParam String phoneNumber) {
+        return blacklistService.lookup(UUID.fromString(jwt.getSubject()), phoneNumber);
+    }
+
+    /**
+     * Mọi số đang bị chặn, để ứng dụng lưu trên máy. Gửi lại {@code ETag} đã nhận trong {@code If-None-Match}: danh sách
+     * không đổi thì trả {@code 304} không có nội dung.
+     */
+    @GetMapping("/api/v1/blacklist/numbers")
+    @Operation(summary = "Download all blacklisted numbers for on-device caller alerts (supports If-None-Match)")
+    public ResponseEntity<BlacklistService.ActiveNumbers> numbers() {
+        BlacklistService.ActiveNumbers numbers = blacklistService.activeNumbers();
+        return ResponseEntity.ok().eTag(numbers.version()).body(numbers);
     }
 
     @GetMapping("/api/v1/admin/blacklist")

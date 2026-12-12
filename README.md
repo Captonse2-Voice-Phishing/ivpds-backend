@@ -107,6 +107,7 @@ Expo Image Picker
 - Xem lịch sử phân tích.
 - Tìm kiếm số điện thoại trong blacklist.
 - Bật/tắt cảnh báo blacklist.
+- Danh sách đen riêng trên điện thoại; người dùng có thể chọn chia sẻ ẩn danh để người khác tham khảo khi tra cứu.
 
 ---
 
@@ -206,6 +207,7 @@ risk_results
 risk_indicators
 phishing_patterns
 blacklist_numbers
+blacklist_shares
 notifications
 ```
 
