@@ -599,3 +599,7 @@ Docker + Docker Compose
 Source Control:
 Git + GitHub
 ```
+## Ghi chú vận hành nhanh
+
+- Kiểm tra đầy đủ biến môi trường trong file `.env` (cấu hình database, JWT secret, địa chỉ AI service) trước khi khởi động server.
+- Đảm bảo service nhận diện giọng nói (AI service) và cơ sở dữ liệu đã sẵn sàng để luồng kiểm tra cuộc gọi hoạt động ổn định.
